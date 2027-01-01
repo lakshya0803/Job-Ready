@@ -1,0 +1,1570 @@
+[
+{
+"id": "dsa1",
+"subject": "DSA",
+"question": "What is the time complexity of binary search?",
+"options": [
+"O(n)",
+"O(log n)",
+"O(n log n)",
+"O(1)"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "Binary search halves the search range each step, so it takes O(log n) time."
+},
+{
+"id": "dsa2",
+"subject": "DSA",
+"question": "Which data structure follows the LIFO (Last In, First Out) principle?",
+"options": [
+"Queue",
+"Stack",
+"Tree",
+"Graph"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "A stack removes the most recently added item first: Last In, First Out."
+},
+{
+"id": "dsa3",
+"subject": "DSA",
+"question": "What is the worst-case time complexity of Quick Sort?",
+"options": [
+"O(n log n)",
+"O(n)",
+"O(n^2)",
+"O(log n)"
+],
+"answer": 2,
+"difficulty": 2,
+"explanation": "If the pivot is always the smallest or largest item, the partitions are unbalanced and quick sort degrades to O(n^2)."
+},
+{
+"id": "dsa4",
+"subject": "DSA",
+"question": "Which data structure is used in Breadth-First Search (BFS)?",
+"options": [
+"Stack",
+"Heap",
+"Queue",
+"Tree"
+],
+"answer": 2,
+"difficulty": 1,
+"explanation": "BFS visits nodes level by level, which needs a queue (First In, First Out)."
+},
+{
+"id": "dsa5",
+"subject": "DSA",
+"question": "What is the average-case time complexity of a lookup in a hash table?",
+"options": [
+"O(n)",
+"O(log n)",
+"O(1)",
+"O(n^2)"
+],
+"answer": 2,
+"difficulty": 2,
+"explanation": "A good hash function spreads keys evenly, so a lookup is O(1) on average."
+},
+{
+"id": "dsa6",
+"subject": "DSA",
+"question": "What does an inorder traversal of a Binary Search Tree produce?",
+"options": [
+"Random order",
+"Sorted order",
+"Reverse insertion order",
+"Level order"
+],
+"answer": 1,
+"difficulty": 2,
+"explanation": "Inorder visits left, node, right. In a BST that produces the keys in sorted order."
+},
+{
+"id": "dsa7",
+"subject": "DSA",
+"question": "Which of the following sorting algorithms is stable?",
+"options": [
+"Quick sort",
+"Merge sort",
+"Heap sort",
+"Selection sort"
+],
+"answer": 1,
+"difficulty": 3,
+"explanation": "Merge sort keeps equal elements in their original order, so it is stable. Quick, heap and selection sort are not."
+},
+{
+"id": "dsa8",
+"subject": "DSA",
+"question": "How many edges does a tree with n nodes have?",
+"options": [
+"n",
+"n+1",
+"n-1",
+"n/2"
+],
+"answer": 2,
+"difficulty": 1,
+"explanation": "A tree with n nodes is connected and has no cycles, so it has exactly n-1 edges."
+},
+{
+"id": "dbms1",
+"subject": "DBMS",
+"question": "Which statement about a primary key is correct?",
+"options": [
+"It uniquely identifies each row and cannot be NULL",
+"It can contain duplicate values",
+"It links two databases",
+"It stores images"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "A primary key identifies each row uniquely and cannot be NULL."
+},
+{
+"id": "dbms2",
+"subject": "DBMS",
+"question": "In ACID properties, what does 'A' stand for?",
+"options": [
+"Atomicity",
+"Accuracy",
+"Availability",
+"Authorization"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "ACID stands for Atomicity, Consistency, Isolation, Durability. Atomicity means a transaction happens completely or not at all."
+},
+{
+"id": "dbms3",
+"subject": "DBMS",
+"question": "What does First Normal Form (1NF) require?",
+"options": [
+"Every column holds atomic (single) values",
+"No foreign keys",
+"No primary key",
+"No transitive dependencies"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "1NF requires every column to hold atomic (single, indivisible) values with no repeating groups."
+},
+{
+"id": "dbms4",
+"subject": "DBMS",
+"question": "What does a foreign key do?",
+"options": [
+"It is always NULL",
+"It references the primary key of another table",
+"It must be unique in its own table",
+"It deletes rows automatically"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "A foreign key column refers to the primary key of another table and links related rows."
+},
+{
+"id": "dbms5",
+"subject": "DBMS",
+"question": "Which normal form removes transitive dependencies?",
+"options": [
+"1NF",
+"2NF",
+"3NF",
+"4NF"
+],
+"answer": 2,
+"difficulty": 2,
+"explanation": "3NF removes transitive dependencies, where a non-key column depends on another non-key column."
+},
+{
+"id": "dbms6",
+"subject": "DBMS",
+"question": "Which of the following is a DDL command?",
+"options": [
+"SELECT",
+"INSERT",
+"CREATE",
+"UPDATE"
+],
+"answer": 2,
+"difficulty": 1,
+"explanation": "CREATE defines structure, so it is a DDL command. SELECT, INSERT and UPDATE are DML."
+},
+{
+"id": "dbms7",
+"subject": "DBMS",
+"question": "What is a deadlock in a database?",
+"options": [
+"Two transactions wait for each other indefinitely",
+"A table gets deleted",
+"The server restarts",
+"A query runs slowly"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "A deadlock happens when transactions hold locks and wait for each other forever."
+},
+{
+"id": "dbms8",
+"subject": "DBMS",
+"question": "What is the main purpose of an index?",
+"options": [
+"To speed up data retrieval",
+"To encrypt data",
+"To back up data",
+"To delete duplicates"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "An index works like the index of a book. It lets the database find rows without scanning the whole table."
+},
+{
+"id": "oop1",
+"subject": "OOP",
+"question": "What is encapsulation?",
+"options": [
+"Bundling data and methods into one unit and controlling access to it",
+"Creating multiple objects",
+"Inheriting from a parent class",
+"Using loops"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "Encapsulation bundles data with the methods that use it and controls access, for example private fields with getters."
+},
+{
+"id": "oop2",
+"subject": "OOP",
+"question": "Method overloading is an example of which concept?",
+"options": [
+"Compile-time polymorphism",
+"Runtime polymorphism",
+"Inheritance",
+"Abstraction"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "Overloading is resolved at compile time from the method signature, so it is compile-time polymorphism."
+},
+{
+"id": "oop3",
+"subject": "OOP",
+"question": "Which statement about an abstract class is correct?",
+"options": [
+"It cannot be extended",
+"It cannot be instantiated directly",
+"It cannot have constructors",
+"It cannot have methods"
+],
+"answer": 1,
+"difficulty": 2,
+"explanation": "An abstract class may contain incomplete (abstract) methods, so you cannot create objects of it directly."
+},
+{
+"id": "oop4",
+"subject": "OOP",
+"question": "What is inheritance?",
+"options": [
+"A child class acquires the properties of a parent class",
+"Hiding data",
+"One entity taking many forms",
+"Creating objects"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "Inheritance lets a child class reuse the fields and methods of a parent class."
+},
+{
+"id": "oop5",
+"subject": "OOP",
+"question": "Which Java keyword prevents a class from being inherited?",
+"options": [
+"static",
+"final",
+"abstract",
+"private"
+],
+"answer": 1,
+"difficulty": 2,
+"explanation": "final on a class prevents it from being extended, for example java.lang.String."
+},
+{
+"id": "oop6",
+"subject": "OOP",
+"question": "What is the purpose of a constructor?",
+"options": [
+"To initialise an object when it is created",
+"To destroy an object",
+"To print output",
+"To declare variables"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "A constructor runs when an object is created and sets up its initial state."
+},
+{
+"id": "oop7",
+"subject": "OOP",
+"question": "How is multiple inheritance achieved in Java?",
+"options": [
+"Through interfaces",
+"Through static classes",
+"Through packages",
+"Through abstract methods only"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "Java does not allow extending several classes, but a class can implement many interfaces."
+},
+{
+"id": "oop8",
+"subject": "OOP",
+"question": "Which mechanism achieves runtime polymorphism?",
+"options": [
+"Method overloading",
+"Method overriding",
+"Constructors",
+"Static methods"
+],
+"answer": 1,
+"difficulty": 2,
+"explanation": "Which overridden method runs is decided at runtime from the actual type of the object."
+},
+{
+"id": "sql1",
+"subject": "SQL",
+"question": "Which clause filters groups after a GROUP BY?",
+"options": [
+"WHERE",
+"HAVING",
+"ORDER BY",
+"LIMIT"
+],
+"answer": 1,
+"difficulty": 3,
+"explanation": "WHERE filters rows before grouping. HAVING filters the groups after GROUP BY."
+},
+{
+"id": "sql2",
+"subject": "SQL",
+"question": "Which is the correct way to count rows?",
+"options": [
+"COUNT(*)",
+"SUM(*)",
+"TOTAL()",
+"NUMBER()"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "COUNT(*) counts rows."
+},
+{
+"id": "sql3",
+"subject": "SQL",
+"question": "Which keyword removes duplicate values in a SELECT query?",
+"options": [
+"UNIQUE",
+"DISTINCT",
+"DIFFERENT",
+"REMOVE"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "SELECT DISTINCT removes duplicate rows from the result."
+},
+{
+"id": "sql4",
+"subject": "SQL",
+"question": "What does an INNER JOIN return?",
+"options": [
+"Only matching rows from both tables",
+"All rows from the left table",
+"All rows from both tables",
+"Only non-matching rows"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "INNER JOIN keeps only the rows that have a match in both tables."
+},
+{
+"id": "sql5",
+"subject": "SQL",
+"question": "Which clause sorts the result set?",
+"options": [
+"SORT BY",
+"ORDER BY",
+"GROUP BY",
+"ARRANGE"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "ORDER BY sorts the result. It is ascending by default and DESC reverses it."
+},
+{
+"id": "sql6",
+"subject": "SQL",
+"question": "What is the key difference between DELETE and TRUNCATE?",
+"options": [
+"DELETE can use WHERE, TRUNCATE cannot",
+"TRUNCATE can use WHERE",
+"Both are identical",
+"DELETE removes the table itself"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "DELETE can use WHERE to remove chosen rows. TRUNCATE empties the whole table and has no WHERE."
+},
+{
+"id": "sql7",
+"subject": "SQL",
+"question": "What does LIKE 'A%' match?",
+"options": [
+"Values that start with A",
+"Values that end with A",
+"Only the value A",
+"Exactly one character"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "In LIKE, % means any number of characters, so 'A%' matches values that start with A."
+},
+{
+"id": "sql8",
+"subject": "SQL",
+"question": "Which of the following is an aggregate function?",
+"options": [
+"JOIN",
+"WHERE",
+"AVG",
+"UNION"
+],
+"answer": 2,
+"difficulty": 1,
+"explanation": "AVG is an aggregate function. JOIN, WHERE and UNION are not aggregate functions."
+},
+{
+"id": "os1",
+"subject": "OS",
+"question": "Which statement about processes and threads is correct?",
+"options": [
+"A thread is a lightweight unit within a process",
+"A thread is larger than a process",
+"They are the same thing",
+"A process shares all its memory with other processes"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "A process has its own memory. The threads of one process share its memory, so they are lighter."
+},
+{
+"id": "os2",
+"subject": "OS",
+"question": "Which of the following scheduling algorithms is non-preemptive?",
+"options": [
+"Round Robin",
+"FCFS",
+"SRTF",
+"Preemptive Priority"
+],
+"answer": 1,
+"difficulty": 2,
+"explanation": "FCFS never takes the CPU away from a running process, so it is non-preemptive."
+},
+{
+"id": "os3",
+"subject": "OS",
+"question": "Which of these is a necessary condition for deadlock?",
+"options": [
+"Mutual exclusion",
+"Preemption",
+"Paging",
+"Spooling"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "Deadlock needs mutual exclusion, hold and wait, no preemption and circular wait."
+},
+{
+"id": "os4",
+"subject": "OS",
+"question": "What does virtual memory do?",
+"options": [
+"Uses disk space to extend available RAM",
+"Makes the CPU faster",
+"Acts as cache memory",
+"Provides network storage"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "Virtual memory uses disk space to give programs the illusion of more RAM than physically exists."
+},
+{
+"id": "os5",
+"subject": "OS",
+"question": "What is thrashing?",
+"options": [
+"Excessive paging that slows down the system",
+"CPU overheating",
+"Disk failure",
+"Too many users logging in"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "Thrashing means the system spends most of its time swapping pages in and out instead of doing useful work."
+},
+{
+"id": "os6",
+"subject": "OS",
+"question": "What is a semaphore used for?",
+"options": [
+"Process synchronisation",
+"Printing",
+"File compression",
+"Memory allocation"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "Semaphores coordinate access to shared resources between processes or threads."
+},
+{
+"id": "os7",
+"subject": "OS",
+"question": "Which of the following is a page replacement algorithm?",
+"options": [
+"LRU",
+"Dijkstra",
+"Bubble sort",
+"Kruskal"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "LRU (Least Recently Used) is a page replacement algorithm. The others are not."
+},
+{
+"id": "os8",
+"subject": "OS",
+"question": "What is the kernel?",
+"options": [
+"The core of the OS that manages hardware resources",
+"A text editor",
+"A web browser",
+"A compiler"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "The kernel is the core of the OS. It manages the CPU, memory and devices."
+},
+{
+"id": "cn1",
+"subject": "CN",
+"question": "How many layers does the OSI model have?",
+"options": [
+"5",
+"6",
+"7",
+"8"
+],
+"answer": 2,
+"difficulty": 1,
+"explanation": "The OSI model has 7 layers, from Physical up to Application."
+},
+{
+"id": "cn2",
+"subject": "CN",
+"question": "What is the default port for HTTP?",
+"options": [
+"21",
+"80",
+"443",
+"25"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "HTTP uses port 80 by default."
+},
+{
+"id": "cn3",
+"subject": "CN",
+"question": "Which service translates domain names into IP addresses?",
+"options": [
+"DNS",
+"DHCP",
+"FTP",
+"SMTP"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "DNS translates domain names such as example.com into IP addresses."
+},
+{
+"id": "cn4",
+"subject": "CN",
+"question": "Which protocol is connection-oriented and reliable?",
+"options": [
+"TCP",
+"UDP",
+"IP",
+"ICMP"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "TCP sets up a connection and guarantees ordered, reliable delivery. UDP does not."
+},
+{
+"id": "cn5",
+"subject": "CN",
+"question": "Which protocol is used to send email?",
+"options": [
+"SMTP",
+"HTTP",
+"FTP",
+"SNMP"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "SMTP is the protocol used to send email."
+},
+{
+"id": "cn6",
+"subject": "CN",
+"question": "How many bits are in an IPv4 address?",
+"options": [
+"16",
+"32",
+"64",
+"128"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "An IPv4 address has 32 bits, shown as four numbers from 0 to 255."
+},
+{
+"id": "cn7",
+"subject": "CN",
+"question": "Which device forwards packets between different networks?",
+"options": [
+"Router",
+"Hub",
+"Repeater",
+"Modem"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "A router forwards packets between different networks."
+},
+{
+"id": "cn8",
+"subject": "CN",
+"question": "What is the default port for HTTPS?",
+"options": [
+"80",
+"443",
+"22",
+"8080"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "HTTPS uses port 443 by default."
+},
+{
+"id": "apt1",
+"subject": "Aptitude",
+"question": "What is 20% of 250?",
+"options": [
+"40",
+"50",
+"60",
+"25"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "20% of 250 = 250 x 20 / 100 = 50."
+},
+{
+"id": "apt2",
+"subject": "Aptitude",
+"question": "A train travels at 60 km/h for 2.5 hours. What distance does it cover?",
+"options": [
+"120 km",
+"150 km",
+"180 km",
+"100 km"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "Distance = speed x time = 60 x 2.5 = 150 km."
+},
+{
+"id": "apt3",
+"subject": "Aptitude",
+"question": "Find the next number in the series: 2, 6, 12, 20, 30, ?",
+"options": [
+"40",
+"42",
+"44",
+"36"
+],
+"answer": 1,
+"difficulty": 2,
+"explanation": "The differences are 4, 6, 8, 10, so the next difference is 12 and 30 + 12 = 42."
+},
+{
+"id": "apt4",
+"subject": "Aptitude",
+"question": "Two numbers are in the ratio 3:5 and their sum is 40. What is the larger number?",
+"options": [
+"15",
+"25",
+"30",
+"20"
+],
+"answer": 1,
+"difficulty": 2,
+"explanation": "Total parts = 8, one part = 40 / 8 = 5, so the larger number is 5 x 5 = 25."
+},
+{
+"id": "apt5",
+"subject": "Aptitude",
+"question": "A can complete a task in 10 days and B in 15 days. How many days will they take working together?",
+"options": [
+"5",
+"6",
+"8",
+"12.5"
+],
+"answer": 1,
+"difficulty": 2,
+"explanation": "Together they do 1/10 + 1/15 = 1/6 of the work per day, so it takes 6 days."
+},
+{
+"id": "apt6",
+"subject": "Aptitude",
+"question": "An item bought for 400 is sold for 500. What is the profit percentage?",
+"options": [
+"20%",
+"25%",
+"30%",
+"15%"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "Profit = 100 on a cost of 400, so profit % = 100 / 400 x 100 = 25%."
+},
+{
+"id": "apt7",
+"subject": "Aptitude",
+"question": "What is the simple interest on 1000 at 10% per annum for 2 years?",
+"options": [
+"100",
+"200",
+"150",
+"220"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "Simple interest = P x R x T / 100 = 1000 x 10 x 2 / 100 = 200."
+},
+{
+"id": "apt8",
+"subject": "Aptitude",
+"question": "What is the average of 10, 20, 30, 40 and 50?",
+"options": [
+"25",
+"30",
+"35",
+"20"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "Average = (10 + 20 + 30 + 40 + 50) / 5 = 150 / 5 = 30."
+},
+{
+"id": "dsa9",
+"subject": "DSA",
+"question": "What is the time complexity of inserting an element at the beginning of a singly linked list?",
+"options": [
+"O(1)",
+"O(n)",
+"O(log n)",
+"O(n^2)"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "Inserting at the head means creating a node and pointing it to the old head. No traversal is needed, so it is O(1)."
+},
+{
+"id": "dsa10",
+"subject": "DSA",
+"question": "In which depth-first traversal is the root visited before its subtrees?",
+"options": [
+"Inorder",
+"Preorder",
+"Postorder",
+"Reverse inorder"
+],
+"answer": 1,
+"difficulty": 2,
+"explanation": "Preorder visits the root first, then the left subtree, then the right subtree."
+},
+{
+"id": "dsa11",
+"subject": "DSA",
+"question": "Which data structure does the system use internally to manage recursive function calls?",
+"options": [
+"Queue",
+"Heap",
+"Call stack",
+"Hash table"
+],
+"answer": 2,
+"difficulty": 1,
+"explanation": "Each function call is pushed on the call stack and popped when it returns. That is how recursion works."
+},
+{
+"id": "dsa12",
+"subject": "DSA",
+"question": "What is the worst-case time complexity of searching in an unbalanced Binary Search Tree with n nodes?",
+"options": [
+"O(1)",
+"O(log n)",
+"O(n)",
+"O(n log n)"
+],
+"answer": 2,
+"difficulty": 2,
+"explanation": "In the worst case the BST degenerates into a chain (like a linked list), so a search takes O(n)."
+},
+{
+"id": "dsa13",
+"subject": "DSA",
+"question": "Which algorithm finds the shortest path from a source in a graph with non-negative edge weights?",
+"options": [
+"Dijkstra's algorithm",
+"Kruskal's algorithm",
+"Prim's algorithm",
+"Topological sort"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "Dijkstra's algorithm greedily picks the nearest unvisited node and works when edge weights are not negative."
+},
+{
+"id": "dsa14",
+"subject": "DSA",
+"question": "What is the space complexity of merge sort?",
+"options": [
+"O(1)",
+"O(log n)",
+"O(n)",
+"O(n^2)"
+],
+"answer": 2,
+"difficulty": 3,
+"explanation": "Merge sort needs an auxiliary array to merge the halves, so its extra space is O(n)."
+},
+{
+"id": "dsa15",
+"subject": "DSA",
+"question": "In a min-heap with n elements, what is the time to read the minimum element?",
+"options": [
+"O(1)",
+"O(log n)",
+"O(n)",
+"O(n log n)"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "In a min-heap the smallest element is always at the root, so reading it is O(1)."
+},
+{
+"id": "dsa16",
+"subject": "DSA",
+"question": "What is the main idea behind dynamic programming?",
+"options": [
+"Store results of overlapping subproblems to avoid recomputation",
+"Always pick the locally best option",
+"Split the problem into independent halves only",
+"Use random sampling"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "Dynamic programming stores the answers of overlapping subproblems (memoisation or tabulation) so they are never recomputed."
+},
+{
+"id": "dbms9",
+"subject": "DBMS",
+"question": "A candidate key that is not chosen as the primary key is called what?",
+"options": [
+"Alternate key",
+"Foreign key",
+"Super key",
+"Composite key"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "Candidate keys that are not chosen as the primary key are called alternate keys."
+},
+{
+"id": "dbms10",
+"subject": "DBMS",
+"question": "In ER modelling, what is a weak entity?",
+"options": [
+"An entity with no attributes",
+"An entity that depends on a strong entity for identification",
+"An entity with no relationships",
+"An entity that is always a primary key"
+],
+"answer": 1,
+"difficulty": 3,
+"explanation": "A weak entity cannot be identified by its own attributes alone and depends on a strong (owner) entity."
+},
+{
+"id": "dbms11",
+"subject": "DBMS",
+"question": "Which problem occurs when a transaction reads data that another transaction has not yet committed?",
+"options": [
+"Dirty read",
+"Phantom read",
+"Lost update",
+"Deadlock"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "A dirty read means reading data written by another transaction that has not committed yet and may be rolled back."
+},
+{
+"id": "dbms12",
+"subject": "DBMS",
+"question": "Which normal form deals with multi-valued dependencies?",
+"options": [
+"2NF",
+"3NF",
+"BCNF",
+"4NF"
+],
+"answer": 3,
+"difficulty": 3,
+"explanation": "4NF removes multi-valued dependencies. BCNF is stricter than 3NF but does not deal with them."
+},
+{
+"id": "dbms13",
+"subject": "DBMS",
+"question": "What does a view in a database represent?",
+"options": [
+"A virtual table based on a query",
+"A backup copy of a table",
+"A physical index",
+"A stored trigger"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "A view is a saved query that behaves like a virtual table. It stores no data of its own."
+},
+{
+"id": "dbms14",
+"subject": "DBMS",
+"question": "Which of the following is a NoSQL database?",
+"options": [
+"MySQL",
+"MongoDB",
+"PostgreSQL",
+"Oracle"
+],
+"answer": 1,
+"difficulty": 2,
+"explanation": "MongoDB is a document-based NoSQL database. MySQL, PostgreSQL and Oracle are relational databases."
+},
+{
+"id": "dbms15",
+"subject": "DBMS",
+"question": "What does COMMIT do in a transaction?",
+"options": [
+"Permanently saves the changes",
+"Undoes the changes",
+"Creates a new database",
+"Deletes the table"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "COMMIT makes all the changes of the transaction permanent. ROLLBACK undoes them."
+},
+{
+"id": "dbms16",
+"subject": "DBMS",
+"question": "Which statement about a clustered index is correct?",
+"options": [
+"It determines the physical order of rows and a table can have only one",
+"A table can have many clustered indexes",
+"It stores data in a separate file",
+"It always makes queries slower"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "A clustered index defines the physical order of the rows, so a table can have only one."
+},
+{
+"id": "oop9",
+"subject": "OOP",
+"question": "What is method overriding?",
+"options": [
+"A subclass provides its own implementation of a parent class method",
+"Two methods with the same name but different parameters in one class",
+"Hiding a variable",
+"Creating a static method"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "Overriding means a subclass supplies its own version of an inherited method with the same signature."
+},
+{
+"id": "oop10",
+"subject": "OOP",
+"question": "Which principle says a subclass should be usable wherever its parent class is expected?",
+"options": [
+"Liskov Substitution Principle",
+"Single Responsibility Principle",
+"Dependency Inversion Principle",
+"Open/Closed Principle"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "The Liskov Substitution Principle says objects of a subclass must be usable wherever the parent type is expected."
+},
+{
+"id": "oop11",
+"subject": "OOP",
+"question": "What is the default access modifier in Java when none is specified?",
+"options": [
+"private",
+"protected",
+"package-private (default)",
+"public"
+],
+"answer": 2,
+"difficulty": 3,
+"explanation": "With no modifier, a member is package-private: it is visible only inside the same package."
+},
+{
+"id": "oop12",
+"subject": "OOP",
+"question": "What does the super keyword do in Java?",
+"options": [
+"Refers to the parent class members or constructor",
+"Refers to the current object",
+"Creates a new thread",
+"Declares a constant"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "super refers to the parent class: super(...) calls its constructor and super.method() calls its method."
+},
+{
+"id": "oop13",
+"subject": "OOP",
+"question": "Which concept lets one interface have many different implementations?",
+"options": [
+"Polymorphism",
+"Encapsulation",
+"Compilation",
+"Serialisation"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "Polymorphism means one interface with many implementations, chosen by the type of the object."
+},
+{
+"id": "oop14",
+"subject": "OOP",
+"question": "Which Java collection does not allow duplicate elements?",
+"options": [
+"List",
+"Set",
+"ArrayList",
+"LinkedList"
+],
+"answer": 1,
+"difficulty": 1,
+"explanation": "A Set stores unique elements. List types such as ArrayList and LinkedList allow duplicates."
+},
+{
+"id": "oop15",
+"subject": "OOP",
+"question": "What is a static method?",
+"options": [
+"A method that belongs to the class rather than to an object",
+"A method that can be called only once",
+"A method that cannot return a value",
+"A method that runs on another thread"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "A static method belongs to the class itself, so you can call it without creating an object."
+},
+{
+"id": "oop16",
+"subject": "OOP",
+"question": "What is composition (a has-a relationship) in OOP?",
+"options": [
+"A class contains objects of other classes as members",
+"A class inherits from another class",
+"A class hides its methods",
+"A class has no constructor"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "Composition models a has-a relationship: one class holds objects of other classes as fields."
+},
+{
+"id": "sql9",
+"subject": "SQL",
+"question": "Which function returns the highest value in a column?",
+"options": [
+"MAX()",
+"TOP()",
+"HIGH()",
+"UPPER()"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "MAX(column) returns the highest value in a column."
+},
+{
+"id": "sql10",
+"subject": "SQL",
+"question": "Which SQL statement is used to modify existing rows?",
+"options": [
+"MODIFY",
+"CHANGE",
+"UPDATE",
+"ALTER ROW"
+],
+"answer": 2,
+"difficulty": 1,
+"explanation": "UPDATE changes existing rows. Use WHERE so you do not update every row."
+},
+{
+"id": "sql11",
+"subject": "SQL",
+"question": "What does a LEFT JOIN return for a left row that has no match in the right table?",
+"options": [
+"The left row with NULLs for the right columns",
+"Nothing",
+"An error",
+"Only the right row"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "LEFT JOIN keeps every left row. When there is no match, the right-side columns are NULL."
+},
+{
+"id": "sql12",
+"subject": "SQL",
+"question": "Which operator checks whether a value is in a list of values?",
+"options": [
+"IN",
+"HAVING",
+"GROUPED",
+"WITHIN"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "x IN (a, b, c) is true when x equals any value in the list."
+},
+{
+"id": "sql13",
+"subject": "SQL",
+"question": "Which statement removes a table and its structure completely?",
+"options": [
+"DROP TABLE",
+"DELETE FROM",
+"TRUNCATE TABLE",
+"REMOVE TABLE"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "DROP TABLE deletes the table and its structure. DELETE and TRUNCATE only remove rows."
+},
+{
+"id": "sql14",
+"subject": "SQL",
+"question": "What does COUNT(column_name) ignore?",
+"options": [
+"NULL values",
+"Duplicate values",
+"Zero values",
+"Empty strings"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "COUNT(column) counts only non-NULL values, while COUNT(*) counts every row."
+},
+{
+"id": "sql15",
+"subject": "SQL",
+"question": "Which clause limits the number of rows returned in MySQL and SQLite?",
+"options": [
+"LIMIT",
+"RESTRICT",
+"MAXROWS",
+"CAP"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "LIMIT n returns at most n rows in MySQL and SQLite. SQL Server uses TOP instead."
+},
+{
+"id": "sql16",
+"subject": "SQL",
+"question": "What is a subquery?",
+"options": [
+"A query nested inside another query",
+"A query that runs twice",
+"A query without a table",
+"A backup of a query"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "A subquery is a SELECT nested inside another query, for example in WHERE or FROM."
+},
+{
+"id": "os9",
+"subject": "OS",
+"question": "Which CPU scheduling algorithm can cause starvation of long processes?",
+"options": [
+"Shortest Job First (SJF)",
+"Round Robin",
+"FCFS",
+"Multilevel feedback with aging"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "SJF keeps choosing short jobs, so a long job may wait forever (starvation). Aging is the fix."
+},
+{
+"id": "os10",
+"subject": "OS",
+"question": "What is a race condition?",
+"options": [
+"The outcome depends on the timing of concurrent processes accessing shared data",
+"A very fast CPU",
+"A kind of deadlock",
+"A scheduling algorithm"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "A race condition means the result depends on the order in which processes touch shared data."
+},
+{
+"id": "os11",
+"subject": "OS",
+"question": "What is the purpose of a page table?",
+"options": [
+"It maps virtual pages to physical frames",
+"It stores CPU registers",
+"It lists open files",
+"It manages network ports"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "The page table maps virtual page numbers to physical frame numbers."
+},
+{
+"id": "os12",
+"subject": "OS",
+"question": "Which of these is NOT a standard state of a process?",
+"options": [
+"Running",
+"Ready",
+"Waiting",
+"Compiling"
+],
+"answer": 3,
+"difficulty": 1,
+"explanation": "A process can be new, ready, running, waiting or terminated. Compiling is not a process state."
+},
+{
+"id": "os13",
+"subject": "OS",
+"question": "Which memory allocation scheme suffers from external fragmentation?",
+"options": [
+"Contiguous (variable-size) allocation",
+"Paging",
+"Virtual memory",
+"Caching"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "Contiguous variable-size allocation leaves small unusable holes between blocks. This is external fragmentation."
+},
+{
+"id": "os14",
+"subject": "OS",
+"question": "What is a context switch?",
+"options": [
+"Saving one process's state and loading another's so the CPU can switch between them",
+"Switching the monitor",
+"Changing the user account",
+"Rebooting the OS"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "A context switch saves the state of the running process and restores another so the CPU can switch between them."
+},
+{
+"id": "os15",
+"subject": "OS",
+"question": "What does the fork() system call do in Unix/Linux?",
+"options": [
+"Creates a new child process",
+"Terminates a process",
+"Opens a file",
+"Allocates memory"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "fork() creates a new child process that is a copy of the calling process."
+},
+{
+"id": "os16",
+"subject": "OS",
+"question": "What technique does Round Robin scheduling use?",
+"options": [
+"A fixed time quantum for each process",
+"Highest priority first",
+"Shortest remaining time first",
+"Random selection"
+],
+"answer": 0,
+"difficulty": 1,
+"explanation": "Round Robin gives each process a fixed time slice (quantum) in turn."
+},
+{
+"id": "cn9",
+"subject": "CN",
+"question": "Which protocol maps an IP address to a MAC address on a local network?",
+"options": [
+"ARP",
+"DNS",
+"DHCP",
+"ICMP"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "ARP finds the MAC address that belongs to an IP address on a local network."
+},
+{
+"id": "cn10",
+"subject": "CN",
+"question": "Which layer of the OSI model is responsible for routing packets between networks?",
+"options": [
+"Network layer",
+"Transport layer",
+"Data link layer",
+"Session layer"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "Routing is the job of the Network layer (layer 3)."
+},
+{
+"id": "cn11",
+"subject": "CN",
+"question": "What does DHCP do?",
+"options": [
+"Automatically assigns IP addresses to devices",
+"Translates domain names",
+"Encrypts traffic",
+"Filters emails"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "DHCP automatically gives devices an IP address and other network settings."
+},
+{
+"id": "cn12",
+"subject": "CN",
+"question": "Which HTTP status code means Not Found?",
+"options": [
+"200",
+"301",
+"404",
+"500"
+],
+"answer": 2,
+"difficulty": 1,
+"explanation": "404 means the server could not find the requested page."
+},
+{
+"id": "cn13",
+"subject": "CN",
+"question": "What is the purpose of a subnet mask?",
+"options": [
+"It separates the network part from the host part of an IP address",
+"It encrypts packets",
+"It assigns domain names",
+"It detects viruses"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "The subnet mask marks which bits of an IP address are the network part and which are the host part."
+},
+{
+"id": "cn14",
+"subject": "CN",
+"question": "Which protocol is used to log in securely to a remote machine?",
+"options": [
+"SSH",
+"Telnet",
+"FTP",
+"HTTP"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "SSH gives encrypted remote login. Telnet and FTP send data as plain text."
+},
+{
+"id": "cn15",
+"subject": "CN",
+"question": "Which HTTP method is typically used to send data to create a new resource?",
+"options": [
+"GET",
+"POST",
+"HEAD",
+"TRACE"
+],
+"answer": 1,
+"difficulty": 2,
+"explanation": "POST sends data to the server, typically to create a new resource."
+},
+{
+"id": "cn16",
+"subject": "CN",
+"question": "Which device works mainly at the data link layer and forwards frames using MAC addresses?",
+"options": [
+"Switch",
+"Router",
+"Repeater",
+"Gateway"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "A switch works at the data link layer and forwards frames using MAC addresses."
+},
+{
+"id": "apt9",
+"subject": "Aptitude",
+"question": "A shopkeeper marks an item 20% above cost and gives a 10% discount. What is his profit percentage?",
+"options": [
+"8%",
+"10%",
+"12%",
+"6%"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "Let the cost be 100. Marked price = 120. After a 10% discount = 108. Profit = 8%."
+},
+{
+"id": "apt10",
+"subject": "Aptitude",
+"question": "If 5 workers complete a job in 12 days, how many days will 10 workers take?",
+"options": [
+"6",
+"8",
+"10",
+"24"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "Work = workers x days stays constant: 5 x 12 = 60, so 10 workers need 60 / 10 = 6 days."
+},
+{
+"id": "apt11",
+"subject": "Aptitude",
+"question": "The average of 5 numbers is 20. If the number 30 is removed, what is the average of the remaining numbers?",
+"options": [
+"15",
+"17.5",
+"18",
+"20"
+],
+"answer": 1,
+"difficulty": 2,
+"explanation": "Total = 5 x 20 = 100. Removing 30 leaves 70 for 4 numbers, so the average is 17.5."
+},
+{
+"id": "apt12",
+"subject": "Aptitude",
+"question": "What is the next number in the series 3, 9, 27, 81, ?",
+"options": [
+"162",
+"216",
+"243",
+"324"
+],
+"answer": 2,
+"difficulty": 1,
+"explanation": "Each term is multiplied by 3, so the next term is 81 x 3 = 243."
+},
+{
+"id": "apt13",
+"subject": "Aptitude",
+"question": "A runner covers 200 m in 25 seconds. What is his speed in km/h?",
+"options": [
+"28.8",
+"32",
+"24",
+"36"
+],
+"answer": 0,
+"difficulty": 2,
+"explanation": "Speed = 200 / 25 = 8 m/s. Multiply by 3.6 to convert to km/h: 28.8 km/h."
+},
+{
+"id": "apt14",
+"subject": "Aptitude",
+"question": "What is the compound interest on 10,000 at 10% per annum for 2 years?",
+"options": [
+"2000",
+"2100",
+"2200",
+"2210"
+],
+"answer": 1,
+"difficulty": 3,
+"explanation": "Amount = 10000 x 1.1 x 1.1 = 12100, so compound interest = 12100 - 10000 = 2100."
+},
+{
+"id": "apt15",
+"subject": "Aptitude",
+"question": "The ratio of boys to girls is 4:3 and there are 28 boys. How many students are there in total?",
+"options": [
+"42",
+"49",
+"56",
+"35"
+],
+"answer": 1,
+"difficulty": 2,
+"explanation": "One part = 28 / 4 = 7. There are 7 parts in total, so the number of students is 7 x 7 = 49."
+},
+{
+"id": "apt16",
+"subject": "Aptitude",
+"question": "A number is increased by 25% and then decreased by 20%. What is the net change?",
+"options": [
+"No change",
+"5% increase",
+"5% decrease",
+"10% increase"
+],
+"answer": 0,
+"difficulty": 3,
+"explanation": "The net factor is 1.25 x 0.8 = 1.00, so there is no change."
+}
+]

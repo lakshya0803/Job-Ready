@@ -1,0 +1,534 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .rate-btn { padding: 10px 0; border-radius: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); color: #e2e8f0; font-weight: 600; cursor: pointer; }
+  .rate-btn:hover { background: rgba(255,255,255,.16); }
+  .rate-on { background: linear-gradient(90deg,#ec4899,#6366f1) !important; color: #fff !important; border-color: transparent !important; }
+  .vbtn { padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); cursor: pointer; }
+  .vbtn:hover { background: rgba(255,255,255,.2); }
+  .vbtn-primary { background: linear-gradient(90deg,#ec4899,#6366f1); border-color: transparent; }
+  .avatar { width: 84px; height: 84px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px;
+            background: linear-gradient(135deg,#ec4899,#6366f1); position: relative; flex-shrink: 0; }
+  .avatar::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid transparent; }
+  .avatar.speaking::after { border-color: rgba(236,72,153,.8); animation: pulse 1.2s infinite; }
+  .avatar.listening::after { border-color: rgba(99,102,241,.95); animation: pulse 1s infinite; }
+  @keyframes pulse { 0% { transform: scale(.95); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+  .chat { display: flex; flex-direction: column; gap: 10px; max-height: 340px; overflow-y: auto; padding-right: 4px; }
+  .bubble { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 15px; line-height: 1.5; white-space: pre-wrap; }
+  .bubble.ai { align-self: flex-start; background: rgba(99,102,241,.16); border: 1px solid rgba(129,140,248,.3); color: #e2e8f0; border-bottom-left-radius: 4px; }
+  .bubble.me { align-self: flex-end; background: linear-gradient(90deg,#ec4899,#6366f1); color: #fff; border-bottom-right-radius: 4px; }
+</style>
+
+<div class="max-w-3xl mx-auto px-4 py-8">
+
+  <!-- ===== Intro ===== -->
+  <div id="intro" class="p-8 rounded-2xl bg-white/5 border border-white/10 text-center">
+    <div class="avatar mx-auto">🧑‍💼</div>
+    <h1 class="mt-5 text-2xl font-bold text-white">Ready for your interview?</h1>
+    <p class="mt-1 text-slate-400">{{ row.category }} · {{ questions|length }} questions</p>
+    <p class="mt-4 text-slate-400 max-w-xl mx-auto">
+      This works like a real interview: the interviewer asks a question, reacts to your answer and asks a follow-up.
+      Answer by voice or by typing, then compare with a model answer.
+    </p>
+    <p id="voiceNote" class="hidden mt-3 text-sm text-yellow-300"></p>
+    <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+      <button id="beginVoice" type="button" disabled class="px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold disabled:opacity-40 disabled:cursor-not-allowed">🎙 Begin voice interview</button>
+      <button id="beginText" type="button" class="px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 font-medium">Type my answers instead</button>
+    </div>
+  </div>
+
+  <!-- ===== Interview ===== -->
+  <div id="main" class="hidden">
+    <div class="flex items-center justify-between text-sm">
+      <span id="qCount" class="text-slate-300 font-medium"></span>
+      <span class="px-3 py-1 rounded-lg bg-pink-500/20 text-pink-300 font-mono">⏱ <span id="timer">00:00</span></span>
+    </div>
+    <div class="mt-3 h-2 rounded bg-white/10"><div id="progress" class="h-2 rounded bg-gradient-to-r from-pink-500 to-indigo-500" style="width:0%"></div></div>
+
+    <div class="mt-6 p-6 rounded-2xl bg-white/5 border border-white/10">
+      <span id="qCategory" class="text-xs px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 font-medium"></span>
+
+      <div id="chat" class="chat mt-4"></div>
+
+      <div id="inputArea" class="mt-4">
+        <div id="voicePanel" class="hidden flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
+          <div id="avatar" class="avatar" style="width:56px;height:56px;font-size:24px">🧑‍💼</div>
+          <div class="flex-1">
+            <p id="status" class="text-sm text-slate-200 font-medium"></p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button id="repeatBtn" type="button" class="vbtn">🔊 Repeat</button>
+              <button id="micBtn" type="button" class="vbtn">🎤 Start answering</button>
+              <button id="doneBtn" type="button" class="vbtn vbtn-primary hidden">✓ Done answering</button>
+            </div>
+          </div>
+          <label class="text-xs text-slate-400 flex items-center gap-1 cursor-pointer"><input type="checkbox" id="muteChk"> Mute</label>
+        </div>
+
+        <textarea id="answer" rows="4"
+          class="mt-3 w-full px-4 py-3 rounded-lg bg-white/10 border border-white/10 focus:outline-none focus:border-pink-400 text-slate-200"></textarea>
+        <div class="mt-2 flex items-center justify-between">
+          <button id="modelBtn" type="button" class="text-sm text-slate-400 hover:text-white">Skip to model answer</button>
+          <button id="sendBtn" type="button" disabled class="px-5 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold disabled:opacity-40 disabled:cursor-not-allowed">Send answer</button>
+        </div>
+      </div>
+
+      <div id="reviewArea" class="hidden mt-4">
+        <div class="p-4 rounded-xl bg-indigo-500/10 border border-indigo-400/30">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold uppercase tracking-wide text-indigo-300">Model answer</p>
+            <button id="readBtn" type="button" class="text-xs text-pink-300 hover:underline">🔊 Read aloud</button>
+          </div>
+          <p id="modelText" class="mt-2 text-slate-200 leading-relaxed"></p>
+        </div>
+        <p class="mt-5 text-sm text-slate-300">How well did you answer? <span class="text-slate-500">(1 = struggled, 5 = nailed it)</span></p>
+        <div class="mt-2 grid grid-cols-5 gap-2">
+          <button type="button" class="rate-btn" data-rate="1">1</button>
+          <button type="button" class="rate-btn" data-rate="2">2</button>
+          <button type="button" class="rate-btn" data-rate="3">3</button>
+          <button type="button" class="rate-btn" data-rate="4">4</button>
+          <button type="button" class="rate-btn" data-rate="5">5</button>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center justify-between">
+        <button id="skipBtn" type="button" class="text-sm text-slate-400 hover:text-white">Skip question</button>
+        <button id="nextBtn" type="button" disabled class="px-6 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold disabled:opacity-40 disabled:cursor-not-allowed">Next question</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const QUESTIONS = {{ questions | tojson }};
+  const CATEGORY = {{ row.category | tojson }};
+  const USER_NAME = {{ session.get('name', '') | tojson }};
+  const FINISH_URL = {{ url_for('interview_finish', sid=row.id) | tojson }};
+  const TRANSCRIBE_URL = {{ url_for('interview_transcribe') | tojson }};
+  const AI_ENABLED = {{ ai_enabled | tojson }};
+  const CSRF = {{ csrf_token() | tojson }};
+  const total = QUESTIONS.length;
+  const FIRST = (USER_NAME || "there").split(" ")[0];
+  const ACKS = ["Thank you.", "Got it, thanks.", "Interesting.", "Okay, that makes sense.", "Alright."];
+  const MIC_MSG = "Microphone access was blocked or no microphone was found. Allow it from the address bar, or continue by typing.";
+  const results = [];
+  const $ = id => document.getElementById(id);
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const canSpeak = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+  const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+
+  let idx = 0, rating = 0, seconds = 0, timerId = null, ackIdx = 0, flow = 0;
+  let voiceMode = false, muted = false, inputOpen = false, busy = false, uiState = "idle";
+  let phase = "main", qState = { main: "", followup: "", elaborated: false }, lastLine = "";
+  let voiceEngine = "none", engine = "none", aiFallbackOk = false;
+  let rec = null, listening = false, baseText = "", finalText = "", listenMs = 0, listenStart = 0;
+  let mediaStream = null, recorder = null, chunks = [], maxTimer = null;
+  let speakToken = 0, pickedVoice = null;
+
+  const FILLERS = /\b(um+|uh+|erm|like|you know|basically|actually|literally|i mean|sort of|kind of)\b/gi;
+  const wordCount = t => (t || "").trim().split(/\s+/).filter(Boolean).length;
+  const countFillers = t => { const m = (t || "").match(FILLERS); return m ? m.length : 0; };
+  const ack = () => ACKS[(ackIdx++) % ACKS.length];
+
+  async function postJson(url, body) {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": CSRF, "X-Requested-With": "fetch" }, body: JSON.stringify(body) });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (!j) throw new Error("Unexpected server response.");
+    return j;
+  }
+
+  // ---------- chat ----------
+  function addBubble(who, text) {
+    const d = document.createElement("div");
+    d.className = "bubble " + who;
+    d.textContent = text;
+    $("chat").appendChild(d);
+    $("chat").scrollTop = $("chat").scrollHeight;
+  }
+
+  // The interviewer says something: show it, speak it (voice mode), then continue.
+  function say(text, done, spoken) {
+    const f = flow;
+    lastLine = spoken || text;
+    setInputOpen(false);
+    if (voiceMode) {
+      addBubble("ai", text);
+      speak(spoken || text, () => { if (f !== flow) return; setState("idle"); if (done) done(); });
+    } else {
+      setTimeout(() => { if (f !== flow) return; addBubble("ai", text); if (done) done(); }, 450);
+    }
+  }
+
+  // ---------- text to speech ----------
+  function pickVoice() {
+    if (!canSpeak) return;
+    const vs = speechSynthesis.getVoices() || [];
+    pickedVoice = vs.find(v => v.lang === "en-IN") || vs.find(v => v.lang === "en-GB") || vs.find(v => (v.lang || "").startsWith("en")) || null;
+  }
+  if (canSpeak) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function stopSpeaking() { speakToken++; if (canSpeak) speechSynthesis.cancel(); }
+
+  function speak(text, done) {
+    const token = ++speakToken;
+    if (!canSpeak || muted) { if (done) done(); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    if (pickedVoice) { u.voice = pickedVoice; u.lang = pickedVoice.lang; } else { u.lang = "en-IN"; }
+    u.rate = 0.95;
+    const finish = () => { if (token === speakToken && done) done(); };
+    u.onend = finish; u.onerror = finish;
+    setState("speaking");
+    speechSynthesis.speak(u);
+  }
+
+  // ---------- engine 1: the browser's own speech recognition (Chrome, Edge) ----------
+  function ensureRecognizer() {
+    if (rec) return;
+    rec = new SR();
+    rec.lang = "en-IN"; rec.continuous = true; rec.interimResults = true;
+    rec.onresult = e => {
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i];
+        if (r.isFinal) finalText += r[0].transcript + " "; else interim += r[0].transcript;
+      }
+      $("answer").value = (baseText + " " + finalText + interim).replace(/\s+/g, " ").trim();
+    };
+    rec.onend = () => { if (listening && engine === "browser") { try { rec.start(); } catch (e) {} } };
+    rec.onerror = e => {
+      if (e.error === "no-speech" || e.error === "aborted") return;
+      if (e.error === "network" && aiFallbackOk && engine === "browser") { switchToAi(); return; }
+      const msgs = {
+        "not-allowed": MIC_MSG,
+        "service-not-allowed": "Speech recognition is not allowed in this browser. Continuing in typing mode.",
+        "audio-capture": MIC_MSG,
+        "network": "The speech service could not be reached. Check your internet connection. Browsers like Brave block it, so use Google Chrome or Microsoft Edge for voice answers. Continuing in typing mode."
+      };
+      if (msgs[e.error]) voiceFailed(msgs[e.error]);
+    };
+  }
+
+  function switchToAi() {
+    if (listening) { listening = false; listenMs += Date.now() - listenStart; }
+    try { rec.stop(); } catch (e) {}
+    engine = "ai";
+    startListening();
+  }
+
+  // ---------- engine 2: record audio, Gemini transcribes it (works in any browser) ----------
+  async function ensureMic() { if (!mediaStream) mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+
+  async function startRecording() {
+    try {
+      await ensureMic();
+      if (!inputOpen) return;
+      chunks = [];
+      recorder = new MediaRecorder(mediaStream);
+      recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      recorder.start();
+      listening = true; listenStart = Date.now();
+      setState("listening");
+      clearTimeout(maxTimer);
+      maxTimer = setTimeout(() => { if (listening) $("doneBtn").click(); }, 180000);
+    } catch (e) { voiceFailed(MIC_MSG); }
+  }
+
+  function abortRecording() {
+    clearTimeout(maxTimer);
+    if (!listening) return;
+    listening = false; listenMs += Date.now() - listenStart;
+    try { if (recorder && recorder.state !== "inactive") { recorder.onstop = null; recorder.stop(); } } catch (e) {}
+  }
+
+  async function transcribeCurrent() {
+    clearTimeout(maxTimer);
+    if (!listening || !recorder) return;
+    listening = false; listenMs += Date.now() - listenStart;
+    setState("busy");
+    const blob = await new Promise(resolve => {
+      const guard = setTimeout(() => resolve(null), 4000);
+      recorder.onstop = () => { clearTimeout(guard); resolve(new Blob(chunks, { type: recorder.mimeType || "audio/webm" })); };
+      try { recorder.stop(); } catch (e) { clearTimeout(guard); resolve(null); }
+    });
+    try {
+      if (!blob || blob.size < 500) throw new Error("No audio was captured. Please check your microphone.");
+      const text = await transcribe(await blobToWav(blob));
+      if (!text) alert("No speech was detected in your recording. You can type your answer instead.");
+      $("answer").value = (baseText + " " + text).replace(/\s+/g, " ").trim();
+    } catch (e) { alert(e.message || "Could not transcribe your answer. You can type it instead."); }
+  }
+
+  async function transcribe(wav) {
+    const fd = new FormData();
+    fd.append("audio", wav, "answer.wav");
+    fd.append("qid", QUESTIONS[idx].id);
+    fd.append("csrf_token", CSRF);
+    const r = await fetch(TRANSCRIBE_URL, { method: "POST", body: fd, headers: { "X-Requested-With": "fetch" } });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (!j) throw new Error("Unexpected server response while transcribing.");
+    if (!j.ok) throw new Error(j.error || "Transcription failed.");
+    return (j.text || "").trim();
+  }
+
+  async function blobToWav(blob) {
+    const buf = await blob.arrayBuffer();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    let audio;
+    try { audio = await ctx.decodeAudioData(buf); } finally { try { ctx.close(); } catch (e) {} }
+    const rate = 16000;
+    const offline = new OfflineAudioContext(1, Math.max(1, Math.ceil(audio.duration * rate)), rate);
+    const src = offline.createBufferSource();
+    src.buffer = audio; src.connect(offline.destination); src.start();
+    return encodeWav((await offline.startRendering()).getChannelData(0), rate);
+  }
+
+  function encodeWav(samples, rate) {
+    const buffer = new ArrayBuffer(44 + samples.length * 2);
+    const v = new DataView(buffer);
+    const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    str(0, "RIFF"); v.setUint32(4, 36 + samples.length * 2, true); str(8, "WAVE");
+    str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    str(36, "data"); v.setUint32(40, samples.length * 2, true);
+    let o = 44;
+    for (let i = 0; i < samples.length; i++, o += 2) { const s = Math.max(-1, Math.min(1, samples[i])); v.setInt16(o, s < 0 ? s * 0x8000 : s * 0x7FFF, true); }
+    return new Blob([buffer], { type: "audio/wav" });
+  }
+
+  // ---------- shared listening controls ----------
+  function startListening() {
+    if (!voiceMode || !inputOpen || listening) return;
+    baseText = $("answer").value.trim();
+    if (engine === "ai") { startRecording(); return; }
+    ensureRecognizer();
+    finalText = "";
+    listening = true; listenStart = Date.now();
+    try { rec.start(); } catch (e) {}
+    setState("listening");
+  }
+
+  function stopListening() {
+    if (!listening) return;
+    if (engine === "ai") { abortRecording(); return; }
+    listening = false; listenMs += Date.now() - listenStart;
+    try { rec.stop(); } catch (e) {}
+  }
+
+  function voiceFailed(message) {
+    stopListening(); stopSpeaking();
+    voiceMode = false; engine = "none";
+    $("voicePanel").classList.add("hidden");
+    $("answer").placeholder = "Type your answer here.";
+    setInputOpen(inputOpen);
+    alert(message);
+  }
+
+  // ---------- UI state ----------
+  function setState(s) {
+    uiState = s;
+    $("avatar").classList.toggle("speaking", s === "speaking");
+    $("avatar").classList.toggle("listening", s === "listening");
+    const msg = {
+      speaking: "Interviewer is speaking…",
+      listening: engine === "ai" ? "Recording… speak your answer, then press Done." : "Listening… speak your answer, then press Done.",
+      busy: "Transcribing your answer with AI…",
+      idle: inputOpen ? "Your turn. Press the mic to answer." : "…"
+    };
+    $("status").textContent = msg[s];
+    refreshControls();
+  }
+  function refreshControls() {
+    $("micBtn").classList.toggle("hidden", !(uiState === "idle" && inputOpen));
+    $("doneBtn").classList.toggle("hidden", uiState !== "listening");
+  }
+  function setInputOpen(open) {
+    inputOpen = open;
+    $("sendBtn").disabled = !open;
+    refreshControls();
+  }
+
+  function fmt(s) { return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+  function startTimer() {
+    clearInterval(timerId); seconds = 0; $("timer").textContent = fmt(0);
+    timerId = setInterval(() => { seconds++; $("timer").textContent = fmt(seconds); }, 1000);
+  }
+
+  // ---------- the interview conversation ----------
+  function openInput() {
+    setInputOpen(true);
+    if (voiceMode) startListening(); else $("answer").focus({ preventScroll: true });
+  }
+
+  function showQuestion() {
+    flow++; stopListening(); stopSpeaking();
+    const q = QUESTIONS[idx];
+    rating = 0; listenMs = 0; phase = "main";
+    qState = { main: "", followup: "", elaborated: false };
+    $("qCount").textContent = "Question " + (idx + 1) + " of " + total;
+    $("progress").style.width = (idx / total * 100) + "%";
+    $("qCategory").textContent = q.category;
+    $("chat").innerHTML = "";
+    $("answer").value = ""; baseText = "";
+    $("reviewArea").classList.add("hidden");
+    $("inputArea").classList.remove("hidden");
+    document.querySelectorAll("[data-rate]").forEach(b => b.classList.remove("rate-on"));
+    $("nextBtn").disabled = true;
+    $("nextBtn").textContent = idx === total - 1 ? "Finish interview" : "Next question";
+    startTimer();
+
+    const ask = () => say("Question " + (idx + 1) + ". " + q.question, openInput);
+    if (idx === 0) {
+      const topic = CATEGORY === "Mixed" ? "a mix of topics" : CATEGORY;
+      say("Hello " + FIRST + "! Thanks for joining. Today's topic is " + topic + ", with " + total + " questions. Let's begin.", ask);
+    } else { ask(); }
+  }
+
+  function handleAnswered(text) {
+    const q = QUESTIONS[idx];
+    if (phase === "main") {
+      qState.main = text;
+      if (!text) { say("No problem. Let's look at the model answer.", enterReview); return; }
+      if (wordCount(text) < 15 && !qState.elaborated) {
+        qState.elaborated = true; phase = "elaborate";
+        say("Could you elaborate a little more on that?", openInput);
+        return;
+      }
+      if (!q.followup) { say(ack() + " Let's compare with a model answer.", enterReview); return; }
+      phase = "followup";
+      say(ack() + " " + q.followup, openInput);
+    } else if (phase === "elaborate") {
+      qState.main = (qState.main + " " + text).trim();
+      if (!q.followup) { say(ack() + " Let's compare with a model answer.", enterReview); return; }
+      phase = "followup";
+      say(ack() + " " + q.followup, openInput);
+    } else if (phase === "followup") {
+      qState.followup = text;
+      say("Thank you. Let's see how that compares with a model answer.", enterReview);
+    }
+  }
+
+  async function submitAnswer() {
+    if (busy || !inputOpen) return;
+    busy = true;
+    const f = flow;
+    try {
+      if (engine === "ai") await transcribeCurrent(); else stopListening();
+      if (f !== flow) return;
+      const text = $("answer").value.trim();
+      $("answer").value = ""; baseText = "";
+      if (text) addBubble("me", text);
+      setInputOpen(false);
+      handleAnswered(text);
+    } finally { busy = false; }
+  }
+
+  function collectPending() {
+    const pending = $("answer").value.trim();
+    if (!pending) return;
+    if (phase === "followup") qState.followup = (qState.followup + " " + pending).trim();
+    else if (phase !== "review") qState.main = (qState.main + " " + pending).trim();
+    $("answer").value = "";
+  }
+
+  function enterReview() {
+    flow++; stopListening(); stopSpeaking();
+    collectPending();
+    phase = "review"; setInputOpen(false);
+    $("inputArea").classList.add("hidden");
+    $("reviewArea").classList.remove("hidden");
+    $("modelText").textContent = QUESTIONS[idx].model;
+  }
+
+  function record(r) {
+    flow++; stopListening(); stopSpeaking();
+    collectPending();
+    const both = (qState.main + " " + qState.followup).trim();
+    results.push({
+      id: QUESTIONS[idx].id, rating: r, answer: qState.main, followup_answer: qState.followup,
+      voice: voiceMode && listenMs > 0, seconds: Math.round(listenMs / 1000),
+      words: wordCount(both), fillers: countFillers(both)
+    });
+    idx++;
+    if (idx >= total) closing(); else showQuestion();
+  }
+
+  function closing() {
+    clearInterval(timerId);
+    $("progress").style.width = "100%";
+    $("reviewArea").classList.add("hidden"); $("inputArea").classList.add("hidden");
+    $("nextBtn").disabled = true; $("nextBtn").textContent = "Saving…";
+    say("Thank you for your time, " + FIRST + ". That was the last question. Let me prepare your report.", finish);
+  }
+
+  async function finish() {
+    try {
+      const j = await postJson(FINISH_URL, { results });
+      if (j.ok) { window.location = j.url; return; }
+      throw new Error(j.error || "Save failed");
+    } catch (e) {
+      alert("Could not save your session. Please check your connection and try again.");
+      $("nextBtn").textContent = "Try again"; $("nextBtn").disabled = false;
+      $("nextBtn").onclick = finish;
+    }
+  }
+
+  // ---------- intro and events ----------
+  async function setupIntro() {
+    let isBrave = false;
+    try { if (navigator.brave && navigator.brave.isBrave) isBrave = await navigator.brave.isBrave(); } catch (e) {}
+    const nativeOk = !!SR && !isBrave;
+    const aiOk = AI_ENABLED && canRecord;
+    aiFallbackOk = aiOk;
+    voiceEngine = nativeOk ? "browser" : (aiOk ? "ai" : "none");
+    const note = $("voiceNote");
+    if (voiceEngine === "ai") {
+      note.textContent = (isBrave ? "Brave blocks the built-in speech recognition. " : "This browser has no built-in speech recognition. ") +
+        "Your voice will be recorded and transcribed by Gemini AI when you press Done (takes a few seconds).";
+      note.classList.remove("hidden");
+    } else if (voiceEngine === "none") {
+      note.textContent = "Voice answers work in Google Chrome or Microsoft Edge. To use voice in this browser, add a Gemini API key (see README.md). You can still type your answers.";
+      note.classList.remove("hidden");
+    }
+    $("beginVoice").disabled = voiceEngine === "none";
+  }
+
+  async function begin(wantVoice) {
+    voiceMode = wantVoice && voiceEngine !== "none";
+    engine = voiceMode ? voiceEngine : "none";
+    if (voiceMode && engine === "ai") {
+      try { await ensureMic(); } catch (e) { voiceMode = false; engine = "none"; alert(MIC_MSG); }
+    }
+    $("intro").classList.add("hidden");
+    $("main").classList.remove("hidden");
+    $("voicePanel").classList.toggle("hidden", !voiceMode);
+    $("answer").placeholder = voiceMode ? "Your spoken answer appears here. You can edit it before sending." : "Type your answer here, then press Send answer.";
+    if (total) showQuestion();
+  }
+
+  $("beginVoice").onclick = () => begin(true);
+  $("beginText").onclick = () => begin(false);
+  setupIntro();
+
+  $("micBtn").onclick = () => startListening();
+  $("doneBtn").onclick = () => submitAnswer();
+  $("sendBtn").onclick = () => submitAnswer();
+  $("answer").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) submitAnswer(); });
+  $("repeatBtn").onclick = () => { stopListening(); speak(lastLine, () => { setState("idle"); if (inputOpen) startListening(); }); };
+  $("muteChk").onchange = e => { muted = e.target.checked; if (muted) { stopSpeaking(); setState("idle"); } };
+  $("modelBtn").onclick = () => enterReview();
+  $("readBtn").onclick = () => speak(QUESTIONS[idx].model, () => setState("idle"));
+  document.querySelectorAll("[data-rate]").forEach(btn => btn.onclick = () => {
+    rating = Number(btn.dataset.rate);
+    document.querySelectorAll("[data-rate]").forEach(b => b.classList.toggle("rate-on", b === btn));
+    $("nextBtn").disabled = false;
+  });
+  $("nextBtn").onclick = () => record(rating);
+  $("skipBtn").onclick = () => record(0);
+
+  window.addEventListener("beforeunload", () => {
+    if (canSpeak) speechSynthesis.cancel();
+    if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
+  });
+</script>
+{% endblock %}

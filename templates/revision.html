@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 md:px-8 py-10">
+  <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 text-xs font-medium">Spaced repetition</span>
+  <h1 class="mt-4 text-3xl font-bold text-white">Revision Queue</h1>
+  <p class="mt-2 text-slate-400">Every question you get wrong comes back after 1 day. Answer it correctly and the gap grows to {{ intervals[1:] | join(', ') }} days, until you really know it.</p>
+
+  <div class="mt-6 grid sm:grid-cols-2 gap-4">
+    <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+      <p class="text-sm text-slate-400">Due today</p>
+      <p class="text-5xl font-extrabold text-white">{{ due_count }}</p>
+      {% if due_count %}
+      <form method="POST" action="{{ url_for('revision_start') }}" class="mt-4">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button id="startRevision" class="px-5 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold">Start revision (up to 10)</button>
+      </form>
+      {% else %}<p class="mt-3 text-sm text-green-300">Nothing is due. Great job!</p>{% endif %}
+    </div>
+    <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+      <p class="text-sm text-slate-400">In your queue</p>
+      <p class="text-5xl font-extrabold text-white">{{ total }}</p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        {% for s, n in by_subject.items() %}<span class="text-xs px-2 py-1 rounded-full bg-indigo-500/20 text-indigo-200">{{ s }}: {{ n }}</span>{% else %}
+        <span class="text-sm text-slate-500">Wrong answers from assessments and practice tests appear here.</span>{% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {% if upcoming %}
+  <h2 class="mt-8 mb-3 text-lg font-semibold text-white">Coming up</h2>
+  <div class="space-y-2">
+    {% for day, n in upcoming %}<div class="flex justify-between p-3 rounded-xl bg-white/5 border border-white/10 text-sm"><span class="text-slate-300">{{ day }}</span><span class="text-slate-400">{{ n }} question{{ 's' if n != 1 }}</span></div>{% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="mt-8 flex gap-3">
+    <a href="{{ url_for('practice') }}" class="px-5 py-3 rounded-xl border border-white/20 hover:bg-white/10">Practice tests</a>
+    <a href="{{ url_for('dashboard') }}" class="px-5 py-3 rounded-xl border border-white/20 hover:bg-white/10">Dashboard</a>
+  </div>
+</div>
+{% endblock %}

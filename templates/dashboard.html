@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+{% from "_macros.html" import ai_button %}
+<div class="px-6 md:px-16 py-10 max-w-6xl mx-auto">
+
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-bold text-white">Welcome back, {{ session['name'] }}</h1>
+      <p class="text-slate-400 mt-1">Target role: <span class="text-pink-300 font-medium">{{ session['role'] }}</span></p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <div class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm"><span class="text-lg">🔥</span> <b class="text-white">{{ stats.streak }}</b> day streak</div>
+      <a href="{{ url_for('achievements') }}" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-pink-400/60 text-sm">
+        <span class="text-lg">⭐</span> <b class="text-white">{{ stats.xp }}</b> XP · {{ stats.title }}
+      </a>
+    </div>
+  </div>
+  {% if stats.next_title %}
+  <div class="mt-3 h-1.5 rounded bg-white/10"><div class="h-1.5 rounded bg-gradient-to-r from-pink-500 to-indigo-500" style="width: {{ [100, (stats.xp * 100 / stats.next_title[0]) | round | int] | min }}%"></div></div>
+  <p class="mt-1 text-xs text-slate-500">{{ stats.next_title[0] - stats.xp }} XP to reach {{ stats.next_title[1] }}</p>
+  {% endif %}
+
+  <h2 class="mt-8 mb-3 text-lg font-semibold text-white">Today</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+      <p class="text-xs text-slate-400">🔥 Daily challenge</p>
+      <p class="mt-1 font-semibold text-white">{{ daily.problem.title }}</p>
+      <p class="text-xs text-slate-500">Level {{ daily.problem.level }} · {{ daily.problem.topic }}</p>
+      {% if daily.completed %}
+        <p class="mt-3 text-sm text-green-300">✅ Completed today. +20 XP</p>
+      {% else %}
+        <a href="{{ url_for('coding_problem', pid=daily.problem.id) }}" class="block mt-3 px-3 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-indigo-500 text-center text-sm text-white font-semibold">Solve it</a>
+      {% endif %}
+    </div>
+    <a href="{{ url_for('revision') }}" class="block p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-400/60">
+      <p class="text-xs text-slate-400">🔁 Revision queue</p>
+      <p class="mt-1 text-3xl font-extrabold text-white">{{ revision_due }}</p>
+      <p class="text-xs text-slate-500">{{ 'questions due today' if revision_due else 'nothing due, nice!' }}</p>
+    </a>
+    <a href="{{ url_for('habits') }}" class="block p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-400/60">
+      <p class="text-xs text-slate-400">✅ Habits today</p>
+      <p class="mt-1 text-3xl font-extrabold text-white">{{ habits_done }}<span class="text-lg text-slate-500"> / {{ habits_total }}</span></p>
+      <p class="text-xs text-slate-500">{{ 'tap to check them off' if habits_total else 'add your first habit' }}</p>
+    </a>
+    <a href="{{ url_for('time_tracker') }}" class="block p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-400/60">
+      <p class="text-xs text-slate-400">⏱ Study time today</p>
+      <p class="mt-1 text-3xl font-extrabold text-white">{{ (time_today / 60) | round(1) }}<span class="text-lg text-slate-500"> h</span></p>
+      <p class="text-xs text-slate-500">{{ time_today }} minutes logged</p>
+    </a>
+  </div>
+
+  {% if last %}
+  <div class="grid md:grid-cols-3 gap-6 mt-8">
+    <div class="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col items-center justify-center text-center">
+      <p class="text-sm text-slate-400 mb-4">Placement readiness</p>
+      <div class="w-40 h-40 rounded-full flex items-center justify-center" style="background: conic-gradient(#ec4899 {{ last.percent }}%, rgba(255,255,255,0.10) 0);">
+        <div class="w-32 h-32 rounded-full bg-[#0f0a1e] flex flex-col items-center justify-center">
+          <span class="text-4xl font-extrabold text-white">{{ last.percent }}%</span>
+          <span class="text-xs text-slate-400">{{ last.level }}</span>
+        </div>
+      </div>
+      <a href="{{ url_for('result', attempt_id=last.id) }}" class="mt-4 text-sm text-pink-300 hover:underline">View detailed results</a>
+    </div>
+    <div class="md:col-span-2 p-6 rounded-2xl bg-white/5 border border-white/10">
+      <p class="text-sm text-slate-400 mb-3">Performance by subject (%)</p>
+      <div class="h-56"><canvas id="subjectChart"></canvas></div>
+    </div>
+  </div>
+  <div class="mt-6 p-6 rounded-2xl bg-white/5 border border-white/10">
+    <p class="text-sm text-slate-400 mb-3">Your progress over time</p>
+    {% if attempts_count >= 2 %}<div class="h-48"><canvas id="historyChart"></canvas></div>
+    {% else %}<p class="text-slate-400">Retake the assessment after a week of study to see your progress here.</p>{% endif %}
+  </div>
+  {% else %}
+  <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-pink-500/15 to-indigo-500/15 border border-pink-400/30">
+    <h3 class="text-lg font-semibold text-white">Start with the placement assessment</h3>
+    <p class="mt-1 text-slate-300">28 adaptive questions in 25 minutes. It finds your level, then builds your roadmap and timetable.</p>
+    <a href="{{ url_for('test') }}" class="inline-block mt-4 px-5 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold">Start assessment</a>
+  </div>
+  {% endif %}
+
+  <h2 class="mt-10 mb-3 text-lg font-semibold text-white">Explore</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {% set cards = [
+      ('🎯', 'Adaptive Assessment', 'Find your level, one question at a time.', 'test', 'Retake assessment' if last else 'Start assessment'),
+      ('📚', 'Practice Tests', 'Subject-wise questions with instant feedback.', 'practice', 'Practise now'),
+      ('💻', 'Coding Practice', 'Level ' ~ stats.unlocked ~ ' · ' ~ stats.solved ~ ' problems solved.', 'coding', 'Continue coding' if stats.solved else 'Start coding'),
+      ('🗺️', 'Roadmap', 'A study plan built around your weak subjects.', 'roadmap', 'View roadmap'),
+      ('📄', 'Resume Builder', 'Live preview, 5 templates, ATS checklist.', 'resume', 'Open resume builder'),
+      ('🔎', 'Job Description Matcher', 'See which skills your resume is missing.', 'jd', 'Match a job'),
+      ('🎤', 'Mock Interview', ('Last session: ' ~ ((last_interview.avg_rating * 100 / 5) | round | int) ~ '% confidence.') if last_interview else 'Conversations with follow-up questions.', 'interview', 'Start practising'),
+      ('📌', 'Job Tracker', (jobs_total ~ ' application' ~ ('s' if jobs_total != 1 else '') ~ ' tracked.') if jobs_total else 'Track applications and deadlines.', 'jobs', 'Open job tracker'),
+      ('🗓️', 'Weekly Timetable', 'Plan your week around your weak subjects.', 'planner', 'Open planner'),
+    ] %}
+    {% for icon, title, text, endpoint, cta in cards %}
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+      <div class="text-2xl">{{ icon }}</div>
+      <h3 class="mt-2 text-lg font-semibold text-white">{{ title }}</h3>
+      <p class="text-sm text-slate-400 mt-1">{{ text }}</p>
+      <a href="{{ url_for(endpoint) }}" class="block mt-3 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-center text-white text-sm font-medium">{{ cta }}</a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% if chart %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  Chart.defaults.color = "#94a3b8";
+  Chart.defaults.borderColor = "rgba(255,255,255,0.08)";
+  new Chart(document.getElementById("subjectChart"), {
+    type: "bar",
+    data: { labels: {{ chart.subject_labels | tojson }}, datasets: [{ data: {{ chart.subject_values | tojson }}, backgroundColor: "rgba(236,72,153,0.7)", borderRadius: 8 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 100 } } }
+  });
+  {% if attempts_count >= 2 %}
+  new Chart(document.getElementById("historyChart"), {
+    type: "line",
+    data: { labels: {{ chart.history_labels | tojson }}, datasets: [{ data: {{ chart.history_values | tojson }}, borderColor: "#818cf8", backgroundColor: "rgba(129,140,248,0.2)", fill: true, tension: 0.3 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 100 } } }
+  });
+  {% endif %}
+</script>
+{% endif %}
+{% endblock %}

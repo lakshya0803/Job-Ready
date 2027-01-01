@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="glow min-h-[65vh] flex items-center justify-center px-4 text-center">
+  <div class="max-w-md">
+    <p class="text-7xl font-extrabold bg-gradient-to-r from-pink-400 to-indigo-400 bg-clip-text text-transparent">{{ code }}</p>
+    <h1 class="mt-4 text-2xl font-bold text-white">{{ title }}</h1>
+    <p class="mt-2 text-slate-400">{{ message }}</p>
+    <a href="{{ url_for('index') }}" class="inline-block mt-6 px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold">Back to home</a>
+  </div>
+</div>
+{% endblock %}

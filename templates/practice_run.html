@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+{% from "_macros.html" import ai_button %}
+<div class="max-w-3xl mx-auto px-4 py-8">
+  <div class="flex items-center justify-between text-sm">
+    <span class="text-white font-semibold">{{ 'Revision session' if run.kind == 'revision' else 'Practice: ' ~ run.subject }}</span>
+    <span id="count" class="text-slate-400"></span>
+  </div>
+  <div class="mt-2 h-2 rounded bg-white/10"><div id="bar" class="h-2 rounded bg-gradient-to-r from-pink-500 to-indigo-500" style="width:0%"></div></div>
+
+  <div id="quiz" class="mt-5 p-6 rounded-2xl bg-white/5 border border-white/10">
+    <div class="flex items-center justify-between">
+      <span id="subject" class="text-xs px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 font-medium"></span>
+      <span id="diff" class="text-xs text-slate-400"></span>
+    </div>
+    <p id="qtext" class="mt-4 text-lg font-semibold text-white"></p>
+    <div id="options" class="mt-4 space-y-2"></div>
+    <div id="feedback" class="hidden mt-5 p-4 rounded-xl border">
+      <p id="verdict" class="font-semibold"></p>
+      <p id="explain" class="mt-1 text-sm text-slate-200"></p>
+      {{ ai_button('practice_explain', 'Why is my answer wrong? (AI)', 'ai-explain') }}
+    </div>
+    <div class="mt-5 flex justify-end"><button id="nextBtn" type="button" class="hidden px-6 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold">Next question</button></div>
+  </div>
+
+  <div id="summary" class="hidden mt-5">
+    <div class="p-8 rounded-2xl bg-white/5 border border-white/10 text-center">
+      <p class="text-slate-400">Your score</p>
+      <h1 id="scoreBig" class="text-6xl font-extrabold bg-gradient-to-r from-pink-400 to-indigo-400 bg-clip-text text-transparent"></h1>
+      <p id="scoreText" class="mt-2 text-slate-300"></p>
+      <p class="mt-3 text-sm text-slate-400">{% if run.kind == 'revision' %}Correct answers move to a longer review interval. Wrong ones come back tomorrow.{% else %}Questions you missed were added to your revision queue.{% endif %}</p>
+    </div>
+    <h2 class="mt-6 mb-3 text-lg font-semibold text-white">Review</h2>
+    <div id="review" class="space-y-3"></div>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="{{ url_for('practice') }}" class="px-5 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold">Practise again</a>
+      <a href="{{ url_for('revision') }}" class="px-5 py-3 rounded-xl border border-white/20 hover:bg-white/10">Revision queue</a>
+      <a href="{{ url_for('dashboard') }}" class="px-5 py-3 rounded-xl border border-white/20 hover:bg-white/10">Dashboard</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const RUN = {{ run.id }};
+  const QUESTIONS = {{ questions | tojson }};
+  const DONE = {{ done | tojson }};
+  const CSRF = {{ csrf_token() | tojson }};
+  const $ = id => document.getElementById(id);
+  const DIFF = { 1: "Easy", 2: "Medium", 3: "Hard" };
+  const answers = {};                      // qid -> {choice, correct, answer, explanation}
+  Object.keys(DONE).forEach(k => answers[k] = DONE[k]);
+  let idx = QUESTIONS.findIndex(q => !(q.id in answers)), locked = false;
+  if (idx === -1) idx = QUESTIONS.length;
+
+  function paintOptions(q, a) {
+    document.querySelectorAll(".opt").forEach((b, i) => {
+      b.disabled = true;
+      b.classList.remove("hover:bg-white/10");
+      if (i === a.answer) b.classList.add("border-green-400", "bg-green-500/10");
+      else if (i === a.choice) b.classList.add("border-red-400", "bg-red-500/10");
+    });
+  }
+  function showFeedback(a) {
+    const f = $("feedback");
+    f.classList.remove("hidden");
+    f.className = "mt-5 p-4 rounded-xl border " + (a.correct ? "border-green-400/40 bg-green-500/10" : "border-red-400/40 bg-red-500/10");
+    $("verdict").textContent = a.correct ? "✓ Correct" : "✗ Not quite";
+    $("verdict").className = "font-semibold " + (a.correct ? "text-green-300" : "text-red-300");
+    $("explain").textContent = a.explanation;
+    $("ai-explain").textContent = "";
+    $("nextBtn").classList.remove("hidden");
+    $("nextBtn").textContent = idx === QUESTIONS.length - 1 ? "See results" : "Next question";
+  }
+
+  function render() {
+    if (idx >= QUESTIONS.length) return summary();
+    const q = QUESTIONS[idx];
+    $("count").textContent = "Question " + (idx + 1) + " of " + QUESTIONS.length;
+    $("bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+    $("subject").textContent = q.subject; $("diff").textContent = DIFF[q.difficulty];
+    $("qtext").textContent = q.question;
+    $("feedback").classList.add("hidden"); $("nextBtn").classList.add("hidden");
+    const box = $("options"); box.innerHTML = "";
+    q.options.forEach((text, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt w-full text-left p-3 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10";
+      b.textContent = (i + 1) + ". " + text;
+      b.onclick = () => choose(i);
+      box.appendChild(b);
+    });
+    if (q.id in answers) { paintOptions(q, answers[q.id]); showFeedback(answers[q.id]); }
+  }
+
+  async function choose(i) {
+    if (locked) return; locked = true;
+    const q = QUESTIONS[idx];
+    try {
+      const r = await fetch("/practice/" + RUN + "/answer", { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": CSRF, "X-Requested-With": "fetch" }, body: JSON.stringify({ qid: q.id, choice: i }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || "Could not save your answer.");
+      answers[q.id] = { choice: i, correct: j.correct, answer: j.answer, explanation: j.explanation };
+      paintOptions(q, answers[q.id]); showFeedback(answers[q.id]);
+    } catch (e) { alert(e.message); }
+    locked = false;
+  }
+
+  function summary() {
+    $("quiz").classList.add("hidden"); $("summary").classList.remove("hidden");
+    $("bar").style.width = "100%"; $("count").textContent = "Finished";
+    const total = QUESTIONS.length, correct = QUESTIONS.filter(q => answers[q.id] && answers[q.id].correct).length;
+    $("scoreBig").textContent = Math.round(correct * 100 / total) + "%";
+    $("scoreText").textContent = correct + " of " + total + " correct";
+    const box = $("review"); box.innerHTML = "";
+    QUESTIONS.forEach((q, n) => {
+      const a = answers[q.id]; if (!a) return;
+      const d = document.createElement("div");
+      d.className = "p-4 rounded-xl border " + (a.correct ? "border-green-400/30 bg-green-500/5" : "border-red-400/30 bg-red-500/5");
+      const t = document.createElement("p"); t.className = "text-white font-medium"; t.textContent = (n + 1) + ". " + q.question; d.appendChild(t);
+      const y = document.createElement("p"); y.className = "mt-1 text-sm " + (a.correct ? "text-green-300" : "text-red-300");
+      y.textContent = "Your answer: " + q.options[a.choice]; d.appendChild(y);
+      if (!a.correct) { const c = document.createElement("p"); c.className = "text-sm text-green-300"; c.textContent = "Correct answer: " + q.options[a.answer]; d.appendChild(c); }
+      const e = document.createElement("p"); e.className = "mt-1 text-sm text-slate-300"; e.textContent = a.explanation; d.appendChild(e);
+      box.appendChild(d);
+    });
+  }
+
+  $("nextBtn").onclick = () => { idx++; render(); };
+  document.addEventListener("keydown", e => {
+    if (e.key >= "1" && e.key <= "4" && idx < QUESTIONS.length) { const q = QUESTIONS[idx]; if (!(q.id in answers) && Number(e.key) <= q.options.length) choose(Number(e.key) - 1); }
+    else if (e.key === "Enter" && !$("nextBtn").classList.contains("hidden")) $("nextBtn").click();
+  });
+  render();
+</script>
+{% endblock %}

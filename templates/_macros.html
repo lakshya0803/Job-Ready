@@ -1,0 +1,19 @@
+{# Reusable AI button. The wiring is ready: add the server handler later and the button starts working. #}
+{% macro ai_button(feature, label, target, ctx="") %}
+<div class="ai-wrap mt-3">
+  <button type="button" data-ai-feature="{{ feature }}" data-ai-target="{{ target }}"{% if ctx %} data-ai-ctx='{{ ctx }}'{% endif %}
+    class="px-3 py-1.5 rounded-lg border border-indigo-400/40 bg-indigo-500/10 text-indigo-200 text-sm hover:bg-indigo-500/20">
+    ✨ {{ label }} <span class="ml-1 text-[10px] uppercase tracking-wide text-pink-300">soon</span>
+  </button>
+  <p id="{{ target }}" class="mt-2 text-sm text-slate-400 whitespace-pre-line"></p>
+</div>
+{% endmacro %}
+
+{# Tabs shared by the three planner pages #}
+{% macro ptabs(active) %}
+<div class="flex flex-wrap gap-2 mb-6">
+  {% for key, label, endpoint in [('habits', '✅ Habits', 'habits'), ('time', '⏱ Study time', 'time_tracker'), ('planner', '🗓️ Timetable', 'planner')] %}
+  <a href="{{ url_for(endpoint) }}" class="px-4 py-2 rounded-lg text-sm font-semibold border {{ 'bg-gradient-to-r from-pink-500 to-indigo-500 text-white border-transparent' if key == active else 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10' }}">{{ label }}</a>
+  {% endfor %}
+</div>
+{% endmacro %}

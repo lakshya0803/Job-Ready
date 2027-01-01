@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-12">
+  <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 text-xs font-medium">Interview practice</span>
+  <h1 class="mt-4 text-3xl font-bold text-white">Mock Interview</h1>
+  <p class="mt-2 text-slate-400">
+    Practise like a real interview. In <b class="text-white">voice mode</b> the interviewer reads each question aloud
+    and you answer by speaking. Then reveal the model answer and rate yourself honestly.
+    You also get a speaking analysis (pace, answer length and filler words).
+  </p>
+  <p class="mt-2 text-sm text-slate-500">Voice mode needs a microphone and works best in Google Chrome or Microsoft Edge. You can always type instead.</p>
+
+  <form method="POST" action="{{ url_for('interview_start') }}" class="mt-8 p-6 rounded-2xl bg-white/5 border border-white/10 space-y-4">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div>
+      <label class="block text-sm text-slate-400 mb-1">Category</label>
+      <select name="category" class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-white/10 focus:outline-none focus:border-pink-400">
+        <option value="Mixed">Mixed (all categories)</option>
+        {% for name, n in counts.items() %}
+        <option value="{{ name }}">{{ name }} ({{ n }} questions)</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm text-slate-400 mb-1">Number of questions</label>
+      <select name="count" class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-white/10 focus:outline-none focus:border-pink-400">
+        <option value="5">5 questions (quick)</option>
+        <option value="8">8 questions</option>
+        <option value="10">10 questions (full round)</option>
+      </select>
+    </div>
+    <button id="startBtn" class="w-full py-3 rounded-lg bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold hover:opacity-90">
+      Start interview
+    </button>
+  </form>
+
+  <p class="mt-4 text-sm text-slate-500">
+    {% if ai_enabled %}✨ AI is on: voice works in any browser and you can get AI feedback on your answers.
+      <a href="{{ url_for('ai_check') }}" target="_blank" class="text-pink-300 hover:underline">Test AI connection</a>
+    {% else %}Want AI feedback and voice in every browser? Add a Gemini API key (see README.md).{% endif %}
+  </p>
+
+  {% if history %}
+  <h2 class="mt-10 mb-4 text-xl font-bold text-white">Recent sessions</h2>
+  <div class="space-y-3">
+    {% for h in history %}
+    <a href="{{ url_for('interview_result', sid=h.id) }}" class="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10 hover:border-pink-400/60">
+      <div>
+        <span class="text-white font-medium">{{ h.category }}</span>
+        <span class="ml-2 text-xs text-slate-500">{{ h.completed_at[:10] }}</span>
+      </div>
+      <span class="text-pink-300 font-semibold">{{ (h.avg_rating * 100 / 5) | round | int }}% confidence</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

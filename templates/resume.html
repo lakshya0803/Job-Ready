@@ -1,0 +1,411 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .rb-card { padding: 20px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+  .rb-card h3 { font-weight: 600; color: #fff; margin-bottom: 12px; }
+  .rb-label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+  .rb-field { box-sizing: border-box; width: 100%; padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); color: #e2e8f0; font-size: 14px; font-family: inherit; }
+  .rb-field:focus { outline: none; border-color: #f472b6; }
+  .rb-field option { background: #1e1b2e; }
+  textarea.rb-field { resize: vertical; min-height: 84px; }
+  .rb-item { padding: 14px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); margin-bottom: 12px; }
+  .rb-link { font-size: 13px; color: #f9a8d4; cursor: pointer; background: none; border: none; }
+  .rb-link:hover { text-decoration: underline; }
+  .rb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .rb-grid { grid-template-columns: 1fr; } }
+
+  /* ---- Resume paper (A4 at 96dpi = 794px wide) ---- */
+  .paper { background: #fff; color: #111; width: 794px; min-height: 1120px; padding: 48px 54px; box-sizing: border-box;
+           font-family: 'Inter', Arial, sans-serif; font-size: 13px; line-height: 1.45; }
+  .paper h1 { font-size: 30px; font-weight: 800; margin: 0; line-height: 1.15; }
+  .paper h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; margin: 0 0 6px; padding-bottom: 3px; border-bottom: 1.5px solid #ddd; }
+  .paper p { margin: 0; }
+  .paper ul { margin: 4px 0 0 18px; padding: 0; list-style: disc; }
+  .paper li { margin: 2px 0; }
+  .paper .r-title { font-size: 15px; margin-top: 2px; }
+  .paper .r-contact { margin-top: 6px; color: #444; font-size: 12px; }
+  .paper .r-sec { margin-top: 16px; }
+  .paper .r-item { margin-top: 8px; break-inside: avoid; }
+  .paper .r-row { display: flex; justify-content: space-between; gap: 12px; }
+  .paper .r-row span { color: #555; font-size: 12px; text-align: right; }
+  .paper .r-sub { color: #555; }
+
+  .tpl-modern .r-head { border-left: 5px solid #ec4899; padding-left: 14px; }
+  .tpl-modern h2 { color: #6366f1; border-bottom-color: #c7d2fe; }
+  .tpl-modern .r-title { color: #ec4899; font-weight: 600; }
+
+  .tpl-classic { font-family: Georgia, 'Times New Roman', serif; }
+  .tpl-classic .r-head { text-align: center; }
+  .tpl-classic h1 { font-weight: 700; }
+  .tpl-classic h2 { color: #000; border-bottom: 1px solid #000; }
+  .tpl-classic .r-title { font-style: italic; }
+
+  /* Minimal: airy, light, understated */
+  .tpl-minimal .r-head { padding-bottom: 14px; border-bottom: 1px solid #e5e7eb; }
+  .tpl-minimal h1 { font-size: 28px; font-weight: 600; letter-spacing: .02em; }
+  .tpl-minimal .r-title { color: #6b7280; }
+  .tpl-minimal .r-contact { color: #6b7280; }
+  .tpl-minimal .r-sec { margin-top: 20px; }
+  .tpl-minimal h2 { color: #9ca3af; font-size: 11px; letter-spacing: .22em; border-bottom: none; padding-bottom: 0; margin-bottom: 8px; }
+  .tpl-minimal .r-sub, .tpl-minimal .r-row span { color: #6b7280; }
+
+  /* Executive: dark header band */
+  .tpl-executive .r-head { margin: -48px -54px 0; padding: 34px 54px 26px; background: #1e293b; color: #fff; }
+  .tpl-executive .r-title { color: #fbbf24; font-weight: 600; }
+  .tpl-executive .r-contact { color: #cbd5e1; }
+  .tpl-executive .r-sec { margin-top: 20px; }
+  .tpl-executive h2 { color: #1e293b; border-bottom: 2px solid #1e293b; }
+
+  /* Developer: monospace accents, green highlights */
+  .tpl-developer h1 { font-family: ui-monospace, SFMono-Regular, Consolas, 'Courier New', monospace; font-size: 28px; color: #0f172a; }
+  .tpl-developer .r-title { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: #059669; font-weight: 600; }
+  .tpl-developer .r-head { padding-bottom: 12px; border-bottom: 2px solid #10b981; }
+  .tpl-developer h2 { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: #0f766e; text-transform: none; letter-spacing: 0; font-size: 14px; border-bottom: 1px dashed #99f6e4; }
+  .tpl-developer h2::before { content: "// "; color: #10b981; }
+  .tpl-developer ul { list-style: none; margin-left: 4px; }
+  .tpl-developer li::before { content: "› "; color: #10b981; font-weight: 700; }
+</style>
+
+<div class="px-4 md:px-8 py-8 max-w-[1500px] mx-auto">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div>
+      <h1 class="text-2xl font-bold text-white">Resume Builder</h1>
+      <p class="text-sm text-slate-400">Fill in your details and watch your resume update live. Changes save automatically.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <span id="saveStatus" class="text-xs text-slate-400"></span>
+      <select id="templateSelect" class="rb-field" style="width:auto">
+        <option value="modern">Modern</option>
+        <option value="classic">Classic</option>
+        <option value="minimal">Minimal</option>
+        <option value="executive">Executive</option>
+        <option value="developer">Developer</option>
+      </select>
+      <button id="downloadBtn" type="button" class="px-5 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold">Download PDF</button>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-6">
+
+    <!-- ============ FORM ============ -->
+    <form id="resumeForm" class="space-y-5" onsubmit="return false">
+
+      <div class="rb-card">
+        <h3>✨ AI resume review</h3>
+        {% if ai_enabled %}
+          <p style="font-size:13px;color:#94a3b8;margin-bottom:10px">Get a score, strengths, what to improve and suggested rewrites, tailored to your target role.</p>
+          <button id="aiReviewBtn" type="button" class="px-5 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold" style="border:none;cursor:pointer">✨ Review my resume with AI</button>
+          <div id="aiReviewOut"></div>
+        {% else %}
+          <p style="font-size:13px;color:#94a3b8">AI review is available once a Gemini API key is added (see README.md).</p>
+        {% endif %}
+      </div>
+
+      <div class="rb-card">
+        <h3>Personal details</h3>
+        <div class="rb-grid">
+          <div><label class="rb-label">Full name</label><input class="rb-field" data-bind="personal.name" placeholder="e.g. Lakshya Khare"></div>
+          <div><label class="rb-label">Professional headline</label><input class="rb-field" data-bind="personal.title" placeholder="e.g. Java Developer"></div>
+          <div><label class="rb-label">Email</label><input class="rb-field" data-bind="personal.email" placeholder="you@example.com"></div>
+          <div><label class="rb-label">Phone</label><input class="rb-field" data-bind="personal.phone" placeholder="+91 98765 43210"></div>
+          <div><label class="rb-label">Location</label><input class="rb-field" data-bind="personal.location" placeholder="Bengaluru, India"></div>
+          <div><label class="rb-label">LinkedIn</label><input class="rb-field" data-bind="personal.linkedin" placeholder="linkedin.com/in/yourname"></div>
+          <div style="grid-column:1/-1"><label class="rb-label">GitHub</label><input class="rb-field" data-bind="personal.github" placeholder="github.com/yourname"></div>
+        </div>
+      </div>
+
+      <div class="rb-card">
+        <h3>Professional summary</h3>
+        <textarea class="rb-field" rows="4" data-bind="summary" placeholder="2 to 3 lines about your goal, strongest skills and what you want to build."></textarea>
+      </div>
+
+      <div class="rb-card">
+        <h3>Skills</h3>
+        <label class="rb-label">Separate skills with commas</label>
+        <textarea class="rb-field" rows="3" data-bind="skills" placeholder="Java, Python, SQL, HTML, CSS, JavaScript, Flask, Git"></textarea>
+      </div>
+
+      <div class="rb-card">
+        <h3>Education</h3>
+        <div id="list-education"></div>
+        <button type="button" class="rb-link" data-add="education">+ Add education</button>
+      </div>
+
+      <div class="rb-card">
+        <h3>Projects</h3>
+        <div id="list-projects"></div>
+        <button type="button" class="rb-link" data-add="projects">+ Add project</button>
+      </div>
+
+      <div class="rb-card">
+        <h3>Experience / Internships</h3>
+        <div id="list-experience"></div>
+        <button type="button" class="rb-link" data-add="experience">+ Add experience</button>
+      </div>
+
+      <div class="rb-card">
+        <h3>Achievements and certifications</h3>
+        <label class="rb-label">One per line</label>
+        <textarea class="rb-field" rows="3" data-bind="achievements" placeholder="Solved 150+ coding problems on LeetCode&#10;Completed Python certification from ..."></textarea>
+      </div>
+    </form>
+
+    <!-- ============ PREVIEW ============ -->
+    <div class="lg:sticky lg:top-4 self-start space-y-4">
+      <div class="rb-card">
+        <div class="flex items-center justify-between">
+          <h3 style="margin:0">ATS readiness</h3>
+          <span id="atsScore" class="text-xl font-extrabold text-white">0%</span>
+        </div>
+        <div class="mt-3 h-2 rounded bg-white/10"><div id="atsBar" class="h-2 rounded bg-gradient-to-r from-pink-500 to-indigo-500" style="width:0%"></div></div>
+        <ul id="atsList" class="mt-3 text-sm space-y-1" style="list-style:none;padding:0"></ul>
+      </div>
+
+      <div id="previewWrap" style="width:100%;overflow:hidden;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.4)">
+        <div id="paper" class="paper tpl-modern"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+  const state = {{ data | tojson }};
+  const CSRF = {{ csrf_token() | tojson }};
+
+  const LISTS = {
+    education: { fields: [
+      ["degree", "Degree / Course", "B.Tech in Computer Science"],
+      ["school", "College / School", "Your college name"],
+      ["year", "Year", "2022 - 2026"],
+      ["score", "CGPA / Percentage", "8.2 CGPA"]
+    ]},
+    projects: { fields: [
+      ["name", "Project name", "JobReady: Placement Prep Platform"],
+      ["tech", "Tech stack", "Python, Flask, SQL, Chart.js"],
+      ["description", "Description (one point per line)", "Built a placement assessment with 56 questions across 7 subjects\nGenerated a personalised 4-week roadmap using performance data", "textarea"]
+    ]},
+    experience: { fields: [
+      ["role", "Role", "Python Intern"],
+      ["company", "Company", "Company name"],
+      ["duration", "Duration", "Jun 2025 - Aug 2025"],
+      ["description", "Responsibilities (one point per line)", "Automated reports and reduced manual effort by 40%", "textarea"]
+    ]}
+  };
+
+  // ---------- helpers ----------
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function wordCount(t) { return (t || "").trim().split(/\s+/).filter(Boolean).length; }
+  function skillList() { return (state.skills || "").split(",").map(s => s.trim()).filter(Boolean); }
+  function lines(t) { return (t || "").split("\n").map(l => l.replace(/^[\s\-•*]+/, "").trim()).filter(Boolean); }
+  function bullets(t) {
+    const l = lines(t);
+    return l.length ? "<ul>" + l.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "";
+  }
+  function isEmpty(item) { return Object.values(item).every(v => !String(v).trim()); }
+  function section(title, body) { return '<div class="r-sec"><h2>' + title + "</h2>" + body + "</div>"; }
+  function blank(kind) { return Object.fromEntries(LISTS[kind].fields.map(f => [f[0], ""])); }
+
+  // ---------- form rendering ----------
+  function renderList(kind) {
+    const cfg = LISTS[kind];
+    document.getElementById("list-" + kind).innerHTML = state[kind].map((item, i) => {
+      const fields = cfg.fields.map(([key, label, ph, type]) => {
+        const attrs = 'class="rb-field" placeholder="' + esc(ph) + '" data-list="' + kind + '" data-index="' + i + '" data-key="' + key + '"';
+        const input = type === "textarea"
+          ? "<textarea " + attrs + ' rows="3">' + esc(item[key]) + "</textarea>"
+          : "<input " + attrs + ' value="' + esc(item[key]) + '">';
+        const style = type === "textarea" ? ' style="grid-column:1/-1"' : "";
+        return "<div" + style + '><label class="rb-label">' + label + "</label>" + input + "</div>";
+      }).join("");
+      return '<div class="rb-item"><div class="rb-grid">' + fields + '</div>' +
+             '<div style="text-align:right;margin-top:8px"><button type="button" class="rb-link" data-remove="' + kind + '" data-index="' + i + '">Remove</button></div></div>';
+    }).join("");
+  }
+
+  function fillStaticFields() {
+    document.querySelectorAll("[data-bind]").forEach(el => {
+      const k = el.dataset.bind.split(".");
+      el.value = (k.length === 2 ? state[k[0]][k[1]] : state[k[0]]) || "";
+    });
+    document.getElementById("templateSelect").value = state.template;
+  }
+
+  // ---------- preview ----------
+  function renderPreview() {
+    const p = state.personal;
+    const paper = document.getElementById("paper");
+    paper.className = "paper tpl-" + state.template;
+
+    const contact = [p.email, p.phone, p.location, p.linkedin, p.github].filter(Boolean).map(esc).join(" &nbsp;·&nbsp; ");
+    let h = '<div class="r-head"><h1>' + (esc(p.name) || "Your Name") + "</h1>" +
+            (p.title ? '<div class="r-title">' + esc(p.title) + "</div>" : "") +
+            '<div class="r-contact">' + contact + "</div></div>";
+
+    if ((state.summary || "").trim()) h += section("Summary", "<p>" + esc(state.summary) + "</p>");
+
+    const skills = skillList();
+    if (skills.length) h += section("Skills", "<p>" + skills.map(esc).join(" &nbsp;•&nbsp; ") + "</p>");
+
+    const edu = state.education.filter(e => !isEmpty(e));
+    if (edu.length) h += section("Education", edu.map(e =>
+      '<div class="r-item"><div class="r-row"><b>' + esc(e.degree) + "</b><span>" + esc(e.year) + "</span></div>" +
+      '<div class="r-sub">' + esc(e.school) + (e.score ? " &nbsp;·&nbsp; " + esc(e.score) : "") + "</div></div>").join(""));
+
+    const proj = state.projects.filter(x => !isEmpty(x));
+    if (proj.length) h += section("Projects", proj.map(x =>
+      '<div class="r-item"><div class="r-row"><b>' + esc(x.name) + "</b><span>" + esc(x.tech) + "</span></div>" + bullets(x.description) + "</div>").join(""));
+
+    const exp = state.experience.filter(x => !isEmpty(x));
+    if (exp.length) h += section("Experience", exp.map(x =>
+      '<div class="r-item"><div class="r-row"><b>' + esc(x.role) + "</b><span>" + esc(x.duration) + "</span></div>" +
+      '<div class="r-sub">' + esc(x.company) + "</div>" + bullets(x.description) + "</div>").join(""));
+
+    const ach = lines(state.achievements);
+    if (ach.length) h += section("Achievements", "<ul>" + ach.map(a => "<li>" + esc(a) + "</li>").join("") + "</ul>");
+
+    paper.innerHTML = h;
+    fitPreview();
+  }
+
+  function fitPreview() {
+    const wrap = document.getElementById("previewWrap");
+    const z = Math.min(1, wrap.clientWidth / 794);
+    document.getElementById("paper").style.zoom = z;
+  }
+
+  // ---------- ATS checklist ----------
+  function renderAts() {
+    const p = state.personal;
+    const details = state.projects.concat(state.experience).filter(x => lines(x.description).length);
+    const allText = state.projects.concat(state.experience).map(x => x.description).join(" ");
+    const checks = [
+      ["Name, email and phone added", p.name && p.email && p.phone, "Recruiters need clear contact details at the top."],
+      ["Professional summary (20+ words)", wordCount(state.summary) >= 20, "Add 2 to 3 lines about your goal and strengths."],
+      ["At least 6 relevant skills", skillList().length >= 6, "List technical skills separated by commas."],
+      ["Education added", state.education.some(e => e.degree && e.school), "Add your degree and college."],
+      ["At least 2 projects or roles with details", details.length >= 2, "Describe what you built using 2 to 3 points each."],
+      ["Achievements use numbers", /\d/.test(allText), "Quantify impact, e.g. \"reduced load time by 30%\"."],
+      ["GitHub or LinkedIn link added", p.github || p.linkedin, "Add at least one profile link."]
+    ];
+    const passed = checks.filter(c => c[1]).length;
+    const score = Math.round(passed * 100 / checks.length);
+    document.getElementById("atsScore").textContent = score + "%";
+    document.getElementById("atsBar").style.width = score + "%";
+    document.getElementById("atsList").innerHTML = checks.map(c =>
+      '<li style="color:' + (c[1] ? "#86efac" : "#fca5a5") + '">' + (c[1] ? "✓ " : "✗ ") + esc(c[0]) +
+      (c[1] ? "" : '<div style="color:#94a3b8;font-size:12px;margin:0 0 4px 16px">' + esc(c[2]) + "</div>") + "</li>").join("");
+  }
+
+  // ---------- autosave ----------
+  let saveTimer = null;
+  function scheduleSave() {
+    const s = document.getElementById("saveStatus");
+    s.textContent = "Saving…";
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(async () => {
+      try {
+        const r = await fetch("/resume/save", { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": CSRF, "X-Requested-With": "fetch" }, body: JSON.stringify(state) });
+        const j = await r.json();
+        s.textContent = j.ok ? "All changes saved" : "Could not save";
+      } catch (e) {
+        s.textContent = "Could not save";
+      }
+    }, 1000);
+  }
+
+  function update() { renderPreview(); renderAts(); scheduleSave(); }
+
+  // ---------- events ----------
+  const form = document.getElementById("resumeForm");
+
+  form.addEventListener("input", e => {
+    const t = e.target;
+    if (t.dataset.bind) {
+      const k = t.dataset.bind.split(".");
+      if (k.length === 2) state[k[0]][k[1]] = t.value; else state[k[0]] = t.value;
+    } else if (t.dataset.list) {
+      state[t.dataset.list][Number(t.dataset.index)][t.dataset.key] = t.value;
+    } else { return; }
+    update();
+  });
+
+  form.addEventListener("click", e => {
+    const add = e.target.closest("[data-add]");
+    if (add) { const k = add.dataset.add; state[k].push(blank(k)); renderList(k); update(); return; }
+    const rm = e.target.closest("[data-remove]");
+    if (rm) { const k = rm.dataset.remove; state[k].splice(Number(rm.dataset.index), 1); renderList(k); update(); }
+  });
+
+  document.getElementById("templateSelect").addEventListener("change", e => { state.template = e.target.value; update(); });
+  window.addEventListener("resize", fitPreview);
+
+  // ---------- PDF ----------
+  document.getElementById("downloadBtn").addEventListener("click", () => {
+    const btn = document.getElementById("downloadBtn");
+    if (typeof html2pdf === "undefined") { alert("PDF library could not load. Please check your internet connection and refresh."); return; }
+    btn.disabled = true; btn.textContent = "Preparing…";
+
+    const clone = document.getElementById("paper").cloneNode(true);
+    clone.removeAttribute("id");
+    clone.style.zoom = 1;
+    const holder = document.createElement("div");
+    holder.style.cssText = "position:fixed;left:-10000px;top:0;";
+    holder.appendChild(clone);
+    document.body.appendChild(holder);
+
+    const fileName = ((state.personal.name || "Resume").trim().replace(/\s+/g, "_")) + "_Resume.pdf";
+    html2pdf().set({
+      margin: 0,
+      filename: fileName,
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
+      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+      pagebreak: { mode: ["css", "legacy"] }
+    }).from(clone).save().then(() => {
+      holder.remove(); btn.disabled = false; btn.textContent = "Download PDF";
+    }).catch(() => {
+      holder.remove(); btn.disabled = false; btn.textContent = "Download PDF";
+      alert("Could not generate the PDF. Please try again.");
+    });
+  });
+
+  // ---------- AI review ----------
+  const aiBtn = document.getElementById("aiReviewBtn");
+  function renderReview(v) {
+    const list = (title, arr, color) => arr && arr.length
+      ? '<p style="margin-top:12px;font-weight:600;color:' + color + '">' + title + '</p><ul style="margin:4px 0 0 18px;list-style:disc;font-size:14px;color:#cbd5e1">' +
+        arr.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "";
+    let h = '<div style="margin-top:14px"><span style="font-size:28px;font-weight:800;color:#fff">' + esc(v.score) +
+            '</span><span style="color:#94a3b8"> / 100</span><p style="margin-top:6px;font-size:14px;color:#cbd5e1">' + esc(v.summary) + "</p></div>";
+    h += list("Strengths", v.strengths, "#86efac") + list("Improve next", v.improvements, "#fcd34d");
+    if (v.rewrites && v.rewrites.length) {
+      h += '<p style="margin-top:12px;font-weight:600;color:#f9a8d4">Suggested rewrites</p>' + v.rewrites.map(w =>
+        '<div class="rb-item" style="margin-top:8px"><p style="font-size:12px;color:#94a3b8">' + esc(w.section) +
+        '</p><p style="font-size:14px;color:#e2e8f0;white-space:pre-line">' + esc(w.suggestion) + "</p></div>").join("");
+    }
+    document.getElementById("aiReviewOut").innerHTML = h;
+  }
+  if (aiBtn) aiBtn.addEventListener("click", async () => {
+    const out = document.getElementById("aiReviewOut");
+    aiBtn.disabled = true; aiBtn.textContent = "Reviewing your resume…"; out.innerHTML = "";
+    try {
+      const r = await fetch("/resume/ai-review", { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": CSRF, "X-Requested-With": "fetch" }, body: JSON.stringify(state) });
+      let j = null; try { j = await r.json(); } catch (e) {}
+      if (!j || !j.ok) throw new Error((j && j.error) || "Could not get the AI review.");
+      renderReview(j.review);
+    } catch (e) {
+      out.innerHTML = '<p style="margin-top:10px;color:#fca5a5;font-size:14px">' + esc(e.message) + "</p>";
+    }
+    aiBtn.disabled = false; aiBtn.textContent = "✨ Review my resume with AI";
+  });
+
+  // ---------- init ----------
+  fillStaticFields();
+  ["education", "projects", "experience"].forEach(renderList);
+  renderPreview();
+  renderAts();
+</script>
+{% endblock %}

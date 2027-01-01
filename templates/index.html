@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+{% set uid = session.get('user_id') %}
+
+<section class="glow text-center px-6 py-24 md:py-32">
+  <span class="px-4 py-1 rounded-full bg-pink-500/20 text-pink-300 text-sm font-medium">✨ Your career companion</span>
+  <h1 class="mt-6 text-4xl md:text-6xl font-extrabold leading-tight text-white tracking-tight">
+    Glow up your
+    <span class="bg-gradient-to-r from-pink-400 via-fuchsia-400 to-indigo-400 bg-clip-text text-transparent">career</span>
+  </h1>
+  <p class="mt-6 max-w-2xl mx-auto text-lg text-slate-400">
+    Test your level, practise coding with 100 levelled problems, build a standout resume,
+    rehearse interviews and plan your week, all in one elegant platform.
+  </p>
+  <div class="mt-10 flex justify-center gap-4">
+    <a href="{{ url_for('dashboard') if uid else url_for('signup') }}" class="px-8 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-indigo-500 hover:opacity-90 text-white font-semibold shadow-lg shadow-pink-500/30">
+      {{ 'Go to dashboard' if uid else 'Get started free' }}
+    </a>
+    <a href="#features" class="px-8 py-3 rounded-xl border border-white/20 hover:bg-white/10 font-medium">Explore features</a>
+  </div>
+</section>
+
+<section id="features" class="px-6 md:px-16 py-20">
+  <h2 class="text-3xl font-bold text-center text-white">Everything you need to get hired</h2>
+  <p class="text-center text-slate-400 mt-3 mb-12">One platform, from preparation to offer. Click any card to open it.</p>
+
+  <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+    {% set cards = [
+      ('🎯', 'Adaptive Assessment', 'One question at a time that gets harder as you improve. Find your level in 7 subjects.', 'test'),
+      ('📚', 'Practice Tests', 'Pick a subject and difficulty, get instant feedback and explanations. Mistakes return for revision.', 'practice'),
+      ('💻', 'Coding Practice', '100 problems in 5 levels. Plan your logic first, then code in Python, JavaScript or SQL.', 'coding'),
+      ('🗺️', 'Personalised Roadmap', 'A study plan built around your weak subjects and your target role.', 'roadmap'),
+      ('📄', 'Resume Builder', 'Live preview, 5 templates, ATS checklist and PDF export.', 'resume'),
+      ('🔎', 'Job Description Matcher', 'Paste a job post and see which skills your resume is missing.', 'jd'),
+      ('🎤', 'Mock Interviews', 'A real conversation with follow-up questions, by voice or by typing.', 'interview'),
+      ('📌', 'Job Tracker', 'Keep every application, status and deadline organised in one place.', 'jobs'),
+      ('🗓️', 'Habits, Time and Timetable', 'Track habits, log study time and generate a weekly timetable.', 'planner'),
+    ] %}
+    {% for icon, title, text, endpoint in cards %}
+    <a href="{{ url_for(endpoint) if uid else url_for('signup') }}"
+       class="block p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-pink-400/60 hover:bg-white/10 transition">
+      <div class="text-3xl">{{ icon }}</div>
+      <h3 class="mt-3 text-xl font-semibold text-white">{{ title }}</h3>
+      <p class="mt-2 text-slate-400">{{ text }}</p>
+      <span class="inline-block mt-4 text-sm text-pink-300">{{ 'Open' if uid else 'Sign up to start' }} →</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-12">
+  <div class="text-center p-8 rounded-2xl bg-white/5 border border-white/10">
+    <p class="text-slate-400">Interview confidence score · {{ row.category }}</p>
+    <h1 class="text-6xl font-extrabold bg-gradient-to-r from-pink-400 to-indigo-400 bg-clip-text text-transparent">{{ confidence }}%</h1>
+    <p class="mt-2 text-slate-300">Average self-rating {{ row.avg_rating }} / 5 · {{ answered }} of {{ items|length }} questions rated</p>
+    <p class="mt-4 text-slate-400 max-w-xl mx-auto">
+      {% if confidence >= 75 %}Strong round. Keep practising with Mixed sessions and focus on clear, structured delivery.
+      {% elif confidence >= 50 %}Good progress. Revisit the questions you rated 1 to 3 and practise answering them out loud.
+      {% else %}Keep going. Read the model answers carefully, then try the same category again to build confidence.{% endif %}
+    </p>
+  </div>
+
+  {% if speaking %}
+  <div class="mt-6 p-6 rounded-2xl bg-white/5 border border-white/10">
+    <h2 class="text-xl font-bold text-white">🎙 Speaking analysis</h2>
+    <div class="mt-4 grid grid-cols-3 gap-4 text-center">
+      <div><p class="text-2xl font-extrabold text-white">{{ speaking.wpm }}</p><p class="text-xs text-slate-400">words per minute</p></div>
+      <div><p class="text-2xl font-extrabold text-white">{{ speaking.avg_words }}</p><p class="text-xs text-slate-400">words per answer</p></div>
+      <div><p class="text-2xl font-extrabold text-white">{{ speaking.fillers }}</p><p class="text-xs text-slate-400">filler words</p></div>
+    </div>
+    <ul class="mt-4 space-y-1 text-sm text-slate-300 list-disc ml-5">
+      <li>
+        {% if speaking.wpm < 90 %}Your pace is on the slow side (this includes pauses while thinking). Aim for about 110 to 160 words per minute.
+        {% elif speaking.wpm > 170 %}You are speaking fast. Slow down a little and pause between points. Aim for 110 to 160 words per minute.
+        {% else %}Good conversational pace. Keep it between 110 and 160 words per minute.{% endif %}
+      </li>
+      <li>
+        {% if speaking.avg_words < 30 %}Your answers are short. Aim for 60 to 120 words (30 to 60 seconds) with a clear structure.
+        {% elif speaking.avg_words > 160 %}Your answers are long. Try to stay within about 60 to 120 words and finish with a clear conclusion.
+        {% else %}Your answer length is in a healthy range.{% endif %}
+      </li>
+      <li>
+        {% if speaking.fillers > speaking.answers * 2 %}Watch for filler words such as like, basically, actually and you know. Replace them with a short pause.
+        {% else %}Filler words are under control. Keep it up.{% endif %}
+      </li>
+    </ul>
+    <p class="mt-3 text-xs text-slate-500">Speech-to-text may miss "um" and "uh", so the filler count is approximate.</p>
+  </div>
+  {% endif %}
+
+  {% if ai %}
+  <div class="mt-6 p-6 rounded-2xl bg-white/5 border border-white/10">
+    <div class="flex items-center justify-between">
+      <h2 class="text-xl font-bold text-white">✨ AI feedback</h2>
+      <span class="text-3xl font-extrabold text-white">{{ ai.overall_score }}<span class="text-sm text-slate-400"> / 100</span></span>
+    </div>
+    <p class="mt-3 text-slate-300">{{ ai.summary }}</p>
+    <div class="mt-4 grid md:grid-cols-2 gap-4">
+      {% if ai.top_strengths %}
+      <div class="p-4 rounded-xl bg-green-500/10 border border-green-400/20">
+        <p class="text-sm font-semibold text-green-300">What you did well</p>
+        <ul class="mt-2 space-y-1 text-sm text-slate-300 list-disc ml-5">{% for x in ai.top_strengths %}<li>{{ x }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+      {% if ai.top_improvements %}
+      <div class="p-4 rounded-xl bg-yellow-500/10 border border-yellow-400/20">
+        <p class="text-sm font-semibold text-yellow-300">Improve next</p>
+        <ul class="mt-2 space-y-1 text-sm text-slate-300 list-disc ml-5">{% for x in ai.top_improvements %}<li>{{ x }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% elif can_review and ai_enabled %}
+  <div class="mt-6 p-6 rounded-2xl bg-white/5 border border-white/10 text-center">
+    <h2 class="text-xl font-bold text-white">✨ Get AI feedback</h2>
+    <p class="mt-2 text-slate-400">AI compares your answers with the key points and tells you what to improve, with a better sample answer for each question.</p>
+    <button id="aiBtn" type="button" class="mt-4 px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold disabled:opacity-50">Analyse my answers</button>
+    <p id="aiMsg" class="mt-3 text-sm text-red-300"></p>
+  </div>
+  {% elif can_review %}
+  <div class="mt-6 p-5 rounded-2xl bg-white/5 border border-white/10 text-sm text-slate-400">
+    ✨ AI feedback is available once a Gemini API key is added (see README.md).
+  </div>
+  {% endif %}
+
+  {% if cat_scores|length > 1 %}
+  <h2 class="mt-10 mb-4 text-xl font-bold text-white">By category</h2>
+  <div class="space-y-3">
+    {% for name, score in cat_scores.items() %}
+    <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+      <div class="flex justify-between text-sm"><span class="text-white font-medium">{{ name }}</span><span class="text-slate-300">{{ score }} / 5</span></div>
+      <div class="mt-2 h-2 rounded bg-white/10"><div class="h-2 rounded bg-gradient-to-r from-pink-500 to-indigo-500" style="width: {{ (score * 100 / 5) | round | int }}%"></div></div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <h2 class="mt-10 mb-4 text-xl font-bold text-white">Review your answers</h2>
+  <div class="space-y-4">
+    {% for it in items %}
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+      <div class="flex items-start justify-between gap-3">
+        <p class="text-white font-medium">{{ loop.index }}. {{ it.question }}</p>
+        <span class="shrink-0 text-xs px-2 py-1 rounded-full
+          {{ 'bg-green-500/20 text-green-300' if it.rating >= 4 else 'bg-yellow-500/20 text-yellow-300' if it.rating == 3 else 'bg-red-500/20 text-red-300' if it.rating > 0 else 'bg-white/10 text-slate-400' }}">
+          {{ it.rating ~ ' / 5' if it.rating > 0 else 'Skipped' }}
+        </span>
+      </div>
+      {% if it.answer %}
+      <p class="mt-3 text-xs uppercase tracking-wide text-slate-500">Your answer</p>
+      <p class="mt-1 text-slate-300 whitespace-pre-line">{{ it.answer }}</p>
+      {% endif %}
+      {% if it.followup %}
+      <p class="mt-3 text-xs uppercase tracking-wide text-slate-500">Follow-up question</p>
+      <p class="mt-1 text-sm text-slate-300">{{ it.followup }}</p>
+      {% if it.followup_answer %}<p class="mt-1 text-slate-300 whitespace-pre-line">{{ it.followup_answer }}</p>{% endif %}
+      {% endif %}
+      {% if it.voice %}
+      <p class="mt-1 text-xs text-slate-500">🎙 {{ it.words }} words · {{ it.seconds }}s · {{ it.fillers }} filler word{{ 's' if it.fillers != 1 }}</p>
+      {% endif %}
+      {% set aq = ai_q.get(it.id) %}
+      {% if aq %}
+      <div class="mt-3 p-3 rounded-xl bg-indigo-500/10 border border-indigo-400/20">
+        <p class="text-xs font-semibold text-indigo-300">AI feedback · {{ aq.score }} / 5</p>
+        <p class="mt-1 text-sm text-slate-200">{{ aq.feedback }}</p>
+        {% if aq.better_answer %}
+        <details class="mt-2">
+          <summary class="cursor-pointer text-xs text-pink-300">Suggested better answer</summary>
+          <p class="mt-1 text-sm text-slate-300">{{ aq.better_answer }}</p>
+        </details>
+        {% endif %}
+      </div>
+      {% endif %}
+      <details class="mt-3">
+        <summary class="cursor-pointer text-sm text-pink-300">Model answer</summary>
+        <p class="mt-2 text-slate-300 leading-relaxed">{{ it.model }}</p>
+      </details>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="mt-8 flex gap-4">
+    <a href="{{ url_for('interview') }}" class="px-6 py-3 rounded-xl bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold">Practise again</a>
+    <a href="{{ url_for('dashboard') }}" class="px-6 py-3 rounded-xl border border-white/20 hover:bg-white/10 font-medium">Back to dashboard</a>
+  </div>
+</div>
+<script>
+  const FEEDBACK_URL = {{ url_for('interview_feedback', sid=row.id) | tojson }};
+  const CSRF = {{ csrf_token() | tojson }};
+  const aiBtn = document.getElementById("aiBtn");
+  if (aiBtn) aiBtn.onclick = async () => {
+    const msg = document.getElementById("aiMsg");
+    aiBtn.disabled = true; aiBtn.textContent = "Analysing your answers… (10 to 20 seconds)"; msg.textContent = "";
+    try {
+      const resp = await fetch(FEEDBACK_URL, { method: "POST", headers: { "X-CSRF-Token": CSRF, "X-Requested-With": "fetch" } });
+      let j = null; try { j = await resp.json(); } catch (e) {}
+      if (!j || !j.ok) throw new Error((j && j.error) || "Could not get AI feedback. Please try again.");
+      window.location.reload();
+    } catch (e) {
+      msg.textContent = e.message; aiBtn.disabled = false; aiBtn.textContent = "Analyse my answers";
+    }
+  };
+</script>
+{% endblock %}

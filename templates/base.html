@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>JobReady | Glow up your career</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0f0a1e; font-family: 'Inter', system-ui, sans-serif; }
+    .glow { background: radial-gradient(circle at 20% 20%, rgba(236,72,153,.28), transparent 40%),
+                        radial-gradient(circle at 80% 30%, rgba(99,102,241,.30), transparent 40%); }
+    .dd { position: relative; }
+    .dd > summary { list-style: none; cursor: pointer; }
+    .dd > summary::-webkit-details-marker { display: none; }
+    .dd-menu { position: absolute; right: 0; top: 135%; min-width: 220px; background: #1a1530; border: 1px solid rgba(255,255,255,.14);
+               border-radius: 12px; padding: 6px; z-index: 60; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    .dd-menu a { display: block; padding: 8px 12px; border-radius: 8px; color: #cbd5e1; }
+    .dd-menu a:hover { background: rgba(255,255,255,.08); color: #fff; }
+    @media (max-width: 767px) { .dd-menu { position: static; box-shadow: none; border: none; background: transparent; padding: 0 0 0 12px; } }
+  </style>
+</head>
+<body class="text-slate-200 min-h-screen antialiased">
+
+  <nav class="px-6 md:px-12 py-4 border-b border-white/10">
+    <div class="flex flex-wrap items-center justify-between">
+      <a href="{{ url_for('index') }}" class="text-2xl font-extrabold tracking-tight">
+        Job<span class="bg-gradient-to-r from-pink-400 to-indigo-400 bg-clip-text text-transparent">Ready</span>
+      </a>
+      <button id="navToggle" type="button" aria-label="Open menu" class="md:hidden px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-lg leading-none">☰</button>
+
+      <div id="navLinks" class="hidden md:flex w-full md:w-auto flex-col md:flex-row md:items-center gap-3 md:gap-5 text-sm font-medium mt-4 md:mt-0">
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('dashboard') }}" class="hover:text-white">Dashboard</a>
+          <details class="dd">
+            <summary class="hover:text-white">Learn ▾</summary>
+            <div class="dd-menu">
+              <a href="{{ url_for('test') }}">Placement assessment</a>
+              <a href="{{ url_for('practice') }}">Practice tests</a>
+              <a href="{{ url_for('revision') }}">Revision queue</a>
+              <a href="{{ url_for('coding') }}">Coding practice</a>
+              <a href="{{ url_for('playground') }}">Code playground</a>
+              <a href="{{ url_for('roadmap') }}">Roadmap</a>
+            </div>
+          </details>
+          <details class="dd">
+            <summary class="hover:text-white">Career ▾</summary>
+            <div class="dd-menu">
+              <a href="{{ url_for('resume') }}">Resume builder</a>
+              <a href="{{ url_for('jd') }}">Job description matcher</a>
+              <a href="{{ url_for('interview') }}">Mock interview</a>
+              <a href="{{ url_for('jobs') }}">Job tracker</a>
+            </div>
+          </details>
+          <details class="dd">
+            <summary class="hover:text-white">Planner ▾</summary>
+            <div class="dd-menu">
+              <a href="{{ url_for('habits') }}">Habit tracker</a>
+              <a href="{{ url_for('time_tracker') }}">Study time tracker</a>
+              <a href="{{ url_for('planner') }}">Weekly timetable</a>
+            </div>
+          </details>
+          <a href="{{ url_for('achievements') }}" class="hover:text-white">🏆 Achievements</a>
+          <a href="{{ url_for('logout') }}" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-center">Log out</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="hover:text-white">Log in</a>
+          <a href="{{ url_for('signup') }}" class="px-4 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold hover:opacity-90 text-center">Get started</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="max-w-md mx-auto mt-4 px-4 py-3 rounded-lg text-sm
+        {{ 'bg-green-500/20 text-green-300' if category == 'success' else 'bg-red-500/20 text-red-300' }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+  <footer class="text-center text-slate-500 text-sm py-8 border-t border-white/10">
+    © 2026 JobReady · Designed &amp; developed by <span class="text-pink-300 font-semibold">Lakshya</span>
+  </footer>
+
+  <script>
+    (function () {
+      // mobile menu
+      var btn = document.getElementById("navToggle"), links = document.getElementById("navLinks");
+      if (btn && links) btn.addEventListener("click", function () {
+        links.classList.toggle("hidden"); links.classList.toggle("flex");
+        btn.setAttribute("aria-expanded", links.classList.contains("hidden") ? "false" : "true");
+      });
+      // close dropdown menus when you click somewhere else
+      document.addEventListener("click", function (e) {
+        document.querySelectorAll("details.dd[open]").forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute("open"); });
+      });
+      // AI buttons: wired now, the AI itself is added later
+      var token = (document.querySelector('meta[name="csrf-token"]') || {}).content || "";
+      document.addEventListener("click", async function (e) {
+        var b = e.target.closest("[data-ai-feature]");
+        if (!b) return;
+        var out = document.getElementById(b.dataset.aiTarget);
+        var ctx = {}; try { ctx = JSON.parse(b.dataset.aiCtx || "{}"); } catch (err) {}
+        b.disabled = true;
+        try {
+          var r = await fetch("/ai/feature/" + b.dataset.aiFeature, { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": token, "X-Requested-With": "fetch" }, body: JSON.stringify(ctx) });
+          var j = null; try { j = await r.json(); } catch (err) {}
+          if (out) out.textContent = j ? (j.ok ? j.text : j.error) : "Something went wrong. Please try again.";
+        } catch (err) { if (out) out.textContent = "Could not reach the server."; }
+        b.disabled = false;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+{% extends "base.html" %}
+{% block content %}
+{% from "_macros.html" import ai_button %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/dracula.css">
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/javascript/javascript.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/sql/sql.js"></script>
+
+<style>
+  .CodeMirror { border-radius: 12px; font-size: 14px; line-height: 1.5; }
+  .tab { padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; background: rgba(255,255,255,.06); color: #cbd5e1; border: 1px solid rgba(255,255,255,.1); }
+  .tab-on { background: linear-gradient(90deg,#ec4899,#6366f1); color: #fff; border-color: transparent; }
+  .cbtn { padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); cursor: pointer; }
+  .cbtn:hover { background: rgba(255,255,255,.2); }
+  .cbtn:disabled { opacity: .5; cursor: not-allowed; }
+  .cbtn-primary { background: linear-gradient(90deg,#ec4899,#6366f1); border-color: transparent; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, 'Courier New', monospace; font-size: 13px; }
+  .trow { padding: 8px 12px; border-radius: 10px; margin-top: 6px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+  .trow.ok { border-color: rgba(74,222,128,.35); }
+  .trow.bad { border-color: rgba(248,113,113,.45); background: rgba(248,113,113,.06); }
+  .rtable { border-collapse: collapse; font-size: 13px; width: 100%; }
+  .rtable th, .rtable td { border: 1px solid rgba(255,255,255,.12); padding: 4px 8px; text-align: left; }
+  .rtable th { background: rgba(255,255,255,.08); color: #e2e8f0; }
+  .mtab { padding: 7px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; background: rgba(255,255,255,.06); color: #cbd5e1; border: 1px solid rgba(255,255,255,.1); }
+  .mtab-on { background: linear-gradient(90deg,#ec4899,#6366f1); color: #fff; border-color: transparent; }
+  .step { display: block; width: 100%; text-align: left; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #e2e8f0; cursor: pointer; }
+  .step:hover { background: rgba(255,255,255,.12); }
+  .step-hint { border-color: #f472b6; box-shadow: 0 0 0 2px rgba(244,114,182,.35); }
+  .step-bad { border-color: #f87171; background: rgba(248,113,113,.12); }
+  .step-ok { border-color: rgba(74,222,128,.5); background: rgba(74,222,128,.08); }
+</style>
+
+<div class="max-w-7xl mx-auto px-4 md:px-8 py-8">
+  <a href="{{ url_for('coding') }}" class="text-sm text-pink-300 hover:underline">← All problems</a>
+
+  <div class="mt-4 grid lg:grid-cols-2 gap-6 items-start">
+
+    <!-- ===== Problem ===== -->
+    <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="text-2xl font-bold text-white">{{ p.title }}</h1>
+        <span class="text-xs px-3 py-1 rounded-full {{ 'bg-green-500/20 text-green-300' if p.difficulty == 'Easy' else 'bg-yellow-500/20 text-yellow-300' }}">{{ p.difficulty }}</span>
+        <span class="text-xs px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-200">Level {{ p.level }} · {{ level_name }}</span>
+        <span id="logicBadge" class="text-xs px-3 py-1 rounded-full bg-purple-500/20 text-purple-200 {{ '' if logic.done else 'hidden' }}">🧠 Logic done</span>
+        <span id="solvedBadge" class="text-xs px-3 py-1 rounded-full bg-green-500/20 text-green-300 {{ '' if solved else 'hidden' }}">✅ Solved</span>
+      </div>
+      <p class="mt-1 text-sm text-slate-400">{{ p.topic }}</p>
+      <p class="mt-4 text-slate-200 leading-relaxed">{{ p.description }}</p>
+
+      {% if p.type == 'sql' %}
+      <p class="mt-5 text-sm font-semibold text-slate-300">Tables</p>
+      <ul class="mt-1 mono text-pink-200 space-y-1">{% for t in p.tables %}<li>{{ t }}</li>{% endfor %}</ul>
+      <details class="mt-3">
+        <summary class="cursor-pointer text-sm text-pink-300">Show the table data (SQL)</summary>
+        <pre class="mt-2 p-3 rounded-lg bg-black/30 text-xs text-slate-300 overflow-x-auto mono">{{ p.schema }}</pre>
+      </details>
+      {% else %}
+      <p class="mt-5 text-sm font-semibold text-slate-300">Examples</p>
+      {% for ex in p.examples %}
+      <div class="mt-2 p-3 rounded-lg bg-black/30 mono text-slate-300">
+        <div><span class="text-slate-500">Input:</span> {{ ex.input }}</div>
+        <div><span class="text-slate-500">Output:</span> {{ ex.output }}</div>
+      </div>
+      {% endfor %}
+      <p class="mt-3 text-xs text-slate-500">Your function is checked against {{ p.tests|length }} test cases.</p>
+      {% endif %}
+
+      <details class="mt-4">
+        <summary class="cursor-pointer text-sm text-pink-300">Need a hint?</summary>
+        <p class="mt-2 text-sm text-slate-300">{{ p.hint }}</p>
+      </details>
+    </div>
+
+    <!-- ===== Right side: Logic and Code ===== -->
+    <div>
+      <div class="flex gap-2 mb-3">
+        <button type="button" id="tabLogic" class="mtab">🧠 Logic</button>
+        <button type="button" id="tabCode" class="mtab">💻 Code</button>
+      </div>
+
+      <div id="logicPanel" class="hidden">
+        <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+          <p class="font-semibold text-white">Step 1. Arrange the steps</p>
+          <p class="mt-1 text-sm text-slate-400">Tap the steps in the right order to build the algorithm. You do not need any syntax, only the idea.</p>
+          <div class="mt-4 grid sm:grid-cols-2 gap-4">
+            <div><p class="text-xs text-slate-500 mb-2">Available steps</p><div id="pool" class="space-y-2"></div></div>
+            <div><p class="text-xs text-slate-500 mb-2">Your algorithm (tap a step to remove it)</p><div id="chosen" class="space-y-2 min-h-[48px]"></div></div>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button id="arrCheck" type="button" class="cbtn cbtn-primary">Check order</button>
+            <button id="arrHint" type="button" class="cbtn">Hint</button>
+            <button id="arrReset" type="button" class="cbtn">Shuffle again</button>
+          </div>
+          <p id="arrMsg" class="mt-3 text-sm"></p>
+        </div>
+
+        <div class="mt-4 p-5 rounded-2xl bg-white/5 border border-white/10">
+          <p class="font-semibold text-white">Step 2. Explain it in your own words</p>
+          <p class="mt-1 text-sm text-slate-400">Write the plan in simple language (English, Hindi, anything). Writing it is the best way to know you understand it.</p>
+          <textarea id="notes" rows="4" maxlength="3000" placeholder="First I would... then I would... finally I return..." class="mt-3 w-full px-3 py-2 rounded-lg bg-white/10 border border-white/10 focus:outline-none focus:border-pink-400 text-slate-200"></textarea>
+          <p class="mt-3 text-xs text-slate-500">Self-check</p>
+          <div id="checks" class="mt-1 space-y-1"></div>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <button id="showModel" type="button" class="cbtn">Show model steps</button>
+            <span id="logicSaved" class="text-xs text-slate-500"></span>
+          </div>
+          <pre id="modelSteps" class="hidden mt-3 p-3 rounded-lg bg-black/30 text-slate-200 mono whitespace-pre-wrap"></pre>
+          {{ ai_button('logic_feedback', 'Get AI feedback on my logic', 'ai-logic') }}
+        </div>
+        <button id="toCode" type="button" class="mt-4 cbtn cbtn-primary">Now write the code →</button>
+      </div>
+
+      <div id="codePanel">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-2" id="tabs">
+          {% for l in langs %}<button type="button" class="tab" data-lang="{{ l }}">{{ {'python':'Python','javascript':'JavaScript','sql':'SQL'}[l] }}</button>{% endfor %}
+        </div>
+        <span id="runtime" class="text-xs text-slate-400"></span>
+      </div>
+
+      <div class="mt-3"><textarea id="code"></textarea></div>
+
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <button id="runBtn" type="button" class="cbtn">▶ Run</button>
+        <button id="submitBtn" type="button" class="cbtn cbtn-primary">Submit</button>
+        <button id="resetBtn" type="button" class="cbtn" style="margin-left:auto">Reset code</button>
+      </div>
+      <p id="saveNote" class="mt-2 text-xs text-slate-500"></p>
+
+      <div id="results" class="mt-4"></div>
+      {{ ai_button('coding_hint', 'Get a hint from AI', 'ai-hint') }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const P = {{ p | tojson }};
+  const CODES = {{ codes | tojson }};
+  const LANGS = {{ langs | tojson }};
+  const SAVE_URL = {{ url_for('coding_save', pid=p.id) | tojson }};
+  const CSRF = {{ csrf_token() | tojson }};
+  const PYODIDE_BASE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+  const SQLJS_BASE = "https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/";
+  const TIME_LIMIT_MS = 5000;
+  const $ = id => document.getElementById(id);
+  const MODE = { python: "python", javascript: "javascript", sql: "text/x-sql" };
+
+  // ---------- editor ----------
+  const codes = Object.assign({}, CODES);
+  let lang = LANGS[0];
+  const starter = l => (l === "sql" ? P.starter : P[l].starter);
+  const codeFor = l => (codes[l] ? codes[l] : starter(l));
+
+  let cm = null;
+  if (window.CodeMirror) {
+    cm = CodeMirror.fromTextArea($("code"), {
+      lineNumbers: true, theme: "dracula", indentUnit: 4, tabSize: 4, indentWithTabs: false, mode: MODE[lang],
+      extraKeys: { Tab: c => (c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection("    ", "end")) }
+    });
+    cm.setSize("100%", 340);
+  } else {
+    $("code").style.cssText = "width:100%;height:340px;font-family:monospace;background:#1e1e2e;color:#e2e8f0;padding:10px;border-radius:12px";
+  }
+  const getCode = () => (cm ? cm.getValue() : $("code").value);
+  const setCode = v => { if (cm) cm.setValue(v); else $("code").value = v; };
+
+  function setLang(l) {
+    if (l !== lang) codes[lang] = getCode();
+    lang = l;
+    if (cm) cm.setOption("mode", MODE[l]);
+    setCode(codeFor(l));
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("tab-on", t.dataset.lang === l));
+    $("results").innerHTML = "";
+    $("runtime").textContent = "";
+    if (l === "python") startPython();
+  }
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setLang(t.dataset.lang)));
+  if (LANGS.length === 1) $("tabs").classList.add("hidden");
+
+  // ---------- autosave ----------
+  let saveTimer = null;
+  async function save(extra) {
+    codes[lang] = getCode();
+    const body = Object.assign({ language: lang, code: getCode(), submitted: false, passed: false }, extra || {});
+    try {
+      const r = await fetch(SAVE_URL, { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": CSRF, "X-Requested-With": "fetch" }, body: JSON.stringify(body) });
+      const j = await r.json();
+      $("saveNote").textContent = j.ok ? "Code saved" : "Could not save";
+      return j;
+    } catch (e) { $("saveNote").textContent = "Could not save"; return null; }
+  }
+  function scheduleSave() { $("saveNote").textContent = "Saving…"; clearTimeout(saveTimer); saveTimer = setTimeout(() => save(), 1500); }
+  if (cm) cm.on("change", scheduleSave); else $("code").addEventListener("input", scheduleSave);
+
+  // ---------- running code in Web Workers (sandboxed, can be stopped) ----------
+  function makeWorker(fn, prefix) {
+    const src = (prefix || "") + "(" + fn.toString() + ")();";
+    return new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+  }
+
+  const PY_HARNESS = `
+import json, io, copy, traceback
+from contextlib import redirect_stdout
+
+def norm(x):
+    if isinstance(x, bool):
+        return x
+    if isinstance(x, float) and x.is_integer():
+        return int(x)
+    if isinstance(x, (list, tuple)):
+        return [norm(i) for i in x]
+    if isinstance(x, dict):
+        return {str(k): norm(v) for k, v in x.items()}
+    return x
+
+def same(a, b):
+    return json.dumps(norm(a), sort_keys=True) == json.dumps(norm(b), sort_keys=True)
+
+def err_text(e):
+    return "".join(traceback.format_exception_only(type(e), e)).strip()
+
+tests = json.loads(TESTS_JSON)
+buf = io.StringIO()
+results = []
+error = None
+ns = {"__name__": "__main__"}
+try:
+    with redirect_stdout(buf):
+        exec(USER_CODE, ns)
+except BaseException as e:
+    error = err_text(e)
+
+f = None
+if error is None:
+    f = ns.get(FN_NAME)
+    if not callable(f):
+        error = "Function " + FN_NAME + " was not found. Keep the function name exactly as in the starter code."
+
+if error is None:
+    for t in tests:
+        try:
+            with redirect_stdout(buf):
+                got = f(*copy.deepcopy(t["args"]))
+            got = json.loads(json.dumps(got))
+            results.append({"ok": same(got, t["expected"]), "got": got, "expected": t["expected"], "args": t["args"]})
+        except BaseException as e:
+            results.append({"ok": False, "error": err_text(e), "expected": t["expected"], "args": t["args"]})
+
+json.dumps({"error": error, "results": results, "stdout": buf.getvalue()[:2000]})
+`;
+
+  function pyWorkerMain() {
+    let pyodide = null;
+    const init = (async () => {
+      try {
+        importScripts(self.PYODIDE_BASE + "pyodide.js");
+        pyodide = await loadPyodide({ indexURL: self.PYODIDE_BASE });
+        postMessage({ type: "ready" });
+      } catch (err) { postMessage({ type: "initerror", error: String((err && err.message) || err) }); }
+    })();
+    self.onmessage = async (e) => {
+      const m = e.data;
+      await init;
+      if (!pyodide) return;
+      try {
+        pyodide.globals.set("USER_CODE", m.code);
+        pyodide.globals.set("FN_NAME", m.fn);
+        pyodide.globals.set("TESTS_JSON", JSON.stringify(m.tests));
+        const out = await pyodide.runPythonAsync(m.harness);
+        postMessage({ type: "result", result: JSON.parse(out) });
+      } catch (err) { postMessage({ type: "result", result: { error: String((err && err.message) || err) } }); }
+    };
+  }
+
+  function jsWorkerMain() {
+    self.onmessage = (e) => {
+      const { code, fn, tests } = e.data;
+      const logs = [];
+      const fmt = a => ((typeof a === "object" && a !== null) ? JSON.stringify(a) : String(a));
+      const fakeConsole = { log: (...a) => logs.push(a.map(fmt).join(" ")) };
+      let f = null, error = null;
+      try {
+        f = new Function("console", code + "\n;return (typeof " + fn + " === 'function') ? " + fn + " : undefined;")(fakeConsole);
+      } catch (err) { error = String(err); }
+      if (!error && !f) error = "Function " + fn + " was not found. Keep the function name exactly as in the starter code.";
+      const results = [];
+      if (!error) {
+        for (const t of tests) {
+          try {
+            const got = f(...JSON.parse(JSON.stringify(t.args)));
+            if (got === undefined) { results.push({ ok: false, error: "Your function returned undefined. Did you forget a return statement?", expected: t.expected, args: t.args }); continue; }
+            const g = JSON.parse(JSON.stringify(got));
+            results.push({ ok: JSON.stringify(g) === JSON.stringify(t.expected), got: g, expected: t.expected, args: t.args });
+          } catch (err) { results.push({ ok: false, error: String(err), expected: t.expected, args: t.args }); }
+        }
+      }
+      postMessage({ error, results, stdout: logs.join("\n").slice(0, 2000) });
+    };
+  }
+
+  function sqlWorkerMain() {
+    let SQL = null;
+    self.onmessage = async (e) => {
+      const { schema, query, solution } = e.data;
+      try {
+        if (!SQL) { importScripts(self.SQLJS_BASE + "sql-wasm.js"); SQL = await initSqlJs({ locateFile: f => self.SQLJS_BASE + f }); }
+        const last = (db, q) => { const r = db.exec(q); return r.length ? { columns: r[r.length - 1].columns, rows: r[r.length - 1].values } : { columns: [], rows: [] }; };
+        const ref = new SQL.Database(); ref.run(schema);
+        const expected = last(ref, solution);
+        const mine = new SQL.Database(); mine.run(schema);
+        let got;
+        try { got = last(mine, query); } catch (err) { postMessage({ error: String((err && err.message) || err) }); return; }
+        postMessage({ expected, got });
+      } catch (err) { postMessage({ error: String((err && err.message) || err) }); }
+    };
+  }
+
+  // Python runtime stays loaded between runs; it is restarted only after a timeout
+  let pyWorker = null, pyReady = null, pyPending = null;
+  function setRuntime(text) { if (lang === "python") $("runtime").textContent = text; }
+  function startPython() {
+    if (pyReady) return pyReady;
+    setRuntime("Python runtime: loading (first time only, about 10 MB)…");
+    const w = makeWorker(pyWorkerMain, "self.PYODIDE_BASE = " + JSON.stringify(PYODIDE_BASE) + ";");
+    pyWorker = w;
+    pyReady = new Promise((resolve, reject) => {
+      w.onmessage = e => {
+        const m = e.data;
+        if (m.type === "ready") { setRuntime("Python runtime: ready ✓"); resolve(); }
+        else if (m.type === "initerror") reject(new Error("Could not load the Python runtime. Check your internet connection and try again."));
+        else if (m.type === "result" && pyPending) { const f = pyPending; pyPending = null; f(m.result); }
+      };
+      w.onerror = () => reject(new Error("Could not load the Python runtime. Check your internet connection and try again."));
+    });
+    pyReady.catch(() => { if (pyWorker === w) { pyWorker = null; pyReady = null; setRuntime("Python runtime: failed to load"); } });
+    return pyReady;
+  }
+
+  async function runPython(code) {
+    try { await startPython(); } catch (e) { return { error: e.message, results: [] }; }
+    return new Promise(resolve => {
+      const w = pyWorker;
+      const timer = setTimeout(() => {
+        w.terminate(); pyWorker = null; pyReady = null; pyPending = null; setRuntime("Python runtime: restarting…");
+        resolve({ error: "Time limit exceeded (5 seconds). Check your code for an infinite loop.", results: [] });
+        startPython();
+      }, TIME_LIMIT_MS);
+      pyPending = r => { clearTimeout(timer); resolve(r); };
+      w.postMessage({ type: "run", harness: PY_HARNESS, code: code, fn: P.python.fn, tests: P.tests });
+    });
+  }
+
+  function runJs(code) {
+    return new Promise(resolve => {
+      const w = makeWorker(jsWorkerMain);
+      const timer = setTimeout(() => { w.terminate(); resolve({ error: "Time limit exceeded (5 seconds). Check your code for an infinite loop.", results: [] }); }, TIME_LIMIT_MS);
+      w.onmessage = e => { clearTimeout(timer); w.terminate(); resolve(e.data); };
+      w.onerror = ev => { clearTimeout(timer); w.terminate(); resolve({ error: "Could not run your code: " + (ev.message || "unknown error"), results: [] }); };
+      w.postMessage({ code: code, fn: P.javascript.fn, tests: P.tests });
+    });
+  }
+
+  function runSql(query) {
+    return new Promise(resolve => {
+      const w = makeWorker(sqlWorkerMain, "self.SQLJS_BASE = " + JSON.stringify(SQLJS_BASE) + ";");
+      const timer = setTimeout(() => { w.terminate(); resolve({ error: "Time limit exceeded (the query ran too long)." }); }, 20000);
+      w.onmessage = e => { clearTimeout(timer); w.terminate(); resolve(e.data); };
+      w.onerror = () => { clearTimeout(timer); w.terminate(); resolve({ error: "Could not load the SQL engine. Check your internet connection and try again." }); };
+      w.postMessage({ schema: P.schema, query: query, solution: P.solution });
+    });
+  }
+
+  // ---------- showing results ----------
+  const show = v => (typeof v === "string" ? JSON.stringify(v) : JSON.stringify(v));
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  function banner(ok, text) {
+    const b = el("div", "p-4 rounded-xl font-semibold " + (ok ? "bg-green-500/15 text-green-300 border border-green-400/30" : "bg-red-500/10 text-red-300 border border-red-400/30"), text);
+    return b;
+  }
+
+  function renderFunctionResult(res) {
+    const box = $("results"); box.innerHTML = "";
+    if (res.error) { box.appendChild(banner(false, "Error")); box.appendChild(el("pre", "mt-2 p-3 rounded-lg bg-black/30 text-red-300 mono whitespace-pre-wrap", res.error)); return false; }
+    const total = res.results.length, passed = res.results.filter(r => r.ok).length;
+    const allOk = total > 0 && passed === total;
+    box.appendChild(banner(allOk, allOk ? "✅ All " + total + " tests passed" : "❌ " + passed + " of " + total + " tests passed"));
+    res.results.forEach((r, i) => {
+      const row = el("div", "trow " + (r.ok ? "ok" : "bad"));
+      row.appendChild(el("div", "text-sm text-slate-200", (r.ok ? "✓ " : "✗ ") + "Test " + (i + 1)));
+      const detail = el("div", "mono text-slate-400 mt-1");
+      detail.textContent = "Input: " + r.args.map(show).join(", ") + "  →  Expected: " + show(r.expected) + (r.ok ? "" : "  |  " + (r.error ? "Error: " + r.error : "Got: " + show(r.got)));
+      row.appendChild(detail);
+      box.appendChild(row);
+    });
+    if (res.stdout) { box.appendChild(el("p", "mt-3 text-xs font-semibold text-slate-400", "Your printed output")); box.appendChild(el("pre", "mt-1 p-3 rounded-lg bg-black/30 text-slate-300 mono whitespace-pre-wrap", res.stdout)); }
+    return allOk;
+  }
+
+  function table(data, title) {
+    const wrap = el("div", "mt-3");
+    wrap.appendChild(el("p", "text-xs font-semibold text-slate-400 mb-1", title));
+    if (!data.columns.length) { wrap.appendChild(el("p", "text-sm text-slate-500", "No rows or columns returned.")); return wrap; }
+    const t = el("table", "rtable mono"); const head = el("tr");
+    data.columns.forEach(c => head.appendChild(el("th", "", c))); t.appendChild(head);
+    data.rows.slice(0, 50).forEach(r => { const tr = el("tr"); r.forEach(v => tr.appendChild(el("td", "", v === null ? "NULL" : String(v)))); t.appendChild(tr); });
+    const scroll = el("div", "overflow-x-auto"); scroll.appendChild(t); wrap.appendChild(scroll);
+    if (data.rows.length > 50) wrap.appendChild(el("p", "text-xs text-slate-500 mt-1", "Showing the first 50 of " + data.rows.length + " rows."));
+    return wrap;
+  }
+
+  function sameRows(a, b, ordered) {
+    const key = rows => rows.map(r => JSON.stringify(r));
+    let x = key(a), y = key(b);
+    if (!ordered) { x = x.sort(); y = y.sort(); }
+    return x.length === y.length && x.every((v, i) => v === y[i]);
+  }
+
+  function renderSqlResult(res) {
+    const box = $("results"); box.innerHTML = "";
+    if (res.error) { box.appendChild(banner(false, "SQL error")); box.appendChild(el("pre", "mt-2 p-3 rounded-lg bg-black/30 text-red-300 mono whitespace-pre-wrap", res.error)); return false; }
+    const ok = sameRows(res.got.rows, res.expected.rows, P.ordered);
+    box.appendChild(banner(ok, ok ? "✅ Correct! Your query returns the expected result." : "❌ Your result does not match the expected result yet."));
+    box.appendChild(table(res.got, "Your result (" + res.got.rows.length + " rows)"));
+    if (!ok) box.appendChild(table(res.expected, "Expected result (" + res.expected.rows.length + " rows" + (P.ordered ? ", in this order" : "") + ")"));
+    return ok;
+  }
+
+  // ---------- run / submit ----------
+  let running = false;
+  async function execute() {
+    const code = getCode();
+    if (lang === "python") return renderFunctionResult(await runPython(code));
+    if (lang === "javascript") return renderFunctionResult(await runJs(code));
+    return renderSqlResult(await runSql(code));
+  }
+  async function runClicked(submit) {
+    if (running) return;
+    running = true; $("runBtn").disabled = true; $("submitBtn").disabled = true;
+    const label = submit ? $("submitBtn") : $("runBtn"), old = label.textContent;
+    label.textContent = "Running…";
+    try {
+      const passed = await execute();
+      if (submit) {
+        const j = await save({ submitted: true, passed: !!passed });
+        if (j && j.solved) $("solvedBadge").classList.remove("hidden");
+        if (j && j.level_up) toast("🎉 Level " + j.level_up + " unlocked! Check the coding page.");
+      }
+    } finally { label.textContent = old; $("runBtn").disabled = false; $("submitBtn").disabled = false; running = false; }
+  }
+  $("runBtn").onclick = () => runClicked(false);
+  $("submitBtn").onclick = () => runClicked(true);
+  $("resetBtn").onclick = () => { if (confirm("Reset your code to the starter code?")) { codes[lang] = ""; setCode(starter(lang)); scheduleSave(); } };
+
+  setLang(lang);
+
+  // ---------- toast ----------
+  function toast(msg) {
+    const d = document.createElement("div");
+    d.textContent = msg;
+    d.style.cssText = "position:fixed;right:20px;bottom:24px;z-index:9999;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,#ec4899,#6366f1);color:#fff;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.5)";
+    document.body.appendChild(d); setTimeout(() => d.remove(), 5000);
+  }
+
+  // ---------- Logic tab ----------
+  const STEPS = P.logic.steps, CHECKS = P.logic.checks;
+  const LOGIC_URL = {{ url_for('coding_logic', pid=p.id) | tojson }};
+  const LOGIC = {{ logic | tojson }};
+  let logicDone = LOGIC.done, pool = [], chosen = [], logicTimer = null;
+  const indentOf = t => Math.floor((t.length - t.trimStart().length) / 2);
+  const shuffle = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+
+  function stepButton(item, cls, text, onclick) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "step mono " + (cls || "");
+    b.style.paddingLeft = (12 + indentOf(item.t) * 14) + "px";
+    b.textContent = text; b.onclick = onclick; return b;
+  }
+  function renderArrange(hintText, badIndex) {
+    const poolBox = $("pool"), chosenBox = $("chosen");
+    poolBox.innerHTML = ""; chosenBox.innerHTML = "";
+    pool.forEach((item, k) => poolBox.appendChild(stepButton(item, hintText === item.t.trim() ? "step-hint" : "", item.t.trim(), () => { chosen.push(pool.splice(k, 1)[0]); $("arrMsg").textContent = ""; renderArrange(); })));
+    chosen.forEach((item, k) => chosenBox.appendChild(stepButton(item, k === badIndex ? "step-bad" : (badIndex === -2 ? "step-ok" : ""), (k + 1) + ".  " + item.t.trim(), () => { pool.push(chosen.splice(k, 1)[0]); $("arrMsg").textContent = ""; renderArrange(); })));
+    if (!pool.length && !chosen.length) poolBox.textContent = "";
+  }
+  function resetArrange() {
+    pool = shuffle(STEPS.map((t, i) => ({ i, t })));
+    if (pool.length > 1 && pool.every((x, k) => x.i === k)) pool.reverse();
+    chosen = []; $("arrMsg").textContent = ""; renderArrange();
+  }
+  function postLogic(arranged) {
+    const checks = [...document.querySelectorAll("#checks input")].map(c => c.checked);
+    return fetch(LOGIC_URL, { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": CSRF, "X-Requested-With": "fetch" }, body: JSON.stringify({ arranged, notes: $("notes").value, checks }) })
+      .then(r => r.json()).then(j => { if (j.ok) $("logicSaved").textContent = "Saved"; return j; }).catch(() => { $("logicSaved").textContent = "Could not save"; });
+  }
+  function checkOrder() {
+    const msg = $("arrMsg");
+    if (chosen.length < STEPS.length) { msg.className = "mt-3 text-sm text-yellow-300"; msg.textContent = "Use all " + STEPS.length + " steps first. You have placed " + chosen.length + "."; return; }
+    const bad = chosen.findIndex((it, k) => it.t.trim() !== STEPS[k].trim());
+    if (bad !== -1) { msg.className = "mt-3 text-sm text-red-300"; msg.textContent = "Step " + (bad + 1) + " is not in the right place yet. Everything before it is correct."; renderArrange(null, bad); return; }
+    msg.className = "mt-3 text-sm text-green-300"; msg.textContent = "✅ Correct order! Now explain it in your own words, then write the code.";
+    renderArrange(null, -2);
+    if (!logicDone) { logicDone = true; $("logicBadge").classList.remove("hidden"); toast("🧠 Logic done! +5 XP"); }
+    postLogic(true);
+  }
+  function hint() {
+    const msg = $("arrMsg"), k = chosen.length;
+    const wrong = chosen.findIndex((it, n) => it.t.trim() !== STEPS[n].trim());
+    if (wrong !== -1) { msg.className = "mt-3 text-sm text-yellow-300"; msg.textContent = "Step " + (wrong + 1) + " looks wrong. Tap it to remove it."; renderArrange(null, wrong); return; }
+    if (k >= STEPS.length) { checkOrder(); return; }
+    msg.className = "mt-3 text-sm text-yellow-300"; msg.textContent = "The highlighted step comes next.";
+    renderArrange(STEPS[k].trim());
+  }
+
+  // own words + checklist
+  $("notes").value = LOGIC.notes || "";
+  CHECKS.forEach((c, i) => {
+    const row = document.createElement("label"); row.className = "flex items-start gap-2 text-sm text-slate-300 cursor-pointer";
+    const box = document.createElement("input"); box.type = "checkbox"; box.className = "mt-1 accent-pink-500"; box.checked = !!(LOGIC.checks || [])[i];
+    box.onchange = scheduleLogicSave; row.appendChild(box); row.appendChild(document.createTextNode(c)); $("checks").appendChild(row);
+  });
+  function scheduleLogicSave() { $("logicSaved").textContent = "Saving…"; clearTimeout(logicTimer); logicTimer = setTimeout(() => postLogic(false), 1500); }
+  $("notes").addEventListener("input", scheduleLogicSave);
+  $("showModel").onclick = () => { const m = $("modelSteps"); m.textContent = STEPS.join("\n"); m.classList.toggle("hidden"); $("showModel").textContent = m.classList.contains("hidden") ? "Show model steps" : "Hide model steps"; };
+  $("arrCheck").onclick = checkOrder; $("arrHint").onclick = hint; $("arrReset").onclick = resetArrange;
+
+  // main tabs
+  function showTab(name) {
+    $("logicPanel").classList.toggle("hidden", name !== "logic"); $("codePanel").classList.toggle("hidden", name !== "code");
+    $("tabLogic").classList.toggle("mtab-on", name === "logic"); $("tabCode").classList.toggle("mtab-on", name === "code");
+    if (name === "code" && cm) cm.refresh();
+  }
+  $("tabLogic").onclick = () => showTab("logic"); $("tabCode").onclick = () => showTab("code"); $("toCode").onclick = () => showTab("code");
+  resetArrange();
+  if (logicDone) { $("arrMsg").className = "mt-3 text-sm text-slate-400"; $("arrMsg").textContent = "You finished this before. Shuffle again to practise, or go to the code."; }
+  showTab(!logicDone && P.level <= 2 ? "logic" : "code");
+</script>
+{% endblock %}

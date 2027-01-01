@@ -1,0 +1,492 @@
+[
+{
+"id": "hr1",
+"category": "HR",
+"question": "Tell me about yourself.",
+"model": "Use a present-past-future structure in about 60 to 90 seconds. Start with who you are now (your degree and core skills), mention one or two projects or experiences that prove them, then explain why this role is your next step. Avoid reciting your resume line by line.",
+"followup": "Which of those experiences are you most proud of, and why?"
+},
+{
+"id": "hr2",
+"category": "HR",
+"question": "Why do you want to join our company?",
+"model": "Show that you have done your research. Mention something specific about the company (a product, its values or its tech stack), connect it with your skills, and explain what you hope to learn and contribute. Avoid generic answers such as saying it is a big company.",
+"followup": "What do you know about our products or the work this team does?"
+},
+{
+"id": "hr3",
+"category": "HR",
+"question": "What are your strengths and weaknesses?",
+"model": "Pick a real strength and back it with a short example. For the weakness, choose a genuine but non-critical one and explain what you are doing to improve it, for example practising public speaking in a study group.",
+"followup": "Can you tell me about a time your weakness affected your work, and what you did about it?"
+},
+{
+"id": "hr4",
+"category": "HR",
+"question": "Where do you see yourself in five years?",
+"model": "Focus on growth: becoming a strong engineer in your domain, taking more responsibility and helping others learn. Show ambition that fits the company instead of naming a specific job title.",
+"followup": "What are you doing right now to move towards that goal?"
+},
+{
+"id": "hr5",
+"category": "HR",
+"question": "Tell me about a challenge you faced and how you handled it.",
+"model": "Use the STAR method: Situation, Task, Action, Result. Describe a real problem (such as a difficult bug or a tight deadline in a project), what you personally did, the measurable outcome and what you learned.",
+"followup": "If you faced the same situation again, what would you do differently?"
+},
+{
+"id": "hr6",
+"category": "HR",
+"question": "Why should we hire you?",
+"model": "Connect their requirements with your strengths: relevant skills, projects you have built and your ability to learn quickly. Give one concrete proof point, such as a project with a measurable result, and show genuine enthusiasm.",
+"followup": "What is one thing you would want to learn in your first three months here?"
+},
+{
+"id": "hr7",
+"category": "HR",
+"question": "How do you handle pressure or tight deadlines?",
+"model": "Explain your approach: prioritise tasks, break the work into smaller steps, communicate early if something is at risk and stay calm. Support it with a short example, such as finishing a project before a submission deadline.",
+"followup": "Can you give me a specific example of when this approach worked for you?"
+},
+{
+"id": "hr8",
+"category": "HR",
+"question": "Describe a time you worked in a team.",
+"model": "Use STAR. Describe the team goal, your specific role, how you handled disagreements or communication, and the result. Highlight collaboration and credit the team while being clear about what you contributed.",
+"followup": "What would your teammates say is your biggest contribution to the team?"
+},
+{
+"id": "java1",
+"category": "Java",
+"question": "What is the difference between JDK, JRE and JVM?",
+"model": "The JVM executes Java bytecode. The JRE is the JVM plus the libraries needed to run Java programs. The JDK is the JRE plus development tools such as the compiler (javac) and debugger. Developers need the JDK; users only need the JRE.",
+"followup": "Why does Java need a JVM at all? What advantage does it give?"
+},
+{
+"id": "java2",
+"category": "Java",
+"question": "What is the difference between == and equals() in Java?",
+"model": "For objects, == compares references (whether both variables point to the same object), while equals() compares logical content when it is overridden, as in String. For primitives, == compares values. Always use equals() to compare string contents.",
+"followup": "What happens if you compare two String objects created with new using ==?"
+},
+{
+"id": "java3",
+"category": "Java",
+"question": "What is the difference between an abstract class and an interface?",
+"model": "An abstract class can have state, constructors and both abstract and concrete methods, but a class can extend only one. An interface defines a contract that a class can implement in multiples (it can have default and static methods but no instance state). Use an abstract class for a shared base and an interface for a capability.",
+"followup": "When would you choose an interface over an abstract class in a real project?"
+},
+{
+"id": "java4",
+"category": "Java",
+"question": "What is the difference between ArrayList and LinkedList?",
+"model": "ArrayList is backed by a dynamic array: O(1) random access, but inserting or deleting in the middle is O(n). LinkedList is a doubly linked list: inserting or deleting at a known node is O(1), but access by index is O(n). ArrayList is the default choice.",
+"followup": "Which one would you pick for a queue that adds and removes from both ends, and why?"
+},
+{
+"id": "java5",
+"category": "Java",
+"question": "What is the difference between String, StringBuilder and StringBuffer?",
+"model": "String is immutable, so every change creates a new object. StringBuilder is mutable and fast but not thread-safe. StringBuffer is mutable and synchronised (thread-safe) but slower. Use StringBuilder for string manipulation in loops.",
+"followup": "Why is String immutable in Java? What benefits does that give?"
+},
+{
+"id": "java6",
+"category": "Java",
+"question": "What are checked and unchecked exceptions?",
+"model": "Checked exceptions (such as IOException) are verified at compile time and must be handled with try-catch or declared with throws. Unchecked exceptions (subclasses of RuntimeException, such as NullPointerException) are not enforced by the compiler and usually indicate programming errors.",
+"followup": "How would you handle an exception in a method that cannot recover from it?"
+},
+{
+"id": "java7",
+"category": "Java",
+"question": "What is the use of the final keyword in Java?",
+"model": "A final variable cannot be reassigned, a final method cannot be overridden, and a final class cannot be extended. String is a well-known final class.",
+"followup": "Can you give an example where making a variable final is useful?"
+},
+{
+"id": "java8",
+"category": "Java",
+"question": "How does a HashMap work internally?",
+"model": "HashMap stores entries in an array of buckets. The key's hashCode decides the bucket index. Collisions are stored as a linked list, which becomes a balanced tree when it grows large (Java 8 onwards). get() uses hashCode and then equals(). Average lookup is O(1), and the map resizes when the load factor (0.75) is exceeded.",
+"followup": "What happens when two different keys have the same hash code?"
+},
+{
+"id": "py1",
+"category": "Python",
+"question": "What is the difference between a list and a tuple?",
+"model": "Lists are mutable and written with square brackets; tuples are immutable and written with parentheses. Tuples can be dictionary keys when their items are hashable, are slightly faster and signal fixed data. Use a list when data changes and a tuple when it should not.",
+"followup": "Can you give an example where using a tuple is better than a list?"
+},
+{
+"id": "py2",
+"category": "Python",
+"question": "What are decorators in Python?",
+"model": "A decorator is a function that takes another function and returns a modified version, extending its behaviour without changing its code. It is applied with the @ syntax. Common uses include logging, timing, authentication checks and Flask routes such as @app.route.",
+"followup": "How would you write a simple decorator that measures how long a function takes?"
+},
+{
+"id": "py3",
+"category": "Python",
+"question": "Explain *args and **kwargs.",
+"model": "*args collects extra positional arguments into a tuple and **kwargs collects extra keyword arguments into a dictionary. They let a function accept a flexible number of arguments and are often used in wrappers and when forwarding arguments.",
+"followup": "When would you use **kwargs in a real function?"
+},
+{
+"id": "py4",
+"category": "Python",
+"question": "What is the difference between a shallow copy and a deep copy?",
+"model": "A shallow copy creates a new container, but nested objects are still shared with the original. A deep copy recursively copies everything, so changes to nested objects do not affect the original. Use copy.copy() and copy.deepcopy().",
+"followup": "Can you describe a bug that a shallow copy could cause?"
+},
+{
+"id": "py5",
+"category": "Python",
+"question": "What are generators and why are they useful?",
+"model": "Generators are functions that use yield to produce values one at a time instead of building a full list. They are lazy and memory efficient, which is useful for large files or infinite sequences.",
+"followup": "How is a generator different from a function that returns a list?"
+},
+{
+"id": "py6",
+"category": "Python",
+"question": "What is the GIL in Python?",
+"model": "The Global Interpreter Lock in CPython allows only one thread to execute Python bytecode at a time. It limits CPU-bound multithreading, so use multiprocessing for CPU-heavy work. Threads still help with I/O-bound tasks such as network calls.",
+"followup": "How would you speed up a CPU-heavy Python task despite the GIL?"
+},
+{
+"id": "sql1",
+"category": "SQL & DBMS",
+"question": "What is the difference between WHERE and HAVING?",
+"model": "WHERE filters individual rows before grouping and cannot use aggregate functions. HAVING filters groups after GROUP BY and can use aggregates such as COUNT or SUM. Example: HAVING COUNT(*) > 5.",
+"followup": "Can you write a query that uses both WHERE and HAVING together?"
+},
+{
+"id": "sql2",
+"category": "SQL & DBMS",
+"question": "Explain the different types of SQL joins.",
+"model": "INNER JOIN returns only matching rows from both tables. LEFT JOIN returns all rows from the left table plus matches from the right (NULL where there is none). RIGHT JOIN is the reverse. FULL JOIN returns all rows from both tables. CROSS JOIN returns every combination of rows.",
+"followup": "When would you prefer a LEFT JOIN over an INNER JOIN?"
+},
+{
+"id": "sql3",
+"category": "SQL & DBMS",
+"question": "What is normalisation and why is it used?",
+"model": "Normalisation organises data into tables to reduce redundancy and avoid update, insert and delete anomalies. 1NF requires atomic values, 2NF removes partial dependencies on a composite key, and 3NF removes transitive dependencies. The trade-off is that queries may need more joins.",
+"followup": "Can normalisation ever hurt performance? When would you denormalise?"
+},
+{
+"id": "sql4",
+"category": "SQL & DBMS",
+"question": "Explain the ACID properties.",
+"model": "Atomicity: a transaction completes fully or not at all. Consistency: the database moves from one valid state to another. Isolation: concurrent transactions do not interfere with each other. Durability: committed data survives crashes. A bank transfer is the classic example.",
+"followup": "Which ACID property is most affected when two users update the same row at once?"
+},
+{
+"id": "sql5",
+"category": "SQL & DBMS",
+"question": "What is the difference between a primary key and a unique key?",
+"model": "Both enforce uniqueness. A table can have only one primary key and it cannot be NULL, while it can have several unique keys, which may allow NULL depending on the database. The primary key is the main row identifier and is usually referenced by foreign keys.",
+"followup": "Can a foreign key refer to a unique key instead of a primary key?"
+},
+{
+"id": "sql6",
+"category": "SQL & DBMS",
+"question": "What is an index and when should you avoid it?",
+"model": "An index is a data structure (usually a B-tree) that speeds up lookups on a column, like the index of a book. Avoid indexing small tables or columns that change very frequently or have few distinct values, because indexes use extra space and slow down inserts and updates.",
+"followup": "How would you decide which columns to index in a large table?"
+},
+{
+"id": "cs1",
+"category": "CS Fundamentals",
+"question": "Explain the four pillars of OOP.",
+"model": "Encapsulation: bundle data and methods and restrict access. Abstraction: expose only the essential details. Inheritance: a child class reuses a parent's behaviour. Polymorphism: the same interface behaves differently (overloading and overriding). Give a quick real-life example for each.",
+"followup": "Can you explain polymorphism with a real-life example?"
+},
+{
+"id": "cs2",
+"category": "CS Fundamentals",
+"question": "What is the difference between a process and a thread?",
+"model": "A process is an independent program in execution with its own memory space. A thread is a lightweight unit inside a process that shares the process memory. Threads are cheaper to create and switch between, but need synchronisation to avoid race conditions.",
+"followup": "Why is communication between threads easier than between processes?"
+},
+{
+"id": "cs3",
+"category": "CS Fundamentals",
+"question": "What is a deadlock and how can it be prevented?",
+"model": "A deadlock happens when processes wait for each other's resources forever. It needs four conditions: mutual exclusion, hold and wait, no preemption and circular wait. Prevent it by breaking one condition, for example acquiring locks in a fixed order, or use detection and recovery.",
+"followup": "How can a database avoid deadlocks between transactions?"
+},
+{
+"id": "cs4",
+"category": "CS Fundamentals",
+"question": "What happens when you type a URL into the browser and press Enter?",
+"model": "The browser checks its cache, DNS resolves the domain to an IP address, a TCP connection is opened (with TLS for HTTPS), the browser sends an HTTP request, the server responds with HTML, and the browser renders the page, loading CSS, JavaScript and images.",
+"followup": "Where does HTTPS come into that flow and what does it protect?"
+},
+{
+"id": "cs5",
+"category": "CS Fundamentals",
+"question": "What is the difference between TCP and UDP?",
+"model": "TCP is connection-oriented, reliable and ordered, with retransmission of lost packets, and is used for web, email and file transfer. UDP is connectionless and faster but gives no delivery guarantee, and is used for streaming, gaming and DNS.",
+"followup": "Which one would you use for a video call, and why?"
+},
+{
+"id": "cs6",
+"category": "CS Fundamentals",
+"question": "What is the difference between stack and heap memory?",
+"model": "The stack stores method calls, local variables and references; it is managed automatically, fast and limited in size. The heap stores objects, is larger and shared across the program, slower, and is cleaned by garbage collection in Java and Python.",
+"followup": "What happens when the stack runs out of space?"
+},
+{
+"id": "cs7",
+"category": "CS Fundamentals",
+"question": "What is a REST API?",
+"model": "REST is an architectural style where resources are identified by URLs and manipulated with HTTP methods: GET reads, POST creates, PUT or PATCH updates and DELETE removes. It is stateless and usually returns JSON. Example: GET /users/5 returns the user with id 5.",
+"followup": "What is the difference between PUT and PATCH?"
+},
+{
+"id": "cs8",
+"category": "CS Fundamentals",
+"question": "What is Big O notation?",
+"model": "Big O describes how an algorithm's running time or memory grows as the input size n grows, usually in the worst case. Examples: O(1) array access, O(log n) binary search, O(n) linear scan, O(n log n) merge sort and O(n^2) nested loops.",
+"followup": "What is the time complexity of searching in a hash map compared with a sorted array?"
+},
+{
+"id": "hr9",
+"category": "HR",
+"question": "Why did you choose this career path?",
+"model": "Tell a short, genuine story: what first interested you in technology, which experience (a project, a course or a problem you solved) confirmed it, and how this role fits your long-term direction. Keep it personal and positive.",
+"followup": "What was the moment you knew you wanted to be a developer?"
+},
+{
+"id": "hr10",
+"category": "HR",
+"question": "How do you keep yourself updated with new technologies?",
+"model": "Mention concrete habits: reading documentation and official blogs, building small projects, online courses, coding practice and developer communities. Give one recent example of something new you learned and applied.",
+"followup": "What is the most recent thing you learned, and how did you use it?"
+},
+{
+"id": "hr11",
+"category": "HR",
+"question": "Tell me about a time you failed.",
+"model": "Choose a real but non-critical failure, take ownership without blaming others, explain what went wrong, what you changed afterwards and how that improved your next result. Use the STAR method.",
+"followup": "What did that failure teach you that you still use today?"
+},
+{
+"id": "hr12",
+"category": "HR",
+"question": "How do you handle criticism or feedback?",
+"model": "Say that you listen without being defensive, ask clarifying questions, separate the feedback from your ego and apply it. Support it with an example where feedback from a teacher, mentor or teammate improved your work.",
+"followup": "Can you share feedback you received that changed how you work?"
+},
+{
+"id": "hr13",
+"category": "HR",
+"question": "What motivates you at work?",
+"model": "Be specific and authentic: solving problems, learning fast, seeing users benefit from your work, or being part of a good team. Link your motivation to the role so it sounds relevant.",
+"followup": "Tell me about a time that motivation helped you finish something difficult."
+},
+{
+"id": "hr14",
+"category": "HR",
+"question": "Are you comfortable relocating or working in shifts?",
+"model": "Answer honestly and clearly. If yes, say you are flexible and ready to adapt. If you have constraints, state them politely and show willingness to discuss options. Avoid sounding rigid or evasive.",
+"followup": "How would you plan your routine if your work schedule changed?"
+},
+{
+"id": "hr15",
+"category": "HR",
+"question": "What do you do when you do not know the answer to a problem?",
+"model": "Show a structured approach: break the problem down, read the documentation, try small experiments, ask a teammate after making an effort, and note what you learned. Show that you are resourceful but not afraid to ask for help.",
+"followup": "Can you give an example of solving something you initially had no idea about?"
+},
+{
+"id": "hr16",
+"category": "HR",
+"question": "Do you have any questions for us?",
+"model": "Always ask two or three thoughtful questions: about the team and projects, how success is measured in the first months, learning and growth opportunities, or the tech stack. Avoid asking only about salary or leave.",
+"followup": "Which of those questions matters most to you, and why?"
+},
+{
+"id": "java9",
+"category": "Java",
+"question": "What is the difference between an Array and an ArrayList in Java?",
+"model": "An array has a fixed size set at creation and can hold primitives or objects. An ArrayList is resizable, holds only objects (primitives are autoboxed) and offers helper methods like add, remove and contains. Use arrays for fixed, performance-critical data and ArrayList for flexible collections.",
+"followup": "How does an ArrayList grow when it becomes full?"
+},
+{
+"id": "java10",
+"category": "Java",
+"question": "What is the difference between HashMap and Hashtable?",
+"model": "HashMap is not synchronised, allows one null key and many null values, and is faster. Hashtable is synchronised (thread-safe), allows no null keys or values, and is considered legacy. For thread safety, prefer ConcurrentHashMap.",
+"followup": "Why is ConcurrentHashMap preferred over Hashtable?"
+},
+{
+"id": "java11",
+"category": "Java",
+"question": "What is garbage collection in Java?",
+"model": "Garbage collection automatically frees memory used by objects that are no longer reachable. The JVM runs a garbage collector in the background, so developers do not free memory manually. You can suggest a run with System.gc(), but it is not guaranteed.",
+"followup": "What makes an object eligible for garbage collection?"
+},
+{
+"id": "java12",
+"category": "Java",
+"question": "What is the difference between method overloading and method overriding?",
+"model": "Overloading means the same method name with different parameters in the same class and is resolved at compile time. Overriding means a subclass redefines a parent method with the same signature and is resolved at runtime. Overriding enables runtime polymorphism.",
+"followup": "Can we override a static method? Why or why not?"
+},
+{
+"id": "java13",
+"category": "Java",
+"question": "What are the main features introduced in Java 8?",
+"model": "Key additions are lambda expressions, the Stream API, functional interfaces, default and static methods in interfaces, Optional and the new Date and Time API. Together they make code shorter and more functional in style.",
+"followup": "Can you describe how you would filter even numbers from a list using streams?"
+},
+{
+"id": "java14",
+"category": "Java",
+"question": "What is multithreading and how do you create a thread in Java?",
+"model": "Multithreading means running several threads concurrently inside one process. You can create a thread by extending the Thread class or, preferably, by implementing Runnable (or using an ExecutorService). Start it with start(), not run().",
+"followup": "What is the difference between calling start() and run()?"
+},
+{
+"id": "py7",
+"category": "Python",
+"question": "What is the difference between is and == in Python?",
+"model": "== checks whether two values are equal, while is checks whether both names point to the same object in memory. Two equal lists can be different objects, so == is True but is is False. Use is mainly for None checks.",
+"followup": "What does a is b return for two equal lists, and why?"
+},
+{
+"id": "py8",
+"category": "Python",
+"question": "What are list comprehensions and why are they used?",
+"model": "A list comprehension builds a list in one readable expression, such as [x*x for x in nums if x > 0]. It is usually shorter and often faster than an equivalent for loop with append. Keep them simple for readability.",
+"followup": "How would you write a dictionary comprehension that maps words to their lengths?"
+},
+{
+"id": "py9",
+"category": "Python",
+"question": "How does exception handling work in Python?",
+"model": "Wrap risky code in try, handle specific errors in except blocks, use else for code that runs only when no error occurs, and finally for cleanup that always runs. Catch specific exceptions rather than a bare except, and raise your own exceptions when needed.",
+"followup": "When would you use the finally block?"
+},
+{
+"id": "py10",
+"category": "Python",
+"question": "What is the difference between a module and a package?",
+"model": "A module is a single Python file containing code that can be imported. A package is a folder of modules, traditionally with an __init__.py file, that groups related code. pip installs third-party packages.",
+"followup": "What does the __init__.py file do?"
+},
+{
+"id": "py11",
+"category": "Python",
+"question": "What are mutable and immutable data types in Python?",
+"model": "Mutable types can change after creation: list, dict and set. Immutable types cannot: int, float, str, tuple and frozenset. Immutability makes objects safer as dictionary keys and when sharing data.",
+"followup": "What happens when you pass a mutable object to a function and change it inside?"
+},
+{
+"id": "py12",
+"category": "Python",
+"question": "What is a lambda function in Python?",
+"model": "A lambda is a small anonymous function written in one line, such as lambda x: x * 2. It is often used with map, filter and sorted(key=...). For anything complex, use a normal def function.",
+"followup": "How would you sort a list of tuples by their second element using a lambda?"
+},
+{
+"id": "sql7",
+"category": "SQL & DBMS",
+"question": "What is the difference between DELETE, TRUNCATE and DROP?",
+"model": "DELETE removes selected rows, can use WHERE and is logged row by row. TRUNCATE removes all rows quickly and keeps the table structure. DROP removes the whole table including its structure. DELETE is DML, while TRUNCATE and DROP are DDL.",
+"followup": "Which of these is fastest for emptying a large table, and why?"
+},
+{
+"id": "sql8",
+"category": "SQL & DBMS",
+"question": "What is the difference between UNION and UNION ALL?",
+"model": "UNION combines the results of two queries and removes duplicate rows. UNION ALL keeps all rows, including duplicates, and is faster because it skips the duplicate check. Both need the same number of columns with compatible types.",
+"followup": "When would you deliberately choose UNION ALL?"
+},
+{
+"id": "sql9",
+"category": "SQL & DBMS",
+"question": "What is a stored procedure and how is it different from a function?",
+"model": "A stored procedure is a saved group of SQL statements that you run by name and that can perform actions such as inserts and updates. A function must return a value and is typically used inside queries. Procedures help with reuse, performance and security.",
+"followup": "What are the benefits of using stored procedures?"
+},
+{
+"id": "sql10",
+"category": "SQL & DBMS",
+"question": "What are triggers in a database?",
+"model": "A trigger is code that runs automatically when an event such as INSERT, UPDATE or DELETE happens on a table. It is useful for auditing, validation and maintaining derived data, but overuse makes behaviour hard to trace.",
+"followup": "Can you give a practical example where a trigger is useful?"
+},
+{
+"id": "sql11",
+"category": "SQL & DBMS",
+"question": "What is a self join and when would you use it?",
+"model": "A self join joins a table with itself using aliases. It is used for hierarchical or comparative data, for example listing each employee along with their manager from the same employee table.",
+"followup": "How would you write a query that lists employees with their manager names?"
+},
+{
+"id": "sql12",
+"category": "SQL & DBMS",
+"question": "What is the difference between a clustered and a non-clustered index?",
+"model": "A clustered index defines the physical order of rows, so a table can have only one. A non-clustered index is a separate structure with pointers to the rows, and a table can have many. Clustered indexes suit range queries; non-clustered indexes speed up specific lookups.",
+"followup": "What is the downside of adding too many indexes?"
+},
+{
+"id": "cs9",
+"category": "CS Fundamentals",
+"question": "What is the difference between HTTP and HTTPS?",
+"model": "HTTPS is HTTP running over TLS. It encrypts data in transit, verifies the server's identity with certificates and protects against eavesdropping and tampering. HTTP sends data as plain text.",
+"followup": "What is a TLS certificate and who issues it?"
+},
+{
+"id": "cs10",
+"category": "CS Fundamentals",
+"question": "What is the difference between a compiler and an interpreter?",
+"model": "A compiler translates the whole program into machine code before running, which is usually faster at runtime. An interpreter executes code line by line, which makes debugging easier but is generally slower. Java uses both: it compiles to bytecode, which the JVM interprets and JIT-compiles.",
+"followup": "Is Python compiled or interpreted?"
+},
+{
+"id": "cs11",
+"category": "CS Fundamentals",
+"question": "What is virtual memory?",
+"model": "Virtual memory lets a program use more memory than is physically available by moving less-used pages between RAM and disk. Each process gets its own address space, which also improves isolation and security. Too much swapping causes thrashing.",
+"followup": "What is thrashing and how can it be reduced?"
+},
+{
+"id": "cs12",
+"category": "CS Fundamentals",
+"question": "What is the difference between a stack and a queue?",
+"model": "A stack is last-in-first-out: push and pop happen at the same end. A queue is first-in-first-out: items are added at the rear and removed from the front. Stacks suit undo and recursion; queues suit scheduling and BFS.",
+"followup": "How can you implement a queue using two stacks?"
+},
+{
+"id": "cs13",
+"category": "CS Fundamentals",
+"question": "What is Git and why do we use it?",
+"model": "Git is a distributed version control system that tracks changes to code, lets teams work in parallel using branches and allows going back to earlier versions. Platforms like GitHub host repositories for collaboration and code review.",
+"followup": "What is the difference between git merge and git rebase?"
+},
+{
+"id": "cs14",
+"category": "CS Fundamentals",
+"question": "What is the difference between authentication and authorisation?",
+"model": "Authentication verifies who you are, for example with a password or OTP. Authorisation decides what you are allowed to do after you are logged in, such as opening an admin page. Authentication comes first.",
+"followup": "How does a web application remember that a user is logged in?"
+},
+{
+"id": "cs15",
+"category": "CS Fundamentals",
+"question": "What is a cache and why does it speed up systems?",
+"model": "A cache stores frequently used data in a faster, closer location so it does not have to be fetched from slower storage again. Examples include CPU caches, browser caches and Redis. The trade-offs are extra memory and keeping cached data fresh.",
+"followup": "What is cache invalidation and why is it considered hard?"
+},
+{
+"id": "cs16",
+"category": "CS Fundamentals",
+"question": "What is the difference between SQL and NoSQL databases?",
+"model": "SQL databases store structured data in tables with a fixed schema and support joins and ACID transactions. NoSQL databases (document, key-value, column, graph) have flexible schemas and scale horizontally easily. Choose based on data shape and consistency needs.",
+"followup": "When would you choose MongoDB over MySQL?"
+}
+]

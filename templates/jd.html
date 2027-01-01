@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+{% from "_macros.html" import ai_button %}
+<div class="max-w-4xl mx-auto px-4 md:px-8 py-10">
+  <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 text-xs font-medium">Career</span>
+  <h1 class="mt-4 text-3xl font-bold text-white">Job Description Matcher</h1>
+  <p class="mt-2 text-slate-400">Paste a job post. We find the skills it asks for and check which ones appear in your resume. This is a keyword check, so it shows what a recruiter's search would see.</p>
+
+  <form method="POST" class="mt-6 space-y-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div><label class="block text-sm text-slate-400 mb-1">Job description</label>
+      <textarea name="jd" rows="8" placeholder="Paste the full job description here, including the requirements section." class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/10 focus:outline-none focus:border-pink-400">{{ jd_text }}</textarea></div>
+    {% if has_resume %}
+      <p class="text-sm text-green-300">✓ Using your saved resume from the Resume Builder.</p>
+    {% else %}
+      <div><label class="block text-sm text-slate-400 mb-1">Your resume text <span class="text-slate-500">(your saved resume is empty or missing, so paste it here, or <a href="{{ url_for('resume') }}" class="text-pink-300 underline">build it first</a>)</span></label>
+        <textarea name="resume_text" rows="5" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/10 focus:outline-none focus:border-pink-400">{{ resume_text }}</textarea></div>
+    {% endif %}
+    <button id="analyze" class="px-6 py-3 rounded-lg bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold hover:opacity-90">Check my match</button>
+  </form>
+
+  {% if result %}
+  <div class="mt-8 p-6 rounded-2xl bg-white/5 border border-white/10">
+    <div class="flex items-center gap-6">
+      <div class="text-center"><p id="matchPct" class="text-5xl font-extrabold bg-gradient-to-r from-pink-400 to-indigo-400 bg-clip-text text-transparent">{{ result.percent }}%</p><p class="text-xs text-slate-400">match</p></div>
+      <div class="flex-1"><p class="text-slate-200">{{ result.matched|length }} of {{ result.found|length }} skills from this job are in your resume.</p><p class="mt-1 text-sm text-slate-400">{{ result.tip }}</p></div>
+    </div>
+
+    {% if result.matched %}
+    <p class="mt-5 text-sm font-semibold text-green-300">In your resume</p>
+    <div class="mt-2 flex flex-wrap gap-2">{% for f in result.matched %}<span class="px-3 py-1 rounded-full bg-green-500/15 text-green-200 text-sm">{{ f.name }}{% if f.count > 1 %} <span class="text-green-400/70">×{{ f.count }}</span>{% endif %}</span>{% endfor %}</div>
+    {% endif %}
+
+    {% if result.missing %}
+    <p class="mt-5 text-sm font-semibold text-red-300">Missing from your resume</p>
+    <form method="POST" action="{{ url_for('jd_add_skills') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mt-2 flex flex-wrap gap-2">
+        {% for f in result.missing %}
+        <label class="px-3 py-1 rounded-full bg-red-500/10 border border-red-400/20 text-red-200 text-sm cursor-pointer">
+          {% if has_saved_resume %}<input type="checkbox" name="skills" value="{{ f.name }}" class="mr-1 accent-pink-500">{% endif %}{{ f.name }}{% if f.count > 1 %} <span class="text-red-300/70">×{{ f.count }}</span>{% endif %}
+        </label>{% endfor %}
+      </div>
+      {% if has_saved_resume %}
+      <p class="mt-3 text-xs text-slate-500">Tick only the skills you genuinely have. Never add skills you cannot explain in an interview.</p>
+      <button class="mt-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium text-white">Add ticked skills to my resume</button>
+      {% endif %}
+    </form>
+    {% endif %}
+    {{ ai_button('jd_rewrite', 'Tailor my resume to this job (AI)', 'ai-jd') }}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

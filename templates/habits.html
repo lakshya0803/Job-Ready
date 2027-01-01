@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+{% from "_macros.html" import ptabs, ai_button %}
+<div class="max-w-4xl mx-auto px-4 md:px-8 py-10">
+  <h1 class="text-3xl font-bold text-white">Habit Tracker</h1>
+  <p class="mt-2 mb-6 text-slate-400">Small daily habits build big results. Tap a circle to mark a day as done. You can edit the last 7 days.</p>
+  {{ ptabs('habits') }}
+
+  <div class="grid sm:grid-cols-3 gap-4">
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><p class="text-xs text-slate-400">Done today</p>
+      <p class="text-3xl font-extrabold text-white"><span id="todayDone">{{ today_done }}</span><span class="text-lg text-slate-500"> / {{ habits|length }}</span></p></div>
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><p class="text-xs text-slate-400">This week</p>
+      <p class="text-3xl font-extrabold text-white"><span id="weekPct">{{ week_percent }}</span>%</p></div>
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><p class="text-xs text-slate-400">Best streak</p>
+      <p class="text-3xl font-extrabold text-white"><span id="bestStreak">{{ (habits | map(attribute='streak') | max) if habits else 0 }}</span> <span class="text-lg text-slate-500">days</span></p></div>
+  </div>
+
+  <form method="POST" action="{{ url_for('habit_add') }}" class="mt-6 flex flex-wrap gap-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="name" maxlength="60" placeholder="New habit, for example: Solve 1 coding problem" class="flex-1 min-w-[220px] px-4 py-3 rounded-lg bg-white/10 border border-white/10 focus:outline-none focus:border-pink-400">
+    <button id="addHabit" class="px-6 py-3 rounded-lg bg-gradient-to-r from-pink-500 to-indigo-500 text-white font-semibold">Add habit</button>
+  </form>
+  <div class="mt-3 flex flex-wrap gap-2">
+    {% for s in suggestions %}
+    <form method="POST" action="{{ url_for('habit_add') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="name" value="{{ s }}">
+      <button class="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 text-slate-300">+ {{ s }}</button></form>
+    {% endfor %}
+  </div>
+
+  <div class="mt-8 space-y-3" id="habitList">
+    {% for h in habits %}
+    <div class="p-4 rounded-2xl bg-white/5 border border-white/10" data-habit="{{ h.id }}">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div><p class="font-semibold text-white">{{ h.name }}</p><p class="text-xs text-slate-400">🔥 <span class="streak">{{ h.streak }}</span> day streak</p></div>
+        <div class="flex items-center gap-2">
+          {% for d in h.week %}
+          <button type="button" data-hid="{{ h.id }}" data-day="{{ d.day }}" title="{{ d.day }}"
+            class="cell flex flex-col items-center text-[10px] text-slate-500">
+            <span class="dot w-8 h-8 rounded-full border flex items-center justify-center text-sm {{ 'bg-gradient-to-r from-pink-500 to-indigo-500 border-transparent text-white' if d.done else 'border-white/20 hover:bg-white/10' }}">{{ '✓' if d.done else '' }}</span>
+            <span class="mt-1">{{ d.label }}</span>
+          </button>
+          {% endfor %}
+          <form method="POST" action="{{ url_for('habit_delete', hid=h.id) }}" onsubmit="return confirm('Delete this habit and its history?')">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="ml-2 text-xs text-red-300 hover:underline">Delete</button></form>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <p class="p-6 rounded-2xl border border-dashed border-white/15 text-slate-400 text-center">No habits yet. Add one above, or tap a suggestion.</p>
+    {% endfor %}
+  </div>
+  {{ ai_button('habit_advice', 'Get AI advice on my habits', 'ai-habits') }}
+</div>
+
+<script>
+  const CSRF = {{ csrf_token() | tojson }};
+  const TODAY = {{ today | tojson }};
+  const ON = ["bg-gradient-to-r", "from-pink-500", "to-indigo-500", "border-transparent", "text-white"];
+  const OFF = ["border-white/20", "hover:bg-white/10"];
+  function recount() {
+    const habits = document.querySelectorAll("[data-habit]");
+    let todayDone = 0, weekDone = 0;
+    habits.forEach(h => {
+      h.querySelectorAll(".cell").forEach(c => {
+        const on = c.querySelector(".dot").textContent.trim() === "✓";
+        if (on) weekDone++;
+        if (on && c.dataset.day === TODAY) todayDone++;
+      });
+    });
+    document.getElementById("todayDone").textContent = todayDone;
+    document.getElementById("weekPct").textContent = habits.length ? Math.round(weekDone * 100 / (habits.length * 7)) : 0;
+    document.getElementById("bestStreak").textContent = Math.max(0, ...[...document.querySelectorAll(".streak")].map(s => Number(s.textContent)));
+  }
+  document.querySelectorAll(".cell").forEach(c => c.addEventListener("click", async () => {
+    try {
+      const r = await fetch("/habits/" + c.dataset.hid + "/toggle", { method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": CSRF, "X-Requested-With": "fetch" }, body: JSON.stringify({ day: c.dataset.day }) });
+      const j = await r.json(); if (!j.ok) throw new Error(j.error);
+      const dot = c.querySelector(".dot");
+      dot.textContent = j.done ? "✓" : "";
+      ON.forEach(k => dot.classList.toggle(k, j.done)); OFF.forEach(k => dot.classList.toggle(k, !j.done));
+      c.closest("[data-habit]").querySelector(".streak").textContent = j.streak;
+      recount();
+    } catch (e) { alert(e.message || "Could not update the habit."); }
+  }));
+</script>
+{% endblock %}

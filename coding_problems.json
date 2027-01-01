@@ -1,0 +1,8371 @@
+[
+ {
+  "id": "reverse-string",
+  "title": "Reverse a String",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "description": "Write a function that returns the given string reversed.",
+  "examples": [
+   {
+    "input": "s = \"hello\"",
+    "output": "\"olleh\""
+   },
+   {
+    "input": "s = \"a b\"",
+    "output": "\"b a\""
+   }
+  ],
+  "python": {
+   "fn": "reverse_string",
+   "starter": "def reverse_string(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "reverseString",
+   "starter": "function reverseString(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "hello"
+    ],
+    "expected": "olleh"
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": ""
+   },
+   {
+    "args": [
+     "Python"
+    ],
+    "expected": "nohtyP"
+   },
+   {
+    "args": [
+     "a b"
+    ],
+    "expected": "b a"
+   }
+  ],
+  "hint": "In Python, slicing with [::-1] reverses a string. In JavaScript, try split(''), reverse() and join('').",
+  "level": 1,
+  "logic": {
+   "steps": [
+    "SET result TO an empty text",
+    "FOR each character c in s, from the last to the first",
+    "  ADD c to result",
+    "RETURN result"
+   ],
+   "checks": [
+    "Does an empty string give an empty string?",
+    "Did you go from the last character to the first?"
+   ]
+  }
+ },
+ {
+  "id": "is-palindrome",
+  "title": "Valid Palindrome",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "description": "Return true if the string reads the same forwards and backwards. Ignore letter case and ignore every character that is not a letter or a digit.",
+  "examples": [
+   {
+    "input": "s = \"A man, a plan, a canal: Panama\"",
+    "output": "true"
+   },
+   {
+    "input": "s = \"Hello\"",
+    "output": "false"
+   }
+  ],
+  "python": {
+   "fn": "is_palindrome",
+   "starter": "def is_palindrome(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "isPalindrome",
+   "starter": "function isPalindrome(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "madam"
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "Hello"
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     "A man, a plan, a canal: Panama"
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "No lemon, no melon"
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "ab"
+    ],
+    "expected": false
+   }
+  ],
+  "hint": "First build a cleaned version (lowercase, letters and digits only), then compare it with its reverse.",
+  "level": 2,
+  "logic": {
+   "steps": [
+    "SET cleaned TO only the letters and digits of s, in lower case",
+    "SET reversed TO cleaned written backwards",
+    "RETURN whether cleaned equals reversed"
+   ],
+   "checks": [
+    "Did you ignore spaces and punctuation?",
+    "Did you ignore upper and lower case?"
+   ]
+  }
+ },
+ {
+  "id": "two-sum",
+  "title": "Two Sum",
+  "difficulty": "Easy",
+  "topic": "Arrays",
+  "type": "function",
+  "description": "Given a list of integers nums and an integer target, return the indices of the two numbers that add up to target as a list [i, j] with i < j. Exactly one solution exists, and the same element cannot be used twice.",
+  "examples": [
+   {
+    "input": "nums = [2, 7, 11, 15], target = 9",
+    "output": "[0, 1]"
+   },
+   {
+    "input": "nums = [3, 2, 4], target = 6",
+    "output": "[1, 2]"
+   }
+  ],
+  "python": {
+   "fn": "two_sum",
+   "starter": "def two_sum(nums, target):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "twoSum",
+   "starter": "function twoSum(nums, target) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      2,
+      7,
+      11,
+      15
+     ],
+     9
+    ],
+    "expected": [
+     0,
+     1
+    ]
+   },
+   {
+    "args": [
+     [
+      3,
+      2,
+      4
+     ],
+     6
+    ],
+    "expected": [
+     1,
+     2
+    ]
+   },
+   {
+    "args": [
+     [
+      3,
+      3
+     ],
+     6
+    ],
+    "expected": [
+     0,
+     1
+    ]
+   },
+   {
+    "args": [
+     [
+      1,
+      5,
+      8,
+      3
+     ],
+     11
+    ],
+    "expected": [
+     2,
+     3
+    ]
+   }
+  ],
+  "hint": "A dictionary (hash map) from value to index lets you solve it in a single pass.",
+  "level": 3,
+  "logic": {
+   "steps": [
+    "SET seen TO an empty dictionary",
+    "FOR each number x at index i in nums",
+    "  SET need TO target - x",
+    "  IF need is in seen",
+    "    RETURN [seen[need], i]",
+    "  SET seen[x] TO i"
+   ],
+   "checks": [
+    "Did you store the index of every number you passed?",
+    "Is the smaller index first in the answer?"
+   ]
+  }
+ },
+ {
+  "id": "second-largest",
+  "title": "Second Largest Number",
+  "difficulty": "Easy",
+  "topic": "Arrays",
+  "type": "function",
+  "description": "Return the second largest distinct number in the list. If there is no second largest number, return None (null in JavaScript).",
+  "examples": [
+   {
+    "input": "nums = [5, 1, 9, 7]",
+    "output": "7"
+   },
+   {
+    "input": "nums = [4, 4, 4]",
+    "output": "None / null"
+   }
+  ],
+  "python": {
+   "fn": "second_largest",
+   "starter": "def second_largest(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "secondLargest",
+   "starter": "function secondLargest(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      5,
+      1,
+      9,
+      7
+     ]
+    ],
+    "expected": 7
+   },
+   {
+    "args": [
+     [
+      4,
+      4,
+      4
+     ]
+    ],
+    "expected": null
+   },
+   {
+    "args": [
+     [
+      10,
+      20
+     ]
+    ],
+    "expected": 10
+   },
+   {
+    "args": [
+     [
+      -1,
+      -5,
+      -3
+     ]
+    ],
+    "expected": -3
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": null
+   }
+  ],
+  "hint": "Remove duplicates first (a set), then sort or track the two largest values.",
+  "level": 2,
+  "logic": {
+   "steps": [
+    "SET unique TO the different numbers of nums",
+    "IF unique has fewer than 2 numbers",
+    "  RETURN nothing (None or null)",
+    "SORT unique from largest to smallest",
+    "RETURN the second item"
+   ],
+   "checks": [
+    "Did you remove duplicates first?",
+    "What happens when all numbers are equal?"
+   ]
+  }
+ },
+ {
+  "id": "count-vowels",
+  "title": "Count Vowels",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "description": "Return the number of vowels (a, e, i, o, u) in the string. Count both uppercase and lowercase letters.",
+  "examples": [
+   {
+    "input": "s = \"Hello World\"",
+    "output": "3"
+   },
+   {
+    "input": "s = \"xyz\"",
+    "output": "0"
+   }
+  ],
+  "python": {
+   "fn": "count_vowels",
+   "starter": "def count_vowels(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "countVowels",
+   "starter": "function countVowels(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "Hello World"
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     "xyz"
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     "AEIOU"
+    ],
+    "expected": 5
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     "Programming Language"
+    ],
+    "expected": 7
+   }
+  ],
+  "hint": "Convert to lowercase and check each character against the string 'aeiou'.",
+  "level": 1,
+  "logic": {
+   "steps": [
+    "SET count TO 0",
+    "FOR each character c in s",
+    "  IF lowercase c is one of a, e, i, o, u",
+    "    ADD 1 to count",
+    "RETURN count"
+   ],
+   "checks": [
+    "Did you ignore upper and lower case?",
+    "Did you start count at 0?"
+   ]
+  }
+ },
+ {
+  "id": "fizzbuzz",
+  "title": "FizzBuzz",
+  "difficulty": "Easy",
+  "topic": "Loops",
+  "type": "function",
+  "description": "Return a list of strings for the numbers 1 to n: \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, \"FizzBuzz\" for multiples of both, otherwise the number itself as a string.",
+  "examples": [
+   {
+    "input": "n = 5",
+    "output": "[\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"]"
+   }
+  ],
+  "python": {
+   "fn": "fizz_buzz",
+   "starter": "def fizz_buzz(n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "fizzBuzz",
+   "starter": "function fizzBuzz(n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     1
+    ],
+    "expected": [
+     "1"
+    ]
+   },
+   {
+    "args": [
+     5
+    ],
+    "expected": [
+     "1",
+     "2",
+     "Fizz",
+     "4",
+     "Buzz"
+    ]
+   },
+   {
+    "args": [
+     15
+    ],
+    "expected": [
+     "1",
+     "2",
+     "Fizz",
+     "4",
+     "Buzz",
+     "Fizz",
+     "7",
+     "8",
+     "Fizz",
+     "Buzz",
+     "11",
+     "Fizz",
+     "13",
+     "14",
+     "FizzBuzz"
+    ]
+   },
+   {
+    "args": [
+     0
+    ],
+    "expected": []
+   }
+  ],
+  "hint": "Check the multiple-of-both case (15) first, or build the word step by step.",
+  "level": 1,
+  "logic": {
+   "steps": [
+    "SET result TO an empty list",
+    "FOR i FROM 1 TO n",
+    "  IF i is divisible by 3 and by 5",
+    "    ADD FizzBuzz to result",
+    "  ELSE IF i is divisible by 3",
+    "    ADD Fizz to result",
+    "  ELSE IF i is divisible by 5",
+    "    ADD Buzz to result",
+    "  ELSE",
+    "    ADD i as text to result",
+    "RETURN result"
+   ],
+   "checks": [
+    "Did you check the case of both 3 and 5 first?",
+    "Did you turn the numbers into text?"
+   ]
+  }
+ },
+ {
+  "id": "valid-parentheses",
+  "title": "Valid Parentheses",
+  "difficulty": "Medium",
+  "topic": "Stack",
+  "type": "function",
+  "description": "Given a string containing only the characters ( ) [ ] { }, return true if every bracket is closed by the same type of bracket and in the correct order.",
+  "examples": [
+   {
+    "input": "s = \"()[]{}\"",
+    "output": "true"
+   },
+   {
+    "input": "s = \"([)]\"",
+    "output": "false"
+   }
+  ],
+  "python": {
+   "fn": "is_valid",
+   "starter": "def is_valid(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "isValid",
+   "starter": "function isValid(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "()"
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "()[]{}"
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "(]"
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     "([)]"
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     "{[]}"
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "(("
+    ],
+    "expected": false
+   }
+  ],
+  "hint": "Use a stack: push opening brackets and pop when you see a closing bracket that must match the top.",
+  "level": 4,
+  "logic": {
+   "steps": [
+    "SET stack TO an empty list",
+    "FOR each character c in s",
+    "  IF c is an opening bracket",
+    "    PUSH c on the stack",
+    "  ELSE",
+    "    IF the stack is empty or its top does not match c",
+    "      RETURN false",
+    "    POP the stack",
+    "RETURN whether the stack is empty"
+   ],
+   "checks": [
+    "Must the bracket types match?",
+    "Did you check for opening brackets that are left over?"
+   ]
+  }
+ },
+ {
+  "id": "anagram",
+  "title": "Valid Anagram",
+  "difficulty": "Easy",
+  "topic": "Hashing",
+  "type": "function",
+  "description": "Return true if the two strings are anagrams of each other, that is, they contain the same letters the same number of times. Ignore letter case.",
+  "examples": [
+   {
+    "input": "a = \"listen\", b = \"silent\"",
+    "output": "true"
+   },
+   {
+    "input": "a = \"hello\", b = \"world\"",
+    "output": "false"
+   }
+  ],
+  "python": {
+   "fn": "is_anagram",
+   "starter": "def is_anagram(a, b):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "isAnagram",
+   "starter": "function isAnagram(a, b) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "listen",
+     "silent"
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "hello",
+     "world"
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     "Dusty",
+     "study"
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "a",
+     "ab"
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     "aab",
+     "abb"
+    ],
+    "expected": false
+   }
+  ],
+  "hint": "Sorting both lowercase strings and comparing them works. Counting letters with a dictionary is faster.",
+  "level": 2,
+  "logic": {
+   "steps": [
+    "SET a2 TO the letters of a in lower case, sorted",
+    "SET b2 TO the letters of b in lower case, sorted",
+    "RETURN whether a2 equals b2"
+   ],
+   "checks": [
+    "Did you ignore upper and lower case?",
+    "Do words of different lengths give false?"
+   ]
+  }
+ },
+ {
+  "id": "fibonacci",
+  "title": "Fibonacci Number",
+  "difficulty": "Easy",
+  "topic": "Recursion and DP",
+  "type": "function",
+  "description": "Return the n-th Fibonacci number, where F(0) = 0, F(1) = 1 and F(n) = F(n-1) + F(n-2).",
+  "examples": [
+   {
+    "input": "n = 10",
+    "output": "55"
+   }
+  ],
+  "python": {
+   "fn": "fibonacci",
+   "starter": "def fibonacci(n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "fibonacci",
+   "starter": "function fibonacci(n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     0
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     1
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     10
+    ],
+    "expected": 55
+   },
+   {
+    "args": [
+     20
+    ],
+    "expected": 6765
+   },
+   {
+    "args": [
+     30
+    ],
+    "expected": 832040
+   }
+  ],
+  "hint": "A simple loop that keeps the last two values is much faster than plain recursion.",
+  "level": 2,
+  "logic": {
+   "steps": [
+    "SET a TO 0 and b TO 1",
+    "REPEAT n times",
+    "  SET next TO a + b",
+    "  SET a TO b",
+    "  SET b TO next",
+    "RETURN a"
+   ],
+   "checks": [
+    "Does n = 0 give 0?",
+    "Did you update a and b in the right order?"
+   ]
+  }
+ },
+ {
+  "id": "binary-search",
+  "title": "Binary Search",
+  "difficulty": "Easy",
+  "topic": "Searching",
+  "type": "function",
+  "description": "Given a sorted list of integers and a target value, return the index of the target using binary search, or -1 if it is not present.",
+  "examples": [
+   {
+    "input": "nums = [1, 3, 5, 7, 9], target = 7",
+    "output": "3"
+   },
+   {
+    "input": "nums = [1, 3, 5, 7, 9], target = 2",
+    "output": "-1"
+   }
+  ],
+  "python": {
+   "fn": "binary_search",
+   "starter": "def binary_search(nums, target):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "binarySearch",
+   "starter": "function binarySearch(nums, target) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      3,
+      5,
+      7,
+      9
+     ],
+     7
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     [
+      1,
+      3,
+      5,
+      7,
+      9
+     ],
+     2
+    ],
+    "expected": -1
+   },
+   {
+    "args": [
+     [],
+     1
+    ],
+    "expected": -1
+   },
+   {
+    "args": [
+     [
+      4
+     ],
+     4
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     6
+    ],
+    "expected": 5
+   }
+  ],
+  "hint": "Keep low and high pointers, look at the middle element and discard half of the list each time.",
+  "level": 3,
+  "logic": {
+   "steps": [
+    "SET low TO 0 and high TO the last index",
+    "WHILE low is not greater than high",
+    "  SET mid TO the middle index",
+    "  IF nums[mid] equals target",
+    "    RETURN mid",
+    "  ELSE IF nums[mid] is smaller than target",
+    "    SET low TO mid + 1",
+    "  ELSE",
+    "    SET high TO mid - 1",
+    "RETURN -1"
+   ],
+   "checks": [
+    "Did you move low or high past mid?",
+    "Does an empty list return -1?"
+   ]
+  }
+ },
+ {
+  "id": "merge-intervals",
+  "title": "Merge Intervals",
+  "difficulty": "Medium",
+  "topic": "Sorting",
+  "type": "function",
+  "description": "Given a list of intervals [start, end], merge all overlapping intervals and return the result sorted by start. Intervals that touch, like [1, 4] and [4, 5], are merged.",
+  "examples": [
+   {
+    "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
+    "output": "[[1, 6], [8, 10], [15, 18]]"
+   }
+  ],
+  "python": {
+   "fn": "merge_intervals",
+   "starter": "def merge_intervals(intervals):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "mergeIntervals",
+   "starter": "function mergeIntervals(intervals) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       8,
+       10
+      ],
+      [
+       15,
+       18
+      ]
+     ]
+    ],
+    "expected": [
+     [
+      1,
+      6
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      15,
+      18
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       4
+      ],
+      [
+       4,
+       5
+      ]
+     ]
+    ],
+    "expected": [
+     [
+      1,
+      5
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      [
+       5,
+       6
+      ]
+     ]
+    ],
+    "expected": [
+     [
+      5,
+      6
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ]
+    ],
+    "expected": [
+     [
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": []
+   }
+  ],
+  "hint": "Sort by start first. Then compare each interval's start with the end of the last merged interval.",
+  "level": 4,
+  "logic": {
+   "steps": [
+    "SORT intervals by their start",
+    "SET merged TO an empty list",
+    "FOR each interval in sorted order",
+    "  IF merged is empty or the interval start is greater than the last end in merged",
+    "    ADD interval to merged",
+    "  ELSE",
+    "    SET the last end TO the larger of the last end and the interval end",
+    "RETURN merged"
+   ],
+   "checks": [
+    "Did you sort first?",
+    "Do touching intervals like [1,4] and [4,5] merge?"
+   ]
+  }
+ },
+ {
+  "id": "sql-high-earners",
+  "title": "High Earners",
+  "difficulty": "Easy",
+  "topic": "SQL: filtering and sorting",
+  "type": "sql",
+  "description": "From the employees table, list the name and salary of every employee who earns more than 50000, with the highest salary first.",
+  "tables": [
+   "employees(id, name, department, salary)"
+  ],
+  "schema": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha','IT',60000),(2,'Ravi','HR',45000),(3,'Meera','IT',80000),(4,'Karan','Sales',50000),(5,'Divya','HR',52000),(6,'Imran','IT',70000),(7,'Sneha','Sales',48000);",
+  "solution": "SELECT name, salary FROM employees WHERE salary > 50000 ORDER BY salary DESC;",
+  "ordered": true,
+  "starter": "SELECT \n",
+  "hint": "Use WHERE to filter and ORDER BY ... DESC to sort.",
+  "level": 1,
+  "logic": {
+   "steps": [
+    "CHOOSE the columns name and salary",
+    "FROM the employees table",
+    "KEEP only rows where salary is greater than 50000",
+    "SORT by salary from highest to lowest"
+   ],
+   "checks": [
+    "Did you use WHERE for the filter?",
+    "Did you sort with DESC?"
+   ]
+  }
+ },
+ {
+  "id": "sql-dept-count",
+  "title": "Employees per Department",
+  "difficulty": "Easy",
+  "topic": "SQL: GROUP BY",
+  "type": "sql",
+  "description": "For each department, show the department name and the number of employees in it.",
+  "tables": [
+   "employees(id, name, department, salary)"
+  ],
+  "schema": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha','IT',60000),(2,'Ravi','HR',45000),(3,'Meera','IT',80000),(4,'Karan','Sales',50000),(5,'Divya','HR',52000),(6,'Imran','IT',70000),(7,'Sneha','Sales',48000);",
+  "solution": "SELECT department, COUNT(*) AS total FROM employees GROUP BY department;",
+  "ordered": false,
+  "starter": "SELECT \n",
+  "hint": "GROUP BY department and use COUNT(*).",
+  "level": 2,
+  "logic": {
+   "steps": [
+    "CHOOSE department and the number of employees",
+    "FROM the employees table",
+    "GROUP the rows by department"
+   ],
+   "checks": [
+    "Did you use COUNT?",
+    "Did you GROUP BY department?"
+   ]
+  }
+ },
+ {
+  "id": "sql-avg-having",
+  "title": "Departments with a High Average Salary",
+  "difficulty": "Medium",
+  "topic": "SQL: HAVING",
+  "type": "sql",
+  "description": "Show the departments whose average salary is greater than 55000, with the department name and its average salary.",
+  "tables": [
+   "employees(id, name, department, salary)"
+  ],
+  "schema": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha','IT',60000),(2,'Ravi','HR',45000),(3,'Meera','IT',80000),(4,'Karan','Sales',50000),(5,'Divya','HR',52000),(6,'Imran','IT',70000),(7,'Sneha','Sales',48000);",
+  "solution": "SELECT department, AVG(salary) AS avg_salary FROM employees GROUP BY department HAVING AVG(salary) > 55000;",
+  "ordered": false,
+  "starter": "SELECT \n",
+  "hint": "Aggregate conditions go in HAVING, not WHERE.",
+  "level": 3,
+  "logic": {
+   "steps": [
+    "CHOOSE department and its average salary",
+    "FROM the employees table",
+    "GROUP the rows by department",
+    "KEEP only the groups whose average salary is greater than 55000"
+   ],
+   "checks": [
+    "Do conditions on averages go in HAVING?",
+    "Did you group first?"
+   ]
+  }
+ },
+ {
+  "id": "sql-customer-totals",
+  "title": "Customer Order Totals",
+  "difficulty": "Medium",
+  "topic": "SQL: JOIN",
+  "type": "sql",
+  "description": "For each customer who has placed at least one order, show the customer's name and the total amount of their orders, with the highest total first.",
+  "tables": [
+   "customers(id, name, city)",
+   "orders(id, customer_id, amount)"
+  ],
+  "schema": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, amount INTEGER);\nINSERT INTO customers VALUES (1,'Asha','Pune'),(2,'Ravi','Delhi'),(3,'Meera','Pune'),(4,'Karan','Mumbai');\nINSERT INTO orders VALUES (1,1,500),(2,1,300),(3,2,700),(4,3,200),(5,1,100);",
+  "solution": "SELECT c.name, SUM(o.amount) AS total FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.name ORDER BY total DESC;",
+  "ordered": true,
+  "starter": "SELECT \n",
+  "hint": "JOIN the two tables on customer_id, then GROUP BY the name and SUM the amounts.",
+  "level": 3,
+  "logic": {
+   "steps": [
+    "CHOOSE the customer name and the total of their order amounts",
+    "FROM customers JOIN orders using the customer id",
+    "GROUP the rows by customer name",
+    "SORT by the total from highest to lowest"
+   ],
+   "checks": [
+    "Did you JOIN on customer_id?",
+    "Did you use SUM and GROUP BY?"
+   ]
+  }
+ },
+ {
+  "id": "sum-list",
+  "title": "Sum of a List",
+  "difficulty": "Easy",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 1,
+  "description": "Return the sum of all numbers in the list. An empty list has a sum of 0.",
+  "examples": [
+   {
+    "input": "nums = [1, 2, 3]",
+    "output": "6"
+   },
+   {
+    "input": "nums = []",
+    "output": "0"
+   }
+  ],
+  "python": {
+   "fn": "sum_list",
+   "starter": "def sum_list(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "sumList",
+   "starter": "function sumList(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "expected": 6
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      -5,
+      5,
+      10
+     ]
+    ],
+    "expected": 10
+   },
+   {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "expected": 7
+   },
+   {
+    "args": [
+     [
+      100,
+      200,
+      300
+     ]
+    ],
+    "expected": 600
+   }
+  ],
+  "hint": "Loop through the list and keep a running total.",
+  "logic": {
+   "steps": [
+    "SET total TO 0",
+    "FOR each number n in nums",
+    "  ADD n to total",
+    "RETURN total"
+   ],
+   "checks": [
+    "Does an empty list give 0?",
+    "Did you start the total at 0?"
+   ]
+  }
+ },
+ {
+  "id": "max-in-list",
+  "title": "Largest Number",
+  "difficulty": "Easy",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 1,
+  "description": "Return the largest number in a non-empty list.",
+  "examples": [
+   {
+    "input": "nums = [3, 9, 2]",
+    "output": "9"
+   },
+   {
+    "input": "nums = [5]",
+    "output": "5"
+   }
+  ],
+  "python": {
+   "fn": "max_in_list",
+   "starter": "def max_in_list(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "maxInList",
+   "starter": "function maxInList(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      3,
+      9,
+      2
+     ]
+    ],
+    "expected": 9
+   },
+   {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "expected": 5
+   },
+   {
+    "args": [
+     [
+      -4,
+      -2,
+      -9
+     ]
+    ],
+    "expected": -2
+   },
+   {
+    "args": [
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     [
+      10,
+      20,
+      15,
+      30,
+      25
+     ]
+    ],
+    "expected": 30
+   }
+  ],
+  "hint": "Remember the biggest value seen so far and compare every number with it.",
+  "logic": {
+   "steps": [
+    "SET best TO the first number",
+    "FOR each number n in nums",
+    "  IF n is greater than best",
+    "    SET best TO n",
+    "RETURN best"
+   ],
+   "checks": [
+    "Did you start from the first element instead of 0?",
+    "Does it work when all numbers are negative?"
+   ]
+  }
+ },
+ {
+  "id": "is-even",
+  "title": "Even or Odd",
+  "difficulty": "Easy",
+  "topic": "Math",
+  "type": "function",
+  "level": 1,
+  "description": "Return true if the number n is even, otherwise return false.",
+  "examples": [
+   {
+    "input": "n = 4",
+    "output": "true"
+   },
+   {
+    "input": "n = 7",
+    "output": "false"
+   }
+  ],
+  "python": {
+   "fn": "is_even",
+   "starter": "def is_even(n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "isEven",
+   "starter": "function isEven(n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     4
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     7
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     0
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     -2
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     -3
+    ],
+    "expected": false
+   }
+  ],
+  "hint": "A number is even when dividing it by 2 leaves remainder 0.",
+  "logic": {
+   "steps": [
+    "SET remainder TO n divided by 2, keeping only the remainder",
+    "RETURN whether remainder equals 0"
+   ],
+   "checks": [
+    "Is 0 treated as even?",
+    "Do negative numbers work?"
+   ]
+  }
+ },
+ {
+  "id": "count-char",
+  "title": "Count a Character",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "level": 1,
+  "description": "Return how many times the single character ch appears in the string s.",
+  "examples": [
+   {
+    "input": "s = \"banana\", ch = \"a\"",
+    "output": "3"
+   },
+   {
+    "input": "s = \"hello\", ch = \"z\"",
+    "output": "0"
+   }
+  ],
+  "python": {
+   "fn": "count_char",
+   "starter": "def count_char(s, ch):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "countChar",
+   "starter": "function countChar(s, ch) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "banana",
+     "a"
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     "hello",
+     "z"
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     "",
+     "a"
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     "Mississippi",
+     "s"
+    ],
+    "expected": 4
+   },
+   {
+    "args": [
+     "aaa",
+     "a"
+    ],
+    "expected": 3
+   }
+  ],
+  "hint": "Check every character and add 1 when it equals ch.",
+  "logic": {
+   "steps": [
+    "SET count TO 0",
+    "FOR each character c in s",
+    "  IF c equals ch",
+    "    ADD 1 to count",
+    "RETURN count"
+   ],
+   "checks": [
+    "Does an empty string return 0?",
+    "Is upper and lower case treated as different?"
+   ]
+  }
+ },
+ {
+  "id": "square-list",
+  "title": "Square Every Number",
+  "difficulty": "Easy",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 1,
+  "description": "Return a new list that contains the square of every number in nums, in the same order.",
+  "examples": [
+   {
+    "input": "nums = [1, 2, 3]",
+    "output": "[1, 4, 9]"
+   },
+   {
+    "input": "nums = []",
+    "output": "[]"
+   }
+  ],
+  "python": {
+   "fn": "square_list",
+   "starter": "def square_list(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "squareList",
+   "starter": "function squareList(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "expected": [
+     1,
+     4,
+     9
+    ]
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": []
+   },
+   {
+    "args": [
+     [
+      -2,
+      5
+     ]
+    ],
+    "expected": [
+     4,
+     25
+    ]
+   },
+   {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "expected": [
+     0
+    ]
+   },
+   {
+    "args": [
+     [
+      10
+     ]
+    ],
+    "expected": [
+     100
+    ]
+   }
+  ],
+  "hint": "Build a new list and add n * n for every n.",
+  "logic": {
+   "steps": [
+    "SET result TO an empty list",
+    "FOR each number n in nums",
+    "  ADD n * n to result",
+    "RETURN result"
+   ],
+   "checks": [
+    "Did you keep the same order?",
+    "Do negative numbers give positive squares?"
+   ]
+  }
+ },
+ {
+  "id": "factorial",
+  "title": "Factorial",
+  "difficulty": "Easy",
+  "topic": "Math",
+  "type": "function",
+  "level": 1,
+  "description": "Return n! (n factorial), the product of all whole numbers from 1 to n. 0! is 1.",
+  "examples": [
+   {
+    "input": "n = 0",
+    "output": "1"
+   },
+   {
+    "input": "n = 1",
+    "output": "1"
+   }
+  ],
+  "python": {
+   "fn": "factorial",
+   "starter": "def factorial(n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "factorial",
+   "starter": "function factorial(n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     0
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     1
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     5
+    ],
+    "expected": 120
+   },
+   {
+    "args": [
+     10
+    ],
+    "expected": 3628800
+   },
+   {
+    "args": [
+     3
+    ],
+    "expected": 6
+   }
+  ],
+  "hint": "Start with 1 and multiply by every number up to n.",
+  "logic": {
+   "steps": [
+    "SET result TO 1",
+    "FOR i FROM 2 TO n",
+    "  SET result TO result * i",
+    "RETURN result"
+   ],
+   "checks": [
+    "Does n = 0 give 1?",
+    "Did you start the product at 1, not 0?"
+   ]
+  }
+ },
+ {
+  "id": "count-words",
+  "title": "Count the Words",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "level": 1,
+  "description": "Return the number of words in the sentence. Words are separated by spaces and extra spaces must be ignored.",
+  "examples": [
+   {
+    "input": "s = \"hello world\"",
+    "output": "2"
+   },
+   {
+    "input": "s = \"  a  b   c \"",
+    "output": "3"
+   }
+  ],
+  "python": {
+   "fn": "count_words",
+   "starter": "def count_words(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "countWords",
+   "starter": "function countWords(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "hello world"
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     "  a  b   c "
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     "one"
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     "I love coding in Python"
+    ],
+    "expected": 5
+   }
+  ],
+  "hint": "Split the text on spaces and ignore empty pieces.",
+  "logic": {
+   "steps": [
+    "SET parts TO s split on spaces, dropping empty pieces",
+    "RETURN the number of parts"
+   ],
+   "checks": [
+    "Do extra spaces change the answer?",
+    "Does an empty string give 0?"
+   ]
+  }
+ },
+ {
+  "id": "count-positives",
+  "title": "Count Positive Numbers",
+  "difficulty": "Easy",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 1,
+  "description": "Return how many numbers in the list are greater than 0.",
+  "examples": [
+   {
+    "input": "nums = [1, -2, 3, 0]",
+    "output": "2"
+   },
+   {
+    "input": "nums = []",
+    "output": "0"
+   }
+  ],
+  "python": {
+   "fn": "count_positives",
+   "starter": "def count_positives(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "countPositives",
+   "starter": "function countPositives(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      -2,
+      3,
+      0
+     ]
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      -1,
+      -2
+     ]
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "expected": 0
+   }
+  ],
+  "hint": "Add 1 to a counter for every number that is above zero.",
+  "logic": {
+   "steps": [
+    "SET count TO 0",
+    "FOR each number n in nums",
+    "  IF n is greater than 0",
+    "    ADD 1 to count",
+    "RETURN count"
+   ],
+   "checks": [
+    "Is 0 counted? (it should not be)",
+    "Does an empty list give 0?"
+   ]
+  }
+ },
+ {
+  "id": "first-and-last",
+  "title": "First and Last",
+  "difficulty": "Easy",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 1,
+  "description": "Return a list with the first and the last number of a non-empty list: [first, last].",
+  "examples": [
+   {
+    "input": "nums = [1, 2, 3]",
+    "output": "[1, 3]"
+   },
+   {
+    "input": "nums = [7]",
+    "output": "[7, 7]"
+   }
+  ],
+  "python": {
+   "fn": "first_and_last",
+   "starter": "def first_and_last(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "firstAndLast",
+   "starter": "function firstAndLast(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "expected": [
+     1,
+     3
+    ]
+   },
+   {
+    "args": [
+     [
+      7
+     ]
+    ],
+    "expected": [
+     7,
+     7
+    ]
+   },
+   {
+    "args": [
+     [
+      4,
+      5
+     ]
+    ],
+    "expected": [
+     4,
+     5
+    ]
+   },
+   {
+    "args": [
+     [
+      9,
+      8,
+      7,
+      6
+     ]
+    ],
+    "expected": [
+     9,
+     6
+    ]
+   },
+   {
+    "args": [
+     [
+      0,
+      0
+     ]
+    ],
+    "expected": [
+     0,
+     0
+    ]
+   }
+  ],
+  "hint": "The first item is at index 0 and the last item is at index length - 1.",
+  "logic": {
+   "steps": [
+    "SET first TO the item at index 0",
+    "SET last TO the item at the last index",
+    "RETURN [first, last]"
+   ],
+   "checks": [
+    "Does a one-item list give [x, x]?",
+    "Did you use the last index (length - 1)?"
+   ]
+  }
+ },
+ {
+  "id": "repeat-text",
+  "title": "Repeat Text",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "level": 1,
+  "description": "Return the string s repeated n times, joined together. If n is 0, return an empty string.",
+  "examples": [
+   {
+    "input": "s = \"ab\", n = 3",
+    "output": "\"ababab\""
+   },
+   {
+    "input": "s = \"x\", n = 0",
+    "output": "\"\""
+   }
+  ],
+  "python": {
+   "fn": "repeat_text",
+   "starter": "def repeat_text(s, n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "repeatText",
+   "starter": "function repeatText(s, n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "ab",
+     3
+    ],
+    "expected": "ababab"
+   },
+   {
+    "args": [
+     "x",
+     0
+    ],
+    "expected": ""
+   },
+   {
+    "args": [
+     "hi",
+     1
+    ],
+    "expected": "hi"
+   },
+   {
+    "args": [
+     "",
+     5
+    ],
+    "expected": ""
+   },
+   {
+    "args": [
+     "go ",
+     2
+    ],
+    "expected": "go go "
+   }
+  ],
+  "hint": "Add s to a result string n times.",
+  "logic": {
+   "steps": [
+    "SET result TO an empty text",
+    "REPEAT n times",
+    "  ADD s to the end of result",
+    "RETURN result"
+   ],
+   "checks": [
+    "Does n = 0 give an empty string?",
+    "Did you keep spaces that are inside s?"
+   ]
+  }
+ },
+ {
+  "id": "min-and-max",
+  "title": "Smallest and Largest",
+  "difficulty": "Easy",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 1,
+  "description": "Return [smallest, largest] of a non-empty list of numbers.",
+  "examples": [
+   {
+    "input": "nums = [3, 1, 2]",
+    "output": "[1, 3]"
+   },
+   {
+    "input": "nums = [5]",
+    "output": "[5, 5]"
+   }
+  ],
+  "python": {
+   "fn": "min_and_max",
+   "starter": "def min_and_max(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "minAndMax",
+   "starter": "function minAndMax(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      3,
+      1,
+      2
+     ]
+    ],
+    "expected": [
+     1,
+     3
+    ]
+   },
+   {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "expected": [
+     5,
+     5
+    ]
+   },
+   {
+    "args": [
+     [
+      -1,
+      -5,
+      0
+     ]
+    ],
+    "expected": [
+     -5,
+     0
+    ]
+   },
+   {
+    "args": [
+     [
+      2,
+      2
+     ]
+    ],
+    "expected": [
+     2,
+     2
+    ]
+   },
+   {
+    "args": [
+     [
+      10,
+      20,
+      30,
+      5
+     ]
+    ],
+    "expected": [
+     5,
+     30
+    ]
+   }
+  ],
+  "hint": "Track both the smallest and the largest value while looping.",
+  "logic": {
+   "steps": [
+    "SET smallest TO the first number",
+    "SET largest TO the first number",
+    "FOR each number n in nums",
+    "  IF n is smaller than smallest",
+    "    SET smallest TO n",
+    "  IF n is larger than largest",
+    "    SET largest TO n",
+    "RETURN [smallest, largest]"
+   ],
+   "checks": [
+    "Did you start both from the first number?",
+    "Does a one-item list work?"
+   ]
+  }
+ },
+ {
+  "id": "average-floor",
+  "title": "Average (rounded down)",
+  "difficulty": "Easy",
+  "topic": "Math",
+  "type": "function",
+  "level": 1,
+  "description": "Return the average of a non-empty list of whole numbers, rounded down to a whole number.",
+  "examples": [
+   {
+    "input": "nums = [1, 2, 3, 4]",
+    "output": "2"
+   },
+   {
+    "input": "nums = [5]",
+    "output": "5"
+   }
+  ],
+  "python": {
+   "fn": "average_floor",
+   "starter": "def average_floor(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "averageFloor",
+   "starter": "function averageFloor(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "expected": 5
+   },
+   {
+    "args": [
+     [
+      10,
+      20
+     ]
+    ],
+    "expected": 15
+   },
+   {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     [
+      7,
+      8,
+      9
+     ]
+    ],
+    "expected": 8
+   }
+  ],
+  "hint": "Average = sum divided by how many numbers, then round down.",
+  "logic": {
+   "steps": [
+    "SET total TO the sum of all numbers",
+    "SET average TO total divided by the count of numbers",
+    "RETURN average rounded down"
+   ],
+   "checks": [
+    "Did you round down, not to the nearest?",
+    "Did you divide by the length of the list?"
+   ]
+  }
+ },
+ {
+  "id": "swap-case",
+  "title": "Swap the Case",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "level": 1,
+  "description": "Return the string with every uppercase letter changed to lowercase and every lowercase letter changed to uppercase. Other characters stay the same.",
+  "examples": [
+   {
+    "input": "s = \"Hello World\"",
+    "output": "\"hELLO wORLD\""
+   },
+   {
+    "input": "s = \"\"",
+    "output": "\"\""
+   }
+  ],
+  "python": {
+   "fn": "swap_case",
+   "starter": "def swap_case(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "swapCase",
+   "starter": "function swapCase(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "Hello World"
+    ],
+    "expected": "hELLO wORLD"
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": ""
+   },
+   {
+    "args": [
+     "abc"
+    ],
+    "expected": "ABC"
+   },
+   {
+    "args": [
+     "ABC"
+    ],
+    "expected": "abc"
+   },
+   {
+    "args": [
+     "Py3"
+    ],
+    "expected": "pY3"
+   }
+  ],
+  "hint": "Check each character: if it is upper, make it lower; otherwise make it upper.",
+  "logic": {
+   "steps": [
+    "SET result TO an empty text",
+    "FOR each character c in s",
+    "  IF c is an uppercase letter",
+    "    ADD c in lowercase to result",
+    "  ELSE",
+    "    ADD c in uppercase to result",
+    "RETURN result"
+   ],
+   "checks": [
+    "Do digits and symbols stay unchanged?",
+    "Does an empty string work?"
+   ]
+  }
+ },
+ {
+  "id": "power",
+  "title": "Power",
+  "difficulty": "Easy",
+  "topic": "Math",
+  "type": "function",
+  "level": 1,
+  "description": "Return base raised to the power exp (base * base * ... exp times). exp is 0 or more. Anything to the power 0 is 1.",
+  "examples": [
+   {
+    "input": "base = 2, exp = 10",
+    "output": "1024"
+   },
+   {
+    "input": "base = 5, exp = 0",
+    "output": "1"
+   }
+  ],
+  "python": {
+   "fn": "power",
+   "starter": "def power(base, exp):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "power",
+   "starter": "function power(base, exp) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     2,
+     10
+    ],
+    "expected": 1024
+   },
+   {
+    "args": [
+     5,
+     0
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     3,
+     3
+    ],
+    "expected": 27
+   },
+   {
+    "args": [
+     7,
+     1
+    ],
+    "expected": 7
+   },
+   {
+    "args": [
+     10,
+     4
+    ],
+    "expected": 10000
+   }
+  ],
+  "hint": "Start with 1 and multiply by base, exp times.",
+  "logic": {
+   "steps": [
+    "SET result TO 1",
+    "REPEAT exp times",
+    "  SET result TO result * base",
+    "RETURN result"
+   ],
+   "checks": [
+    "Does exp = 0 give 1?",
+    "Did you start the result at 1?"
+   ]
+  }
+ },
+ {
+  "id": "count-evens",
+  "title": "Count Even Numbers",
+  "difficulty": "Easy",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 1,
+  "description": "Return how many numbers in the list are even.",
+  "examples": [
+   {
+    "input": "nums = [1, 2, 3, 4]",
+    "output": "2"
+   },
+   {
+    "input": "nums = []",
+    "output": "0"
+   }
+  ],
+  "python": {
+   "fn": "count_evens",
+   "starter": "def count_evens(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "countEvens",
+   "starter": "function countEvens(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      2,
+      4,
+      6
+     ]
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     [
+      1,
+      3
+     ]
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "expected": 1
+   }
+  ],
+  "hint": "A number is even when the remainder after dividing by 2 is 0.",
+  "logic": {
+   "steps": [
+    "SET count TO 0",
+    "FOR each number n in nums",
+    "  IF n divided by 2 leaves remainder 0",
+    "    ADD 1 to count",
+    "RETURN count"
+   ],
+   "checks": [
+    "Is 0 counted as even?",
+    "Does an empty list give 0?"
+   ]
+  }
+ },
+ {
+  "id": "initials",
+  "title": "Initials",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "level": 1,
+  "description": "Return the initials of a name as capital letters, one for each word. For example \"ada lovelace\" gives \"AL\".",
+  "examples": [
+   {
+    "input": "name = \"Lakshya Khare\"",
+    "output": "\"LK\""
+   },
+   {
+    "input": "name = \"ada lovelace\"",
+    "output": "\"AL\""
+   }
+  ],
+  "python": {
+   "fn": "initials",
+   "starter": "def initials(name):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "initials",
+   "starter": "function initials(name) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "Lakshya Khare"
+    ],
+    "expected": "LK"
+   },
+   {
+    "args": [
+     "ada lovelace"
+    ],
+    "expected": "AL"
+   },
+   {
+    "args": [
+     "Madonna"
+    ],
+    "expected": "M"
+   },
+   {
+    "args": [
+     "john ronald reuel tolkien"
+    ],
+    "expected": "JRRT"
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": ""
+   }
+  ],
+  "hint": "Split the name into words and take the first letter of each word.",
+  "logic": {
+   "steps": [
+    "SET result TO an empty text",
+    "FOR each word w in the name split on spaces",
+    "  ADD the first letter of w, in uppercase, to result",
+    "RETURN result"
+   ],
+   "checks": [
+    "Did you make the letters uppercase?",
+    "Does an empty name give an empty result?"
+   ]
+  }
+ },
+ {
+  "id": "sum-of-multiples",
+  "title": "Sum of Multiples",
+  "difficulty": "Easy",
+  "topic": "Math",
+  "type": "function",
+  "level": 1,
+  "description": "Return the sum of all numbers below n that are multiples of 3 or 5. For n = 10 the numbers are 3, 5, 6, 9 and the sum is 23.",
+  "examples": [
+   {
+    "input": "n = 10",
+    "output": "23"
+   },
+   {
+    "input": "n = 1",
+    "output": "0"
+   }
+  ],
+  "python": {
+   "fn": "sum_of_multiples",
+   "starter": "def sum_of_multiples(n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "sumOfMultiples",
+   "starter": "function sumOfMultiples(n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     10
+    ],
+    "expected": 23
+   },
+   {
+    "args": [
+     1
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     16
+    ],
+    "expected": 60
+   },
+   {
+    "args": [
+     20
+    ],
+    "expected": 78
+   },
+   {
+    "args": [
+     100
+    ],
+    "expected": 2318
+   }
+  ],
+  "hint": "Test every number below n. Count a number once even when it is a multiple of both.",
+  "logic": {
+   "steps": [
+    "SET total TO 0",
+    "FOR i FROM 1 TO n - 1",
+    "  IF i is divisible by 3 or by 5",
+    "    ADD i to total",
+    "RETURN total"
+   ],
+   "checks": [
+    "Is n itself excluded?",
+    "Is a number like 15 counted only once?"
+   ]
+  }
+ },
+ {
+  "id": "remove-duplicates",
+  "title": "Remove Duplicates",
+  "difficulty": "Easy",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 2,
+  "description": "Return a new list with the duplicates removed. Keep the first occurrence of every number and keep the original order.",
+  "examples": [
+   {
+    "input": "nums = [1, 2, 2, 3, 1]",
+    "output": "[1, 2, 3]"
+   },
+   {
+    "input": "nums = []",
+    "output": "[]"
+   }
+  ],
+  "python": {
+   "fn": "remove_duplicates",
+   "starter": "def remove_duplicates(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "removeDuplicates",
+   "starter": "function removeDuplicates(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      2,
+      3,
+      1
+     ]
+    ],
+    "expected": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": []
+   },
+   {
+    "args": [
+     [
+      5,
+      5,
+      5
+     ]
+    ],
+    "expected": [
+     5
+    ]
+   },
+   {
+    "args": [
+     [
+      3,
+      1,
+      2
+     ]
+    ],
+    "expected": [
+     3,
+     1,
+     2
+    ]
+   },
+   {
+    "args": [
+     [
+      4,
+      4,
+      3,
+      3,
+      2,
+      2,
+      1
+     ]
+    ],
+    "expected": [
+     4,
+     3,
+     2,
+     1
+    ]
+   }
+  ],
+  "hint": "Remember which numbers you already added.",
+  "logic": {
+   "steps": [
+    "SET seen TO an empty set",
+    "SET result TO an empty list",
+    "FOR each number n in nums",
+    "  IF n is not in seen",
+    "    ADD n to seen",
+    "    ADD n to result",
+    "RETURN result"
+   ],
+   "checks": [
+    "Did you keep the original order?",
+    "Does an empty list work?"
+   ]
+  }
+ },
+ {
+  "id": "reverse-words",
+  "title": "Reverse the Words",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "level": 2,
+  "description": "Return the sentence with the order of the words reversed. Words are separated by spaces. The result must have single spaces and no spaces at the start or end.",
+  "examples": [
+   {
+    "input": "s = \"the sky is blue\"",
+    "output": "\"blue is sky the\""
+   },
+   {
+    "input": "s = \"  hello world  \"",
+    "output": "\"world hello\""
+   }
+  ],
+  "python": {
+   "fn": "reverse_words",
+   "starter": "def reverse_words(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "reverseWords",
+   "starter": "function reverseWords(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "the sky is blue"
+    ],
+    "expected": "blue is sky the"
+   },
+   {
+    "args": [
+     "  hello world  "
+    ],
+    "expected": "world hello"
+   },
+   {
+    "args": [
+     "a"
+    ],
+    "expected": "a"
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": ""
+   },
+   {
+    "args": [
+     "one  two"
+    ],
+    "expected": "two one"
+   }
+  ],
+  "hint": "Split into words, reverse the list of words and join them with one space.",
+  "logic": {
+   "steps": [
+    "SET words TO s split on spaces, dropping empty pieces",
+    "SET reversed TO the words in reverse order",
+    "RETURN reversed joined with single spaces"
+   ],
+   "checks": [
+    "Did you remove extra spaces?",
+    "Does an empty string work?"
+   ]
+  }
+ },
+ {
+  "id": "is-prime",
+  "title": "Prime Number",
+  "difficulty": "Easy",
+  "topic": "Math",
+  "type": "function",
+  "level": 2,
+  "description": "Return true if n is a prime number (greater than 1 and divisible only by 1 and itself).",
+  "examples": [
+   {
+    "input": "n = 2",
+    "output": "true"
+   },
+   {
+    "input": "n = 1",
+    "output": "false"
+   }
+  ],
+  "python": {
+   "fn": "is_prime",
+   "starter": "def is_prime(n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "isPrime",
+   "starter": "function isPrime(n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     2
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     1
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     0
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     17
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     18
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     97
+    ],
+    "expected": true
+   }
+  ],
+  "hint": "Try dividing n by 2, 3, 4 ... up to the square root of n.",
+  "logic": {
+   "steps": [
+    "IF n is less than 2",
+    "  RETURN false",
+    "FOR d FROM 2 WHILE d * d is not greater than n",
+    "  IF n is divisible by d",
+    "    RETURN false",
+    "RETURN true"
+   ],
+   "checks": [
+    "Are 0 and 1 handled (not prime)?",
+    "Did you stop at the square root?"
+   ]
+  }
+ },
+ {
+  "id": "gcd",
+  "title": "Greatest Common Divisor",
+  "difficulty": "Easy",
+  "topic": "Math",
+  "type": "function",
+  "level": 2,
+  "description": "Return the greatest common divisor of two non-negative whole numbers a and b (the largest number that divides both).",
+  "examples": [
+   {
+    "input": "a = 12, b = 18",
+    "output": "6"
+   },
+   {
+    "input": "a = 7, b = 13",
+    "output": "1"
+   }
+  ],
+  "python": {
+   "fn": "gcd",
+   "starter": "def gcd(a, b):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "gcd",
+   "starter": "function gcd(a, b) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     12,
+     18
+    ],
+    "expected": 6
+   },
+   {
+    "args": [
+     7,
+     13
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     0,
+     5
+    ],
+    "expected": 5
+   },
+   {
+    "args": [
+     100,
+     25
+    ],
+    "expected": 25
+   },
+   {
+    "args": [
+     48,
+     180
+    ],
+    "expected": 12
+   }
+  ],
+  "hint": "Euclid's idea: gcd(a, b) = gcd(b, a mod b). Stop when b is 0.",
+  "logic": {
+   "steps": [
+    "WHILE b is not 0",
+    "  SET remainder TO a mod b",
+    "  SET a TO b",
+    "  SET b TO remainder",
+    "RETURN a"
+   ],
+   "checks": [
+    "Does gcd(0, 5) give 5?",
+    "Did you update a and b together?"
+   ]
+  }
+ },
+ {
+  "id": "sum-digits",
+  "title": "Sum of Digits",
+  "difficulty": "Easy",
+  "topic": "Math",
+  "type": "function",
+  "level": 2,
+  "description": "Return the sum of the digits of the non-negative whole number n. For example 123 gives 6.",
+  "examples": [
+   {
+    "input": "n = 123",
+    "output": "6"
+   },
+   {
+    "input": "n = 0",
+    "output": "0"
+   }
+  ],
+  "python": {
+   "fn": "sum_digits",
+   "starter": "def sum_digits(n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "sumDigits",
+   "starter": "function sumDigits(n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     123
+    ],
+    "expected": 6
+   },
+   {
+    "args": [
+     0
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     9999
+    ],
+    "expected": 36
+   },
+   {
+    "args": [
+     10
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     505
+    ],
+    "expected": 10
+   }
+  ],
+  "hint": "The last digit is n mod 10. Remove it with n divided by 10 (rounded down).",
+  "logic": {
+   "steps": [
+    "SET total TO 0",
+    "WHILE n is greater than 0",
+    "  ADD n mod 10 to total",
+    "  SET n TO n divided by 10, rounded down",
+    "RETURN total"
+   ],
+   "checks": [
+    "Does 0 give 0?",
+    "Did you remove the last digit each time?"
+   ]
+  }
+ },
+ {
+  "id": "find-missing",
+  "title": "Missing Number",
+  "difficulty": "Easy",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 2,
+  "description": "The list holds n different numbers taken from 0, 1, ..., n. Exactly one number from that range is missing. Return it.",
+  "examples": [
+   {
+    "input": "nums = [3, 0, 1]",
+    "output": "2"
+   },
+   {
+    "input": "nums = [0, 1]",
+    "output": "2"
+   }
+  ],
+  "python": {
+   "fn": "find_missing",
+   "starter": "def find_missing(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "findMissing",
+   "starter": "function findMissing(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      3,
+      0,
+      1
+     ]
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     [
+      0,
+      1
+     ]
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     [
+      9,
+      6,
+      4,
+      2,
+      3,
+      5,
+      7,
+      0,
+      1
+     ]
+    ],
+    "expected": 8
+   },
+   {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "expected": 0
+   }
+  ],
+  "hint": "The sum of 0..n is n * (n + 1) / 2. Subtract the sum of the list.",
+  "logic": {
+   "steps": [
+    "SET n TO the length of nums",
+    "SET expected TO n * (n + 1) divided by 2",
+    "SET actual TO the sum of nums",
+    "RETURN expected - actual"
+   ],
+   "checks": [
+    "Is the range 0 to n (including n)?",
+    "Does [0] give 1?"
+   ]
+  }
+ },
+ {
+  "id": "most-frequent-char",
+  "title": "Most Frequent Character",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "level": 2,
+  "description": "Return the character that appears most often in the non-empty string s. If there is a tie, return the one that appears first in s.",
+  "examples": [
+   {
+    "input": "s = \"hello\"",
+    "output": "\"l\""
+   },
+   {
+    "input": "s = \"abcab\"",
+    "output": "\"a\""
+   }
+  ],
+  "python": {
+   "fn": "most_frequent_char",
+   "starter": "def most_frequent_char(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "mostFrequentChar",
+   "starter": "function mostFrequentChar(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "hello"
+    ],
+    "expected": "l"
+   },
+   {
+    "args": [
+     "abcab"
+    ],
+    "expected": "a"
+   },
+   {
+    "args": [
+     "z"
+    ],
+    "expected": "z"
+   },
+   {
+    "args": [
+     "aabbb"
+    ],
+    "expected": "b"
+   },
+   {
+    "args": [
+     "xyzxyz"
+    ],
+    "expected": "x"
+   }
+  ],
+  "hint": "Count every character, then keep the one with the highest count.",
+  "logic": {
+   "steps": [
+    "SET best TO the first character of s",
+    "FOR each character c in s",
+    "  IF the count of c is greater than the count of best",
+    "    SET best TO c",
+    "RETURN best"
+   ],
+   "checks": [
+    "Does a tie return the character that came first?",
+    "Does a one-letter string work?"
+   ]
+  }
+ },
+ {
+  "id": "capitalize-words",
+  "title": "Capitalise Words",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "level": 2,
+  "description": "Return the sentence with the first letter of every word in uppercase and the rest in lowercase. Words are separated by single spaces.",
+  "examples": [
+   {
+    "input": "s = \"hello world\"",
+    "output": "\"Hello World\""
+   },
+   {
+    "input": "s = \"jOB rEADY\"",
+    "output": "\"Job Ready\""
+   }
+  ],
+  "python": {
+   "fn": "capitalize_words",
+   "starter": "def capitalize_words(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "capitalizeWords",
+   "starter": "function capitalizeWords(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "hello world"
+    ],
+    "expected": "Hello World"
+   },
+   {
+    "args": [
+     "jOB rEADY"
+    ],
+    "expected": "Job Ready"
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": ""
+   },
+   {
+    "args": [
+     "a"
+    ],
+    "expected": "A"
+   },
+   {
+    "args": [
+     "python is fun"
+    ],
+    "expected": "Python Is Fun"
+   }
+  ],
+  "hint": "Split into words, fix each word, then join them back with spaces.",
+  "logic": {
+   "steps": [
+    "SET words TO s split on spaces",
+    "SET result TO an empty list",
+    "FOR each word w in words",
+    "  ADD first letter of w in uppercase plus the rest in lowercase to result",
+    "RETURN result joined with spaces"
+   ],
+   "checks": [
+    "Is the rest of every word made lowercase?",
+    "Does an empty string work?"
+   ]
+  }
+ },
+ {
+  "id": "contains-duplicate",
+  "title": "Contains Duplicate",
+  "difficulty": "Easy",
+  "topic": "Hashing",
+  "type": "function",
+  "level": 2,
+  "description": "Return true if any number appears at least twice in the list.",
+  "examples": [
+   {
+    "input": "nums = [1, 2, 3, 1]",
+    "output": "true"
+   },
+   {
+    "input": "nums = [1, 2, 3]",
+    "output": "false"
+   }
+  ],
+  "python": {
+   "fn": "contains_duplicate",
+   "starter": "def contains_duplicate(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "containsDuplicate",
+   "starter": "function containsDuplicate(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      1
+     ]
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     [
+      5,
+      5
+     ]
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "expected": false
+   }
+  ],
+  "hint": "A set only keeps different values, so compare sizes or check while looping.",
+  "logic": {
+   "steps": [
+    "SET seen TO an empty set",
+    "FOR each number n in nums",
+    "  IF n is in seen",
+    "    RETURN true",
+    "  ADD n to seen",
+    "RETURN false"
+   ],
+   "checks": [
+    "Does an empty list return false?",
+    "Do you stop as soon as a repeat is found?"
+   ]
+  }
+ },
+ {
+  "id": "move-zeros",
+  "title": "Move Zeros",
+  "difficulty": "Easy",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 2,
+  "description": "Return a list where all zeros are moved to the end. The other numbers keep their original order.",
+  "examples": [
+   {
+    "input": "nums = [0, 1, 0, 3, 12]",
+    "output": "[1, 3, 12, 0, 0]"
+   },
+   {
+    "input": "nums = [0]",
+    "output": "[0]"
+   }
+  ],
+  "python": {
+   "fn": "move_zeros",
+   "starter": "def move_zeros(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "moveZeros",
+   "starter": "function moveZeros(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      0,
+      1,
+      0,
+      3,
+      12
+     ]
+    ],
+    "expected": [
+     1,
+     3,
+     12,
+     0,
+     0
+    ]
+   },
+   {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "expected": [
+     0
+    ]
+   },
+   {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "expected": [
+     1,
+     2
+    ]
+   },
+   {
+    "args": [
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "expected": [
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": []
+   }
+  ],
+  "hint": "Collect the non-zero numbers first, then add the zeros.",
+  "logic": {
+   "steps": [
+    "SET result TO an empty list",
+    "FOR each number n in nums",
+    "  IF n is not 0",
+    "    ADD n to result",
+    "REPEAT (number of zeros in nums) times",
+    "  ADD 0 to result",
+    "RETURN result"
+   ],
+   "checks": [
+    "Did the other numbers keep their order?",
+    "Does a list of only zeros work?"
+   ]
+  }
+ },
+ {
+  "id": "palindrome-number",
+  "title": "Palindrome Number",
+  "difficulty": "Easy",
+  "topic": "Math",
+  "type": "function",
+  "level": 2,
+  "description": "Return true if the whole number n reads the same forwards and backwards. Negative numbers are never palindromes.",
+  "examples": [
+   {
+    "input": "n = 121",
+    "output": "true"
+   },
+   {
+    "input": "n = -121",
+    "output": "false"
+   }
+  ],
+  "python": {
+   "fn": "palindrome_number",
+   "starter": "def palindrome_number(n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "palindromeNumber",
+   "starter": "function palindromeNumber(n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     121
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     -121
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     10
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     0
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     12321
+    ],
+    "expected": true
+   }
+  ],
+  "hint": "Turn the number into text and compare it with its reverse.",
+  "logic": {
+   "steps": [
+    "IF n is negative",
+    "  RETURN false",
+    "SET text TO n written as text",
+    "RETURN whether text equals text written backwards"
+   ],
+   "checks": [
+    "Are negative numbers handled?",
+    "Is 10 correctly not a palindrome?"
+   ]
+  }
+ },
+ {
+  "id": "longest-word",
+  "title": "Longest Word",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "level": 2,
+  "description": "Return the longest word in the sentence. If several words have the same length, return the first one.",
+  "examples": [
+   {
+    "input": "s = \"I love programming\"",
+    "output": "\"programming\""
+   },
+   {
+    "input": "s = \"a bb cc\"",
+    "output": "\"bb\""
+   }
+  ],
+  "python": {
+   "fn": "longest_word",
+   "starter": "def longest_word(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "longestWord",
+   "starter": "function longestWord(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "I love programming"
+    ],
+    "expected": "programming"
+   },
+   {
+    "args": [
+     "a bb cc"
+    ],
+    "expected": "bb"
+   },
+   {
+    "args": [
+     "one"
+    ],
+    "expected": "one"
+   },
+   {
+    "args": [
+     "fun is fun"
+    ],
+    "expected": "fun"
+   },
+   {
+    "args": [
+     "short longer longest"
+    ],
+    "expected": "longest"
+   }
+  ],
+  "hint": "Compare the length of every word with the best length so far.",
+  "logic": {
+   "steps": [
+    "SET best TO an empty text",
+    "FOR each word w in s split on spaces",
+    "  IF the length of w is greater than the length of best",
+    "    SET best TO w",
+    "RETURN best"
+   ],
+   "checks": [
+    "Does a tie keep the first word?",
+    "Is the comparison strictly greater?"
+   ]
+  }
+ },
+ {
+  "id": "is-sorted",
+  "title": "Is Sorted",
+  "difficulty": "Easy",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 2,
+  "description": "Return true if the list is sorted in non-decreasing order (each number is not smaller than the one before it).",
+  "examples": [
+   {
+    "input": "nums = [1, 2, 2, 3]",
+    "output": "true"
+   },
+   {
+    "input": "nums = [3, 1]",
+    "output": "false"
+   }
+  ],
+  "python": {
+   "fn": "is_sorted",
+   "starter": "def is_sorted(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "isSorted",
+   "starter": "function isSorted(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      2,
+      3
+     ]
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     [
+      3,
+      1
+     ]
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     [
+      1,
+      3,
+      2
+     ]
+    ],
+    "expected": false
+   }
+  ],
+  "hint": "Compare every number with the next one.",
+  "logic": {
+   "steps": [
+    "FOR i FROM 0 TO length - 2",
+    "  IF nums[i] is greater than nums[i + 1]",
+    "    RETURN false",
+    "RETURN true"
+   ],
+   "checks": [
+    "Are equal neighbours allowed?",
+    "Do empty and one-item lists return true?"
+   ]
+  }
+ },
+ {
+  "id": "to-binary",
+  "title": "Decimal to Binary",
+  "difficulty": "Easy",
+  "topic": "Math",
+  "type": "function",
+  "level": 2,
+  "description": "Return the binary form of the non-negative whole number n as a string, without any prefix. For example 5 gives \"101\".",
+  "examples": [
+   {
+    "input": "n = 5",
+    "output": "\"101\""
+   },
+   {
+    "input": "n = 0",
+    "output": "\"0\""
+   }
+  ],
+  "python": {
+   "fn": "to_binary",
+   "starter": "def to_binary(n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "toBinary",
+   "starter": "function toBinary(n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     5
+    ],
+    "expected": "101"
+   },
+   {
+    "args": [
+     0
+    ],
+    "expected": "0"
+   },
+   {
+    "args": [
+     1
+    ],
+    "expected": "1"
+   },
+   {
+    "args": [
+     10
+    ],
+    "expected": "1010"
+   },
+   {
+    "args": [
+     255
+    ],
+    "expected": "11111111"
+   }
+  ],
+  "hint": "Keep dividing by 2. The remainders, read from the last to the first, are the binary digits.",
+  "logic": {
+   "steps": [
+    "IF n is 0",
+    "  RETURN \"0\"",
+    "SET result TO an empty text",
+    "WHILE n is greater than 0",
+    "  ADD (n mod 2) in front of result",
+    "  SET n TO n divided by 2, rounded down",
+    "RETURN result"
+   ],
+   "checks": [
+    "Does 0 give \"0\"?",
+    "Did you add each new digit at the front?"
+   ]
+  }
+ },
+ {
+  "id": "is-pangram",
+  "title": "Pangram",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "level": 2,
+  "description": "Return true if the sentence contains every letter from a to z at least once. Ignore upper and lower case.",
+  "examples": [
+   {
+    "input": "s = \"The quick brown fox jumps over the lazy dog\"",
+    "output": "true"
+   },
+   {
+    "input": "s = \"hello\"",
+    "output": "false"
+   }
+  ],
+  "python": {
+   "fn": "is_pangram",
+   "starter": "def is_pangram(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "isPangram",
+   "starter": "function isPangram(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "The quick brown fox jumps over the lazy dog"
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "hello"
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     "abcdefghijklmnopqrstuvwxyz"
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "Pack my box with five dozen liquor jugs"
+    ],
+    "expected": true
+   }
+  ],
+  "hint": "Collect the letters you see and check that all 26 are there.",
+  "logic": {
+   "steps": [
+    "SET letters TO the set of lowercase letters found in s",
+    "FOR each letter L from a to z",
+    "  IF L is not in letters",
+    "    RETURN false",
+    "RETURN true"
+   ],
+   "checks": [
+    "Did you ignore case?",
+    "Does an empty string return false?"
+   ]
+  }
+ },
+ {
+  "id": "is-rotation",
+  "title": "String Rotation",
+  "difficulty": "Easy",
+  "topic": "Strings",
+  "type": "function",
+  "level": 2,
+  "description": "Return true if string b is a rotation of string a (a with some letters moved from the front to the back). For example \"cdeab\" is a rotation of \"abcde\".",
+  "examples": [
+   {
+    "input": "a = \"abcde\", b = \"cdeab\"",
+    "output": "true"
+   },
+   {
+    "input": "a = \"abc\", b = \"acb\"",
+    "output": "false"
+   }
+  ],
+  "python": {
+   "fn": "is_rotation",
+   "starter": "def is_rotation(a, b):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "isRotation",
+   "starter": "function isRotation(a, b) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "abcde",
+     "cdeab"
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "abc",
+     "acb"
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     "",
+     ""
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "a",
+     "aa"
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     "waterbottle",
+     "erbottlewat"
+    ],
+    "expected": true
+   }
+  ],
+  "hint": "If you write a twice (a + a), every rotation of a appears inside it.",
+  "logic": {
+   "steps": [
+    "IF the lengths of a and b are different",
+    "  RETURN false",
+    "SET doubled TO a followed by a",
+    "RETURN whether b is found inside doubled"
+   ],
+   "checks": [
+    "Did you compare lengths first?",
+    "Does an empty pair return true?"
+   ]
+  }
+ },
+ {
+  "id": "rotate-list",
+  "title": "Rotate a List",
+  "difficulty": "Medium",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 3,
+  "description": "Rotate the list to the right by k steps and return the new list. k can be larger than the length of the list.",
+  "examples": [
+   {
+    "input": "nums = [1, 2, 3, 4, 5], k = 2",
+    "output": "[4, 5, 1, 2, 3]"
+   },
+   {
+    "input": "nums = [1, 2, 3], k = 5",
+    "output": "[2, 3, 1]"
+   }
+  ],
+  "python": {
+   "fn": "rotate_list",
+   "starter": "def rotate_list(nums, k):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "rotateList",
+   "starter": "function rotateList(nums, k) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     2
+    ],
+    "expected": [
+     4,
+     5,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ],
+     5
+    ],
+    "expected": [
+     2,
+     3,
+     1
+    ]
+   },
+   {
+    "args": [
+     [
+      1
+     ],
+     3
+    ],
+    "expected": [
+     1
+    ]
+   },
+   {
+    "args": [
+     [],
+     2
+    ],
+    "expected": []
+   },
+   {
+    "args": [
+     [
+      1,
+      2
+     ],
+     0
+    ],
+    "expected": [
+     1,
+     2
+    ]
+   }
+  ],
+  "hint": "Only k mod length matters. The last k items move to the front.",
+  "logic": {
+   "steps": [
+    "IF nums is empty",
+    "  RETURN an empty list",
+    "SET k TO k mod the length of nums",
+    "SET tail TO the last k items of nums",
+    "SET head TO the items before them",
+    "RETURN tail followed by head"
+   ],
+   "checks": [
+    "Did you use k mod length?",
+    "Does an empty list work?"
+   ]
+  }
+ },
+ {
+  "id": "product-except-self",
+  "title": "Product of the Others",
+  "difficulty": "Medium",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 3,
+  "description": "Return a list where each item is the product of all the other numbers in nums (every number except the one at that position).",
+  "examples": [
+   {
+    "input": "nums = [1, 2, 3, 4]",
+    "output": "[24, 12, 8, 6]"
+   },
+   {
+    "input": "nums = [2, 3]",
+    "output": "[3, 2]"
+   }
+  ],
+  "python": {
+   "fn": "product_except_self",
+   "starter": "def product_except_self(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "productExceptSelf",
+   "starter": "function productExceptSelf(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "expected": [
+     24,
+     12,
+     8,
+     6
+    ]
+   },
+   {
+    "args": [
+     [
+      2,
+      3
+     ]
+    ],
+    "expected": [
+     3,
+     2
+    ]
+   },
+   {
+    "args": [
+     [
+      1,
+      0,
+      3
+     ]
+    ],
+    "expected": [
+     0,
+     3,
+     0
+    ]
+   },
+   {
+    "args": [
+     [
+      0,
+      0,
+      2
+     ]
+    ],
+    "expected": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "expected": [
+     1
+    ]
+   }
+  ],
+  "hint": "For every position, multiply everything that is before it and everything after it.",
+  "logic": {
+   "steps": [
+    "SET result TO an empty list",
+    "FOR each index i in nums",
+    "  SET product TO 1",
+    "  FOR each index j in nums",
+    "    IF j is not equal to i",
+    "      SET product TO product * nums[j]",
+    "  ADD product to result",
+    "RETURN result"
+   ],
+   "checks": [
+    "Did you skip the number at the current position?",
+    "Does a zero in the list work?"
+   ]
+  }
+ },
+ {
+  "id": "group-anagrams",
+  "title": "Group the Anagrams",
+  "difficulty": "Medium",
+  "topic": "Hashing",
+  "type": "function",
+  "level": 3,
+  "description": "Group the words that are anagrams of each other. Sort the words inside every group alphabetically, and sort the groups by their first word.",
+  "examples": [
+   {
+    "input": "words = [\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]",
+    "output": "[[\"ate\", \"eat\", \"tea\"], [\"bat\"], [\"nat\", \"tan\"]]"
+   },
+   {
+    "input": "words = [\"\"]",
+    "output": "[[\"\"]]"
+   }
+  ],
+  "python": {
+   "fn": "group_anagrams",
+   "starter": "def group_anagrams(words):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "groupAnagrams",
+   "starter": "function groupAnagrams(words) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      "eat",
+      "tea",
+      "tan",
+      "ate",
+      "nat",
+      "bat"
+     ]
+    ],
+    "expected": [
+     [
+      "ate",
+      "eat",
+      "tea"
+     ],
+     [
+      "bat"
+     ],
+     [
+      "nat",
+      "tan"
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      ""
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      "a"
+     ]
+    ],
+    "expected": [
+     [
+      "a"
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      "ab",
+      "ba",
+      "abc"
+     ]
+    ],
+    "expected": [
+     [
+      "ab",
+      "ba"
+     ],
+     [
+      "abc"
+     ]
+    ]
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": []
+   }
+  ],
+  "hint": "Words that are anagrams have the same letters when sorted. Use the sorted letters as a key.",
+  "logic": {
+   "steps": [
+    "SET groups TO an empty dictionary",
+    "FOR each word w in words",
+    "  SET key TO the letters of w, sorted",
+    "  ADD w to the list groups[key]",
+    "SORT every list of words",
+    "RETURN the lists, sorted by their first word"
+   ],
+   "checks": [
+    "Did you sort the words inside each group?",
+    "Did you sort the groups at the end?"
+   ]
+  }
+ },
+ {
+  "id": "longest-common-prefix",
+  "title": "Longest Common Prefix",
+  "difficulty": "Medium",
+  "topic": "Strings",
+  "type": "function",
+  "level": 3,
+  "description": "Return the longest string that every word in the list starts with. Return an empty string if there is none.",
+  "examples": [
+   {
+    "input": "words = [\"flower\", \"flow\", \"flight\"]",
+    "output": "\"fl\""
+   },
+   {
+    "input": "words = [\"dog\", \"racecar\", \"car\"]",
+    "output": "\"\""
+   }
+  ],
+  "python": {
+   "fn": "longest_common_prefix",
+   "starter": "def longest_common_prefix(words):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "longestCommonPrefix",
+   "starter": "function longestCommonPrefix(words) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      "flower",
+      "flow",
+      "flight"
+     ]
+    ],
+    "expected": "fl"
+   },
+   {
+    "args": [
+     [
+      "dog",
+      "racecar",
+      "car"
+     ]
+    ],
+    "expected": ""
+   },
+   {
+    "args": [
+     [
+      "a"
+     ]
+    ],
+    "expected": "a"
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": ""
+   },
+   {
+    "args": [
+     [
+      "interview",
+      "internet",
+      "internal"
+     ]
+    ],
+    "expected": "inter"
+   }
+  ],
+  "hint": "Start with the first word as the prefix and shorten it until every word starts with it.",
+  "logic": {
+   "steps": [
+    "IF words is empty",
+    "  RETURN an empty text",
+    "SET prefix TO the first word",
+    "FOR each other word w",
+    "  WHILE w does not start with prefix",
+    "    SET prefix TO prefix without its last letter",
+    "RETURN prefix"
+   ],
+   "checks": [
+    "Does an empty list return an empty text?",
+    "Did you shorten the prefix one letter at a time?"
+   ]
+  }
+ },
+ {
+  "id": "first-unique-char",
+  "title": "First Unique Character",
+  "difficulty": "Medium",
+  "topic": "Hashing",
+  "type": "function",
+  "level": 3,
+  "description": "Return the index of the first character that appears only once in the string. Return -1 if there is none.",
+  "examples": [
+   {
+    "input": "s = \"leetcode\"",
+    "output": "0"
+   },
+   {
+    "input": "s = \"loveleetcode\"",
+    "output": "2"
+   }
+  ],
+  "python": {
+   "fn": "first_unique_char",
+   "starter": "def first_unique_char(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "firstUniqueChar",
+   "starter": "function firstUniqueChar(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "leetcode"
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     "loveleetcode"
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     "aabb"
+    ],
+    "expected": -1
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": -1
+   },
+   {
+    "args": [
+     "z"
+    ],
+    "expected": 0
+   }
+  ],
+  "hint": "Count every character first, then look for the first one whose count is 1.",
+  "logic": {
+   "steps": [
+    "SET counts TO the number of times each character appears in s",
+    "FOR each index i in s",
+    "  IF counts[s[i]] equals 1",
+    "    RETURN i",
+    "RETURN -1"
+   ],
+   "checks": [
+    "Did you return the index, not the character?",
+    "Does a string with no unique letter give -1?"
+   ]
+  }
+ },
+ {
+  "id": "max-subarray-sum",
+  "title": "Maximum Subarray Sum",
+  "difficulty": "Medium",
+  "topic": "Dynamic programming",
+  "type": "function",
+  "level": 3,
+  "description": "Return the largest sum of any continuous part (subarray) of a non-empty list of numbers.",
+  "examples": [
+   {
+    "input": "nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]",
+    "output": "6"
+   },
+   {
+    "input": "nums = [1]",
+    "output": "1"
+   }
+  ],
+  "python": {
+   "fn": "max_subarray_sum",
+   "starter": "def max_subarray_sum(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "maxSubarraySum",
+   "starter": "function maxSubarraySum(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      -2,
+      1,
+      -3,
+      4,
+      -1,
+      2,
+      1,
+      -5,
+      4
+     ]
+    ],
+    "expected": 6
+   },
+   {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     [
+      5,
+      4,
+      -1,
+      7,
+      8
+     ]
+    ],
+    "expected": 23
+   },
+   {
+    "args": [
+     [
+      -3,
+      -1,
+      -2
+     ]
+    ],
+    "expected": -1
+   },
+   {
+    "args": [
+     [
+      0,
+      0
+     ]
+    ],
+    "expected": 0
+   }
+  ],
+  "hint": "At every number choose: start a new subarray here, or extend the previous one.",
+  "logic": {
+   "steps": [
+    "SET current TO nums[0]",
+    "SET best TO nums[0]",
+    "FOR each number n after the first",
+    "  SET current TO the larger of n and current + n",
+    "  SET best TO the larger of best and current",
+    "RETURN best"
+   ],
+   "checks": [
+    "Does an all-negative list return its largest number?",
+    "Did you compare with n alone (start fresh)?"
+   ]
+  }
+ },
+ {
+  "id": "climb-stairs",
+  "title": "Climbing Stairs",
+  "difficulty": "Medium",
+  "topic": "Dynamic programming",
+  "type": "function",
+  "level": 3,
+  "description": "You climb a staircase with n steps (n is 1 or more). Each time you can climb 1 or 2 steps. Return the number of different ways to reach the top.",
+  "examples": [
+   {
+    "input": "n = 1",
+    "output": "1"
+   },
+   {
+    "input": "n = 2",
+    "output": "2"
+   }
+  ],
+  "python": {
+   "fn": "climb_stairs",
+   "starter": "def climb_stairs(n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "climbStairs",
+   "starter": "function climbStairs(n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     1
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     2
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     5
+    ],
+    "expected": 8
+   },
+   {
+    "args": [
+     10
+    ],
+    "expected": 89
+   },
+   {
+    "args": [
+     30
+    ],
+    "expected": 1346269
+   }
+  ],
+  "hint": "The ways to reach step n are the ways to reach n - 1 plus the ways to reach n - 2.",
+  "logic": {
+   "steps": [
+    "SET a TO 1 and b TO 1",
+    "REPEAT n - 1 times",
+    "  SET next TO a + b",
+    "  SET a TO b",
+    "  SET b TO next",
+    "RETURN b"
+   ],
+   "checks": [
+    "Does n = 1 give 1?",
+    "Is this the same pattern as Fibonacci?"
+   ]
+  }
+ },
+ {
+  "id": "count-primes",
+  "title": "Count Primes",
+  "difficulty": "Medium",
+  "topic": "Math",
+  "type": "function",
+  "level": 3,
+  "description": "Return the number of prime numbers that are strictly less than n.",
+  "examples": [
+   {
+    "input": "n = 10",
+    "output": "4"
+   },
+   {
+    "input": "n = 0",
+    "output": "0"
+   }
+  ],
+  "python": {
+   "fn": "count_primes",
+   "starter": "def count_primes(n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "countPrimes",
+   "starter": "function countPrimes(n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     10
+    ],
+    "expected": 4
+   },
+   {
+    "args": [
+     0
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     1
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     2
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     20
+    ],
+    "expected": 8
+   },
+   {
+    "args": [
+     100
+    ],
+    "expected": 25
+   }
+  ],
+  "hint": "Cross out the multiples of every prime (the Sieve of Eratosthenes).",
+  "logic": {
+   "steps": [
+    "IF n is less than 3",
+    "  RETURN 0",
+    "SET isPrime TO a list of n true values",
+    "SET isPrime[0] and isPrime[1] TO false",
+    "FOR i FROM 2 WHILE i * i is less than n",
+    "  IF isPrime[i]",
+    "    SET every multiple of i, starting at i * i, TO false",
+    "RETURN the number of true values"
+   ],
+   "checks": [
+    "Is n itself excluded?",
+    "Do 0, 1 and 2 give 0?"
+   ]
+  }
+ },
+ {
+  "id": "list-intersection",
+  "title": "Common Items",
+  "difficulty": "Medium",
+  "topic": "Hashing",
+  "type": "function",
+  "level": 3,
+  "description": "Return the numbers that appear in both lists. Every number appears once in the result and the result is sorted from smallest to largest.",
+  "examples": [
+   {
+    "input": "a = [1, 2, 2, 1], b = [2, 2]",
+    "output": "[2]"
+   },
+   {
+    "input": "a = [4, 9, 5], b = [9, 4, 9, 8, 4]",
+    "output": "[4, 9]"
+   }
+  ],
+  "python": {
+   "fn": "list_intersection",
+   "starter": "def list_intersection(a, b):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "listIntersection",
+   "starter": "function listIntersection(a, b) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "expected": [
+     2
+    ]
+   },
+   {
+    "args": [
+     [
+      4,
+      9,
+      5
+     ],
+     [
+      9,
+      4,
+      9,
+      8,
+      4
+     ]
+    ],
+    "expected": [
+     4,
+     9
+    ]
+   },
+   {
+    "args": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "expected": []
+   },
+   {
+    "args": [
+     [],
+     [
+      1
+     ]
+    ],
+    "expected": []
+   },
+   {
+    "args": [
+     [
+      5,
+      5,
+      5
+     ],
+     [
+      5
+     ]
+    ],
+    "expected": [
+     5
+    ]
+   }
+  ],
+  "hint": "Turn both lists into sets and keep what is in both.",
+  "logic": {
+   "steps": [
+    "SET setA TO the different numbers of a",
+    "SET setB TO the different numbers of b",
+    "SET common TO the numbers that are in both setA and setB",
+    "RETURN common, sorted"
+   ],
+   "checks": [
+    "Is every number listed only once?",
+    "Did you sort the result?"
+   ]
+  }
+ },
+ {
+  "id": "roman-to-int",
+  "title": "Roman Numeral",
+  "difficulty": "Medium",
+  "topic": "Strings",
+  "type": "function",
+  "level": 3,
+  "description": "Convert a Roman numeral (I, V, X, L, C, D, M) to a whole number. A smaller symbol before a bigger one is subtracted, like IV = 4.",
+  "examples": [
+   {
+    "input": "s = \"III\"",
+    "output": "3"
+   },
+   {
+    "input": "s = \"LVIII\"",
+    "output": "58"
+   }
+  ],
+  "python": {
+   "fn": "roman_to_int",
+   "starter": "def roman_to_int(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "romanToInt",
+   "starter": "function romanToInt(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "III"
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     "LVIII"
+    ],
+    "expected": 58
+   },
+   {
+    "args": [
+     "MCMXCIV"
+    ],
+    "expected": 1994
+   },
+   {
+    "args": [
+     "IV"
+    ],
+    "expected": 4
+   },
+   {
+    "args": [
+     "IX"
+    ],
+    "expected": 9
+   },
+   {
+    "args": [
+     "XL"
+    ],
+    "expected": 40
+   }
+  ],
+  "hint": "Add the value of each symbol, but subtract it when the next symbol is bigger.",
+  "logic": {
+   "steps": [
+    "SET values TO the value of each Roman symbol",
+    "SET total TO 0",
+    "FOR each index i in s",
+    "  IF a next symbol exists and its value is bigger than the value of s[i]",
+    "    SUBTRACT the value of s[i] from total",
+    "  ELSE",
+    "    ADD the value of s[i] to total",
+    "RETURN total"
+   ],
+   "checks": [
+    "Does IV give 4 and not 6?",
+    "Did you compare with the next symbol?"
+   ]
+  }
+ },
+ {
+  "id": "is-subsequence",
+  "title": "Is Subsequence",
+  "difficulty": "Medium",
+  "topic": "Two pointers",
+  "type": "function",
+  "level": 3,
+  "description": "Return true if s is a subsequence of t, meaning you can get s by deleting some (or no) characters from t without changing the order of the others.",
+  "examples": [
+   {
+    "input": "s = \"abc\", t = \"ahbgdc\"",
+    "output": "true"
+   },
+   {
+    "input": "s = \"axc\", t = \"ahbgdc\"",
+    "output": "false"
+   }
+  ],
+  "python": {
+   "fn": "is_subsequence",
+   "starter": "def is_subsequence(s, t):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "isSubsequence",
+   "starter": "function isSubsequence(s, t) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "abc",
+     "ahbgdc"
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "axc",
+     "ahbgdc"
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     "",
+     "abc"
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "a",
+     ""
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     "abc",
+     "abc"
+    ],
+    "expected": true
+   }
+  ],
+  "hint": "Walk through t and move a pointer in s each time the characters match.",
+  "logic": {
+   "steps": [
+    "SET i TO 0",
+    "FOR each character c in t",
+    "  IF i is less than the length of s and c equals s[i]",
+    "    ADD 1 to i",
+    "RETURN whether i equals the length of s"
+   ],
+   "checks": [
+    "Does an empty s return true?",
+    "Did you keep the order of the letters?"
+   ]
+  }
+ },
+ {
+  "id": "best-time-stock",
+  "title": "Best Time to Buy and Sell",
+  "difficulty": "Medium",
+  "topic": "Arrays",
+  "type": "function",
+  "level": 3,
+  "description": "prices[i] is the price of a stock on day i. Buy on one day and sell on a later day. Return the maximum profit, or 0 if no profit is possible.",
+  "examples": [
+   {
+    "input": "prices = [7, 1, 5, 3, 6, 4]",
+    "output": "5"
+   },
+   {
+    "input": "prices = [7, 6, 4, 3, 1]",
+    "output": "0"
+   }
+  ],
+  "python": {
+   "fn": "best_time_stock",
+   "starter": "def best_time_stock(prices):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "bestTimeStock",
+   "starter": "function bestTimeStock(prices) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      7,
+      1,
+      5,
+      3,
+      6,
+      4
+     ]
+    ],
+    "expected": 5
+   },
+   {
+    "args": [
+     [
+      7,
+      6,
+      4,
+      3,
+      1
+     ]
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      2,
+      4,
+      1
+     ]
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     [
+      3,
+      3,
+      5,
+      0,
+      0,
+      3,
+      1,
+      4
+     ]
+    ],
+    "expected": 4
+   }
+  ],
+  "hint": "Track the lowest price so far and the best profit if you sold today.",
+  "logic": {
+   "steps": [
+    "SET lowest TO a very large number",
+    "SET best TO 0",
+    "FOR each price p in prices",
+    "  SET lowest TO the smaller of lowest and p",
+    "  SET best TO the larger of best and p - lowest",
+    "RETURN best"
+   ],
+   "checks": [
+    "Do you buy before you sell?",
+    "Does a falling price list return 0?"
+   ]
+  }
+ },
+ {
+  "id": "pascal-row",
+  "title": "Pascal's Triangle Row",
+  "difficulty": "Medium",
+  "topic": "Math",
+  "type": "function",
+  "level": 3,
+  "description": "Return row n (counting from 0) of Pascal's triangle as a list. Row 0 is [1], row 1 is [1, 1], row 4 is [1, 4, 6, 4, 1].",
+  "examples": [
+   {
+    "input": "n = 0",
+    "output": "[1]"
+   },
+   {
+    "input": "n = 1",
+    "output": "[1, 1]"
+   }
+  ],
+  "python": {
+   "fn": "pascal_row",
+   "starter": "def pascal_row(n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "pascalRow",
+   "starter": "function pascalRow(n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     0
+    ],
+    "expected": [
+     1
+    ]
+   },
+   {
+    "args": [
+     1
+    ],
+    "expected": [
+     1,
+     1
+    ]
+   },
+   {
+    "args": [
+     4
+    ],
+    "expected": [
+     1,
+     4,
+     6,
+     4,
+     1
+    ]
+   },
+   {
+    "args": [
+     5
+    ],
+    "expected": [
+     1,
+     5,
+     10,
+     10,
+     5,
+     1
+    ]
+   },
+   {
+    "args": [
+     3
+    ],
+    "expected": [
+     1,
+     3,
+     3,
+     1
+    ]
+   }
+  ],
+  "hint": "Each number is the sum of the two numbers above it. Build row by row.",
+  "logic": {
+   "steps": [
+    "SET row TO [1]",
+    "REPEAT n times",
+    "  SET next TO [1]",
+    "  FOR each position i from 1 to the length of row - 1",
+    "    ADD row[i - 1] + row[i] to next",
+    "  ADD 1 to the end of next",
+    "  SET row TO next",
+    "RETURN row"
+   ],
+   "checks": [
+    "Does n = 0 give [1]?",
+    "Does every row start and end with 1?"
+   ]
+  }
+ },
+ {
+  "id": "flatten-list",
+  "title": "Flatten a Nested List",
+  "difficulty": "Medium",
+  "topic": "Recursion",
+  "type": "function",
+  "level": 3,
+  "description": "The list can contain numbers and other lists (nested to any depth). Return one flat list with all the numbers in their original order.",
+  "examples": [
+   {
+    "input": "items = [1, [2, [3, [4]]], 5]",
+    "output": "[1, 2, 3, 4, 5]"
+   },
+   {
+    "input": "items = []",
+    "output": "[]"
+   }
+  ],
+  "python": {
+   "fn": "flatten_list",
+   "starter": "def flatten_list(items):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "flattenList",
+   "starter": "function flattenList(items) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      [
+       2,
+       [
+        3,
+        [
+         4
+        ]
+       ]
+      ],
+      5
+     ]
+    ],
+    "expected": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": []
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       [
+        4,
+        5
+       ]
+      ]
+     ]
+    ],
+    "expected": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "expected": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "args": [
+     [
+      []
+     ]
+    ],
+    "expected": []
+   }
+  ],
+  "hint": "If an item is a list, flatten it too (recursion). Otherwise add the number.",
+  "logic": {
+   "steps": [
+    "SET result TO an empty list",
+    "FOR each item in items",
+    "  IF item is a list",
+    "    ADD all numbers of flatten(item) to result",
+    "  ELSE",
+    "    ADD item to result",
+    "RETURN result"
+   ],
+   "checks": [
+    "Does it work for lists nested several levels deep?",
+    "Does an empty list give an empty list?"
+   ]
+  }
+ },
+ {
+  "id": "majority-element",
+  "title": "Majority Element",
+  "difficulty": "Medium",
+  "topic": "Hashing",
+  "type": "function",
+  "level": 3,
+  "description": "The list has a number that appears more than half of the time. Return that number.",
+  "examples": [
+   {
+    "input": "nums = [3, 2, 3]",
+    "output": "3"
+   },
+   {
+    "input": "nums = [2, 2, 1, 1, 1, 2, 2]",
+    "output": "2"
+   }
+  ],
+  "python": {
+   "fn": "majority_element",
+   "starter": "def majority_element(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "majorityElement",
+   "starter": "function majorityElement(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      3,
+      2,
+      3
+     ]
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     [
+      2,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2
+     ]
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     [
+      5,
+      5,
+      5,
+      1
+     ]
+    ],
+    "expected": 5
+   },
+   {
+    "args": [
+     [
+      6,
+      6,
+      7,
+      6,
+      7,
+      6,
+      7
+     ]
+    ],
+    "expected": 6
+   }
+  ],
+  "hint": "Count each number, or cancel pairs of different numbers (Boyer-Moore voting).",
+  "logic": {
+   "steps": [
+    "SET candidate TO nothing and count TO 0",
+    "FOR each number n in nums",
+    "  IF count is 0",
+    "    SET candidate TO n",
+    "  IF n equals candidate",
+    "    ADD 1 to count",
+    "  ELSE",
+    "    SUBTRACT 1 from count",
+    "RETURN candidate"
+   ],
+   "checks": [
+    "Does a one-item list work?",
+    "Did you reset the candidate when count is 0?"
+   ]
+  }
+ },
+ {
+  "id": "string-compress",
+  "title": "Compress a String",
+  "difficulty": "Medium",
+  "topic": "Strings",
+  "type": "function",
+  "level": 3,
+  "description": "Compress runs of the same character: \"aaabb\" becomes \"a3b2\". A character that appears once stays as it is (no 1 after it).",
+  "examples": [
+   {
+    "input": "s = \"aaabb\"",
+    "output": "\"a3b2\""
+   },
+   {
+    "input": "s = \"abc\"",
+    "output": "\"abc\""
+   }
+  ],
+  "python": {
+   "fn": "string_compress",
+   "starter": "def string_compress(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "stringCompress",
+   "starter": "function stringCompress(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "aaabb"
+    ],
+    "expected": "a3b2"
+   },
+   {
+    "args": [
+     "abc"
+    ],
+    "expected": "abc"
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": ""
+   },
+   {
+    "args": [
+     "aabcccccaaa"
+    ],
+    "expected": "a2bc5a3"
+   },
+   {
+    "args": [
+     "zzzz"
+    ],
+    "expected": "z4"
+   }
+  ],
+  "hint": "Count how many times each character repeats in a row, then write the character and the count.",
+  "logic": {
+   "steps": [
+    "SET result TO an empty text",
+    "SET i TO 0",
+    "WHILE i is less than the length of s",
+    "  SET j TO i",
+    "  WHILE j is within s and s[j] equals s[i]",
+    "    ADD 1 to j",
+    "  ADD s[i] to result",
+    "  IF j - i is greater than 1",
+    "    ADD the number j - i to result",
+    "  SET i TO j",
+    "RETURN result"
+   ],
+   "checks": [
+    "Is a single character written without a 1?",
+    "Does an empty string work?"
+   ]
+  }
+ },
+ {
+  "id": "longest-unique-substring",
+  "title": "Longest Substring Without Repeats",
+  "difficulty": "Medium",
+  "topic": "Sliding window",
+  "type": "function",
+  "level": 4,
+  "description": "Return the length of the longest substring that has no repeated characters.",
+  "examples": [
+   {
+    "input": "s = \"abcabcbb\"",
+    "output": "3"
+   },
+   {
+    "input": "s = \"bbbbb\"",
+    "output": "1"
+   }
+  ],
+  "python": {
+   "fn": "longest_unique_substring",
+   "starter": "def longest_unique_substring(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "longestUniqueSubstring",
+   "starter": "function longestUniqueSubstring(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "abcabcbb"
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     "bbbbb"
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     "pwwkew"
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     ""
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     "dvdf"
+    ],
+    "expected": 3
+   }
+  ],
+  "hint": "Keep a window [start, i]. When a character repeats inside the window, move start past its last position.",
+  "logic": {
+   "steps": [
+    "SET last TO an empty dictionary",
+    "SET start TO 0 and best TO 0",
+    "FOR each index i in s",
+    "  IF s[i] is in last and last[s[i]] is not before start",
+    "    SET start TO last[s[i]] + 1",
+    "  SET last[s[i]] TO i",
+    "  SET best TO the larger of best and i - start + 1",
+    "RETURN best"
+   ],
+   "checks": [
+    "Did you check that the earlier position is inside the window?",
+    "Does an empty string give 0?"
+   ]
+  }
+ },
+ {
+  "id": "three-sum",
+  "title": "Three Sum",
+  "difficulty": "Medium",
+  "topic": "Two pointers",
+  "type": "function",
+  "level": 4,
+  "description": "Return all different triplets [a, b, c] from the list that add up to 0. Every triplet is sorted from small to large and the list of triplets is sorted too. No triplet may repeat.",
+  "examples": [
+   {
+    "input": "nums = [-1, 0, 1, 2, -1, -4]",
+    "output": "[[-1, -1, 2], [-1, 0, 1]]"
+   },
+   {
+    "input": "nums = [0, 0, 0]",
+    "output": "[[0, 0, 0]]"
+   }
+  ],
+  "python": {
+   "fn": "three_sum",
+   "starter": "def three_sum(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "threeSum",
+   "starter": "function threeSum(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      -1,
+      0,
+      1,
+      2,
+      -1,
+      -4
+     ]
+    ],
+    "expected": [
+     [
+      -1,
+      -1,
+      2
+     ],
+     [
+      -1,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "expected": [
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "expected": []
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": []
+   },
+   {
+    "args": [
+     [
+      -2,
+      0,
+      1,
+      1,
+      2
+     ]
+    ],
+    "expected": [
+     [
+      -2,
+      0,
+      2
+     ],
+     [
+      -2,
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "hint": "Sort the list. Fix one number and look for a pair that makes the total 0.",
+  "logic": {
+   "steps": [
+    "SORT nums",
+    "SET result TO an empty list",
+    "FOR each index i in nums",
+    "  SKIP i if nums[i] equals nums[i - 1]",
+    "  SET left TO i + 1 and right TO the last index",
+    "  WHILE left is less than right",
+    "    SET total TO nums[i] + nums[left] + nums[right]",
+    "    IF total is 0",
+    "      ADD the triplet to result and move left and right inward",
+    "    ELSE IF total is less than 0",
+    "      ADD 1 to left",
+    "    ELSE",
+    "      SUBTRACT 1 from right",
+    "RETURN result"
+   ],
+   "checks": [
+    "Did you skip repeated numbers?",
+    "Are the triplets sorted?"
+   ]
+  }
+ },
+ {
+  "id": "coin-change",
+  "title": "Coin Change",
+  "difficulty": "Medium",
+  "topic": "Dynamic programming",
+  "type": "function",
+  "level": 4,
+  "description": "Return the smallest number of coins needed to make the amount using the given coin values (each coin can be used many times). Return -1 if it is not possible.",
+  "examples": [
+   {
+    "input": "coins = [1, 2, 5], amount = 11",
+    "output": "3"
+   },
+   {
+    "input": "coins = [2], amount = 3",
+    "output": "-1"
+   }
+  ],
+  "python": {
+   "fn": "coin_change",
+   "starter": "def coin_change(coins, amount):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "coinChange",
+   "starter": "function coinChange(coins, amount) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      5
+     ],
+     11
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     [
+      2
+     ],
+     3
+    ],
+    "expected": -1
+   },
+   {
+    "args": [
+     [
+      1
+     ],
+     0
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      2,
+      5,
+      10
+     ],
+     27
+    ],
+    "expected": 4
+   },
+   {
+    "args": [
+     [
+      186,
+      419,
+      83,
+      408
+     ],
+     6249
+    ],
+    "expected": 20
+   }
+  ],
+  "hint": "Build the answer for 0, 1, 2 ... amount. dp[a] is the best of dp[a - coin] + 1.",
+  "logic": {
+   "steps": [
+    "SET dp[0] TO 0 and dp[1..amount] TO infinity",
+    "FOR a FROM 1 TO amount",
+    "  FOR each coin c in coins",
+    "    IF c is not more than a",
+    "      SET dp[a] TO the smaller of dp[a] and dp[a - c] + 1",
+    "IF dp[amount] is infinity",
+    "  RETURN -1",
+    "RETURN dp[amount]"
+   ],
+   "checks": [
+    "Does amount 0 give 0?",
+    "Did you return -1 when it is impossible?"
+   ]
+  }
+ },
+ {
+  "id": "longest-increasing-subsequence",
+  "title": "Longest Increasing Subsequence",
+  "difficulty": "Medium",
+  "topic": "Dynamic programming",
+  "type": "function",
+  "level": 4,
+  "description": "Return the length of the longest strictly increasing subsequence (numbers in order, not necessarily next to each other).",
+  "examples": [
+   {
+    "input": "nums = [10, 9, 2, 5, 3, 7, 101, 18]",
+    "output": "4"
+   },
+   {
+    "input": "nums = [0, 1, 0, 3, 2, 3]",
+    "output": "4"
+   }
+  ],
+  "python": {
+   "fn": "longest_increasing_subsequence",
+   "starter": "def longest_increasing_subsequence(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "longestIncreasingSubsequence",
+   "starter": "function longestIncreasingSubsequence(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      10,
+      9,
+      2,
+      5,
+      3,
+      7,
+      101,
+      18
+     ]
+    ],
+    "expected": 4
+   },
+   {
+    "args": [
+     [
+      0,
+      1,
+      0,
+      3,
+      2,
+      3
+     ]
+    ],
+    "expected": 4
+   },
+   {
+    "args": [
+     [
+      7,
+      7,
+      7
+     ]
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    "expected": 4
+   }
+  ],
+  "hint": "dp[i] is the longest increasing subsequence that ends at position i.",
+  "logic": {
+   "steps": [
+    "SET dp TO a list of 1s, one for each number",
+    "FOR each index i in nums",
+    "  FOR each index j before i",
+    "    IF nums[j] is smaller than nums[i]",
+    "      SET dp[i] TO the larger of dp[i] and dp[j] + 1",
+    "RETURN the largest value in dp (0 if nums is empty)"
+   ],
+   "checks": [
+    "Is the sequence strictly increasing?",
+    "Does an empty list give 0?"
+   ]
+  }
+ },
+ {
+  "id": "rotate-matrix",
+  "title": "Rotate the Matrix",
+  "difficulty": "Medium",
+  "topic": "Matrices",
+  "type": "function",
+  "level": 4,
+  "description": "Rotate a square matrix (list of rows) 90 degrees clockwise and return the new matrix.",
+  "examples": [
+   {
+    "input": "matrix = [[1, 2], [3, 4]]",
+    "output": "[[3, 1], [4, 2]]"
+   },
+   {
+    "input": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "output": "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]"
+   }
+  ],
+  "python": {
+   "fn": "rotate_matrix",
+   "starter": "def rotate_matrix(matrix):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "rotateMatrix",
+   "starter": "function rotateMatrix(matrix) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    ],
+    "expected": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      2
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       9
+      ]
+     ]
+    ],
+    "expected": [
+     [
+      7,
+      4,
+      1
+     ],
+     [
+      8,
+      5,
+      2
+     ],
+     [
+      9,
+      6,
+      3
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      [
+       1
+      ]
+     ]
+    ],
+    "expected": [
+     [
+      1
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      [
+       5,
+       6,
+       7,
+       8
+      ],
+      [
+       9,
+       10,
+       11,
+       12
+      ],
+      [
+       13,
+       14,
+       15,
+       16
+      ]
+     ]
+    ],
+    "expected": [
+     [
+      13,
+      9,
+      5,
+      1
+     ],
+     [
+      14,
+      10,
+      6,
+      2
+     ],
+     [
+      15,
+      11,
+      7,
+      3
+     ],
+     [
+      16,
+      12,
+      8,
+      4
+     ]
+    ]
+   }
+  ],
+  "hint": "The first column (read from the bottom) becomes the first row.",
+  "logic": {
+   "steps": [
+    "SET size TO the number of rows",
+    "SET result TO a size by size matrix of zeros",
+    "FOR each row r and column c",
+    "  SET result[c][size - 1 - r] TO matrix[r][c]",
+    "RETURN result"
+   ],
+   "checks": [
+    "Is it clockwise (not counter-clockwise)?",
+    "Does a 1 by 1 matrix work?"
+   ]
+  }
+ },
+ {
+  "id": "spiral-order",
+  "title": "Spiral Order",
+  "difficulty": "Medium",
+  "topic": "Matrices",
+  "type": "function",
+  "level": 4,
+  "description": "Return all the numbers of a matrix in spiral order: left to right along the top row, then down the right side, then right to left along the bottom, then up the left side, and so on.",
+  "examples": [
+   {
+    "input": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "output": "[1, 2, 3, 6, 9, 8, 7, 4, 5]"
+   },
+   {
+    "input": "matrix = [[1, 2, 3, 4]]",
+    "output": "[1, 2, 3, 4]"
+   }
+  ],
+  "python": {
+   "fn": "spiral_order",
+   "starter": "def spiral_order(matrix):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "spiralOrder",
+   "starter": "function spiralOrder(matrix) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       7,
+       8,
+       9
+      ]
+     ]
+    ],
+    "expected": [
+     1,
+     2,
+     3,
+     6,
+     9,
+     8,
+     7,
+     4,
+     5
+    ]
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ]
+    ],
+    "expected": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "args": [
+     [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ]
+     ]
+    ],
+    "expected": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    ],
+    "expected": [
+     1,
+     2,
+     4,
+     3
+    ]
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      [
+       5,
+       6,
+       7,
+       8
+      ],
+      [
+       9,
+       10,
+       11,
+       12
+      ]
+     ]
+    ],
+    "expected": [
+     1,
+     2,
+     3,
+     4,
+     8,
+     12,
+     11,
+     10,
+     9,
+     5,
+     6,
+     7
+    ]
+   }
+  ],
+  "hint": "Keep four borders (top, bottom, left, right) and shrink them after each side.",
+  "logic": {
+   "steps": [
+    "SET top TO 0, bottom TO the last row, left TO 0, right TO the last column",
+    "WHILE top is not past bottom and left is not past right",
+    "  ADD the top row from left to right, then ADD 1 to top",
+    "  ADD the right column from top to bottom, then SUBTRACT 1 from right",
+    "  IF rows remain, ADD the bottom row from right to left, then SUBTRACT 1 from bottom",
+    "  IF columns remain, ADD the left column from bottom to top, then ADD 1 to left",
+    "RETURN the collected numbers"
+   ],
+   "checks": [
+    "Do single rows and single columns work?",
+    "Did you check that rows or columns remain before each side?"
+   ]
+  }
+ },
+ {
+  "id": "word-break",
+  "title": "Word Break",
+  "difficulty": "Medium",
+  "topic": "Dynamic programming",
+  "type": "function",
+  "level": 4,
+  "description": "Return true if the string s can be built by joining words from the list (each word can be used many times).",
+  "examples": [
+   {
+    "input": "s = \"leetcode\", words = [\"leet\", \"code\"]",
+    "output": "true"
+   },
+   {
+    "input": "s = \"applepenapple\", words = [\"apple\", \"pen\"]",
+    "output": "true"
+   }
+  ],
+  "python": {
+   "fn": "word_break",
+   "starter": "def word_break(s, words):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "wordBreak",
+   "starter": "function wordBreak(s, words) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "leetcode",
+     [
+      "leet",
+      "code"
+     ]
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "applepenapple",
+     [
+      "apple",
+      "pen"
+     ]
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "catsandog",
+     [
+      "cats",
+      "dog",
+      "sand",
+      "and",
+      "cat"
+     ]
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     "",
+     [
+      "a"
+     ]
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     "aaaaaaa",
+     [
+      "aaaa",
+      "aaa"
+     ]
+    ],
+    "expected": true
+   }
+  ],
+  "hint": "ok[i] is true when the first i characters can be built. Check every word that ends at i.",
+  "logic": {
+   "steps": [
+    "SET ok[0] TO true and ok[1..length of s] TO false",
+    "FOR i FROM 1 TO the length of s",
+    "  FOR each word w in words",
+    "    IF w fits before i and ok[i - length of w] is true and the text before i ends with w",
+    "      SET ok[i] TO true",
+    "RETURN ok[length of s]"
+   ],
+   "checks": [
+    "Does an empty string return true?",
+    "Did you check the text really matches the word?"
+   ]
+  }
+ },
+ {
+  "id": "permutations",
+  "title": "All Permutations",
+  "difficulty": "Medium",
+  "topic": "Backtracking",
+  "type": "function",
+  "level": 4,
+  "description": "Return all permutations (orders) of the list of different numbers, as a list of lists, sorted in dictionary order.",
+  "examples": [
+   {
+    "input": "nums = [1, 2, 3]",
+    "output": "[[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]"
+   },
+   {
+    "input": "nums = [1]",
+    "output": "[[1]]"
+   }
+  ],
+  "python": {
+   "fn": "permutations",
+   "starter": "def permutations(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "permutations",
+   "starter": "function permutations(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "expected": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      3,
+      2
+     ],
+     [
+      2,
+      1,
+      3
+     ],
+     [
+      2,
+      3,
+      1
+     ],
+     [
+      3,
+      1,
+      2
+     ],
+     [
+      3,
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "expected": [
+     [
+      1
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "expected": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      3,
+      1,
+      2
+     ]
+    ],
+    "expected": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      3,
+      2
+     ],
+     [
+      2,
+      1,
+      3
+     ],
+     [
+      2,
+      3,
+      1
+     ],
+     [
+      3,
+      1,
+      2
+     ],
+     [
+      3,
+      2,
+      1
+     ]
+    ]
+   }
+  ],
+  "hint": "Pick one unused number, then arrange the rest the same way (recursion).",
+  "logic": {
+   "steps": [
+    "SORT nums",
+    "SET result TO an empty list",
+    "DEFINE build(current, remaining)",
+    "  IF remaining is empty",
+    "    ADD current to result",
+    "  FOR each number n in remaining",
+    "    CALL build(current + [n], remaining without n)",
+    "CALL build([], nums)",
+    "RETURN result"
+   ],
+   "checks": [
+    "Is every order included exactly once?",
+    "Is the result in dictionary order?"
+   ]
+  }
+ },
+ {
+  "id": "subsets",
+  "title": "All Subsets",
+  "difficulty": "Medium",
+  "topic": "Backtracking",
+  "type": "function",
+  "level": 4,
+  "description": "Return all subsets of the list of different numbers. Sort every subset ascending, order the subsets by size first and then by their values.",
+  "examples": [
+   {
+    "input": "nums = [1, 2, 3]",
+    "output": "[[], [1], [2], [3], [1, 2], [1, 3], [2, 3], [1, 2, 3]]"
+   },
+   {
+    "input": "nums = [5]",
+    "output": "[[], [5]]"
+   }
+  ],
+  "python": {
+   "fn": "subsets",
+   "starter": "def subsets(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "subsets",
+   "starter": "function subsets(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "expected": [
+     [],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      5
+     ]
+    ],
+    "expected": [
+     [],
+     [
+      5
+     ]
+    ]
+   },
+   {
+    "args": [
+     [
+      1,
+      2
+     ]
+    ],
+    "expected": [
+     [],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": [
+     []
+    ]
+   },
+   {
+    "args": [
+     [
+      2,
+      4,
+      6,
+      8
+     ]
+    ],
+    "expected": [
+     [],
+     [
+      2
+     ],
+     [
+      4
+     ],
+     [
+      6
+     ],
+     [
+      8
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      2,
+      4,
+      6
+     ],
+     [
+      2,
+      4,
+      8
+     ],
+     [
+      2,
+      6,
+      8
+     ],
+     [
+      4,
+      6,
+      8
+     ],
+     [
+      2,
+      4,
+      6,
+      8
+     ]
+    ]
+   }
+  ],
+  "hint": "For every number you decide: take it, or leave it.",
+  "logic": {
+   "steps": [
+    "SORT nums",
+    "SET result TO an empty list",
+    "FOR size FROM 0 TO the length of nums",
+    "  ADD every group of size numbers (kept in order) to result",
+    "RETURN result"
+   ],
+   "checks": [
+    "Is the empty subset included?",
+    "Are subsets ordered by size first?"
+   ]
+  }
+ },
+ {
+  "id": "jump-game",
+  "title": "Jump Game",
+  "difficulty": "Medium",
+  "topic": "Greedy",
+  "type": "function",
+  "level": 4,
+  "description": "nums[i] is the longest jump you can make from position i. You start at position 0. Return true if you can reach the last position.",
+  "examples": [
+   {
+    "input": "nums = [2, 3, 1, 1, 4]",
+    "output": "true"
+   },
+   {
+    "input": "nums = [3, 2, 1, 0, 4]",
+    "output": "false"
+   }
+  ],
+  "python": {
+   "fn": "jump_game",
+   "starter": "def jump_game(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "jumpGame",
+   "starter": "function jumpGame(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      2,
+      3,
+      1,
+      1,
+      4
+     ]
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     [
+      3,
+      2,
+      1,
+      0,
+      4
+     ]
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     [
+      0
+     ]
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     [
+      2,
+      0,
+      0
+     ]
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "expected": false
+   }
+  ],
+  "hint": "Track the farthest position you can reach. If you stand beyond it, you are stuck.",
+  "logic": {
+   "steps": [
+    "SET farthest TO 0",
+    "FOR each index i in nums",
+    "  IF i is greater than farthest",
+    "    RETURN false",
+    "  SET farthest TO the larger of farthest and i + nums[i]",
+    "RETURN true"
+   ],
+   "checks": [
+    "Does [0] return true?",
+    "Do you stop when you cannot reach index i?"
+   ]
+  }
+ },
+ {
+  "id": "container-water",
+  "title": "Container With Most Water",
+  "difficulty": "Medium",
+  "topic": "Two pointers",
+  "type": "function",
+  "level": 4,
+  "description": "heights[i] is the height of a vertical line at position i. Choose two lines. Together with the x-axis they form a container. Return the largest amount of water a container can hold (width times the shorter height).",
+  "examples": [
+   {
+    "input": "heights = [1, 8, 6, 2, 5, 4, 8, 3, 7]",
+    "output": "49"
+   },
+   {
+    "input": "heights = [1, 1]",
+    "output": "1"
+   }
+  ],
+  "python": {
+   "fn": "container_water",
+   "starter": "def container_water(heights):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "containerWater",
+   "starter": "function containerWater(heights) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      8,
+      6,
+      2,
+      5,
+      4,
+      8,
+      3,
+      7
+     ]
+    ],
+    "expected": 49
+   },
+   {
+    "args": [
+     [
+      1,
+      1
+     ]
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     [
+      4,
+      3,
+      2,
+      1,
+      4
+     ]
+    ],
+    "expected": 16
+   },
+   {
+    "args": [
+     [
+      1,
+      2,
+      1
+     ]
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     [
+      2,
+      3,
+      4,
+      5,
+      18,
+      17,
+      6
+     ]
+    ],
+    "expected": 17
+   }
+  ],
+  "hint": "Start with the widest container and move the shorter side inward.",
+  "logic": {
+   "steps": [
+    "SET left TO 0 and right TO the last index and best TO 0",
+    "WHILE left is less than right",
+    "  SET area TO the smaller height of the two lines times (right - left)",
+    "  SET best TO the larger of best and area",
+    "  IF heights[left] is smaller than heights[right]",
+    "    ADD 1 to left",
+    "  ELSE",
+    "    SUBTRACT 1 from right",
+    "RETURN best"
+   ],
+   "checks": [
+    "Is the area the shorter line times the width?",
+    "Do you move the shorter line?"
+   ]
+  }
+ },
+ {
+  "id": "decode-ways",
+  "title": "Decode Ways",
+  "difficulty": "Medium",
+  "topic": "Dynamic programming",
+  "type": "function",
+  "level": 4,
+  "description": "A message of digits is decoded with A=1, B=2, ..., Z=26. Return the number of ways to decode it. A \"0\" alone is not valid, and numbers like \"06\" are not valid.",
+  "examples": [
+   {
+    "input": "s = \"12\"",
+    "output": "2"
+   },
+   {
+    "input": "s = \"226\"",
+    "output": "3"
+   }
+  ],
+  "python": {
+   "fn": "decode_ways",
+   "starter": "def decode_ways(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "decodeWays",
+   "starter": "function decodeWays(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "12"
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     "226"
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     "06"
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     "0"
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     "11106"
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     "10"
+    ],
+    "expected": 1
+   }
+  ],
+  "hint": "At every position you can use one digit (1 to 9) or two digits (10 to 26).",
+  "logic": {
+   "steps": [
+    "IF s is empty",
+    "  RETURN 0",
+    "SET dp[0] TO 1 and the other entries TO 0",
+    "FOR i FROM 1 TO the length of s",
+    "  IF the digit before i is not \"0\"",
+    "    ADD dp[i - 1] to dp[i]",
+    "  IF the two digits before i form a number from 10 to 26",
+    "    ADD dp[i - 2] to dp[i]",
+    "RETURN dp[the length of s]"
+   ],
+   "checks": [
+    "Is a single \"0\" rejected?",
+    "Are 10 to 26 the allowed two-digit numbers?"
+   ]
+  }
+ },
+ {
+  "id": "number-of-islands",
+  "title": "Number of Islands",
+  "difficulty": "Medium",
+  "topic": "Graphs",
+  "type": "function",
+  "level": 4,
+  "description": "The grid has 1 for land and 0 for water. An island is land connected up, down, left or right. Return the number of islands.",
+  "examples": [
+   {
+    "input": "grid = [[1, 1, 0, 0], [1, 0, 0, 1], [0, 0, 1, 1]]",
+    "output": "2"
+   },
+   {
+    "input": "grid = [[1, 1, 1], [0, 1, 0], [1, 1, 1]]",
+    "output": "1"
+   }
+  ],
+  "python": {
+   "fn": "number_of_islands",
+   "starter": "def number_of_islands(grid):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "numberOfIslands",
+   "starter": "function numberOfIslands(grid) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       1,
+       1
+      ]
+     ]
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       1
+      ]
+     ]
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      [
+       1
+      ]
+     ]
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       0,
+       1
+      ]
+     ]
+    ],
+    "expected": 5
+   }
+  ],
+  "hint": "When you find land, count one island and mark all connected land as visited.",
+  "logic": {
+   "steps": [
+    "SET count TO 0",
+    "FOR each cell (row, column) in the grid",
+    "  IF the cell is land (1)",
+    "    ADD 1 to count",
+    "    MARK this cell and all connected land as water (0)",
+    "RETURN count"
+   ],
+   "checks": [
+    "Do diagonal cells stay separate islands?",
+    "Did you mark visited land so it is not counted twice?"
+   ]
+  }
+ },
+ {
+  "id": "kth-largest",
+  "title": "Kth Largest Number",
+  "difficulty": "Medium",
+  "topic": "Sorting",
+  "type": "function",
+  "level": 4,
+  "description": "Return the k-th largest number in the list (counting duplicates, so the largest is the 1st largest).",
+  "examples": [
+   {
+    "input": "nums = [3, 2, 1, 5, 6, 4], k = 2",
+    "output": "5"
+   },
+   {
+    "input": "nums = [3, 2, 3, 1, 2, 4, 5, 5, 6], k = 4",
+    "output": "4"
+   }
+  ],
+  "python": {
+   "fn": "kth_largest",
+   "starter": "def kth_largest(nums, k):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "kthLargest",
+   "starter": "function kthLargest(nums, k) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      3,
+      2,
+      1,
+      5,
+      6,
+      4
+     ],
+     2
+    ],
+    "expected": 5
+   },
+   {
+    "args": [
+     [
+      3,
+      2,
+      3,
+      1,
+      2,
+      4,
+      5,
+      5,
+      6
+     ],
+     4
+    ],
+    "expected": 4
+   },
+   {
+    "args": [
+     [
+      1
+     ],
+     1
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     [
+      7,
+      7,
+      7
+     ],
+     2
+    ],
+    "expected": 7
+   },
+   {
+    "args": [
+     [
+      5,
+      3
+     ],
+     2
+    ],
+    "expected": 3
+   }
+  ],
+  "hint": "Sort from the largest to the smallest and take the item at position k - 1.",
+  "logic": {
+   "steps": [
+    "SORT nums from largest to smallest",
+    "RETURN the item at index k - 1"
+   ],
+   "checks": [
+    "Are duplicates counted separately?",
+    "Is the index k - 1 (not k)?"
+   ]
+  }
+ },
+ {
+  "id": "trap-rain-water",
+  "title": "Trapping Rain Water",
+  "difficulty": "Hard",
+  "topic": "Two pointers",
+  "type": "function",
+  "level": 5,
+  "description": "height[i] is the height of a bar of width 1. Return how much rain water is trapped between the bars after it rains.",
+  "examples": [
+   {
+    "input": "height = [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]",
+    "output": "6"
+   },
+   {
+    "input": "height = [4, 2, 0, 3, 2, 5]",
+    "output": "9"
+   }
+  ],
+  "python": {
+   "fn": "trap_rain_water",
+   "starter": "def trap_rain_water(height):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "trapRainWater",
+   "starter": "function trapRainWater(height) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      0,
+      1,
+      0,
+      2,
+      1,
+      0,
+      1,
+      3,
+      2,
+      1,
+      2,
+      1
+     ]
+    ],
+    "expected": 6
+   },
+   {
+    "args": [
+     [
+      4,
+      2,
+      0,
+      3,
+      2,
+      5
+     ]
+    ],
+    "expected": 9
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      3
+     ]
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      1,
+      2,
+      3
+     ]
+    ],
+    "expected": 0
+   }
+  ],
+  "hint": "Water above a bar is the smaller of the tallest bar on its left and on its right, minus the bar itself.",
+  "logic": {
+   "steps": [
+    "SET left[i] TO the tallest bar from 0 to i, for every i",
+    "SET right[i] TO the tallest bar from i to the end, for every i",
+    "SET total TO 0",
+    "FOR each position i",
+    "  ADD the smaller of left[i] and right[i], minus height[i], to total",
+    "RETURN total"
+   ],
+   "checks": [
+    "Do lists with fewer than 3 bars give 0?",
+    "Did you use the smaller of the two walls?"
+   ]
+  }
+ },
+ {
+  "id": "longest-palindrome-substring",
+  "title": "Longest Palindromic Substring",
+  "difficulty": "Hard",
+  "topic": "Strings",
+  "type": "function",
+  "level": 5,
+  "description": "Return the longest substring of s that is a palindrome (reads the same both ways). If there are several of the same length, return the first one.",
+  "examples": [
+   {
+    "input": "s = \"babad\"",
+    "output": "\"bab\""
+   },
+   {
+    "input": "s = \"cbbd\"",
+    "output": "\"bb\""
+   }
+  ],
+  "python": {
+   "fn": "longest_palindrome_substring",
+   "starter": "def longest_palindrome_substring(s):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "longestPalindromeSubstring",
+   "starter": "function longestPalindromeSubstring(s) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "babad"
+    ],
+    "expected": "bab"
+   },
+   {
+    "args": [
+     "cbbd"
+    ],
+    "expected": "bb"
+   },
+   {
+    "args": [
+     "a"
+    ],
+    "expected": "a"
+   },
+   {
+    "args": [
+     "abcde"
+    ],
+    "expected": "a"
+   },
+   {
+    "args": [
+     "forgeeksskeegfor"
+    ],
+    "expected": "geeksskeeg"
+   }
+  ],
+  "hint": "Every palindrome has a centre. Expand outwards from every centre (letter or gap between letters).",
+  "logic": {
+   "steps": [
+    "SET best TO an empty text",
+    "FOR each centre c in s",
+    "  FOR each pair (left, right) of (c, c) and (c, c + 1)",
+    "    WHILE left and right are inside s and s[left] equals s[right]",
+    "      SUBTRACT 1 from left and ADD 1 to right",
+    "    IF the length right - left - 1 is greater than the length of best",
+    "      SET best TO the text between left and right",
+    "RETURN best"
+   ],
+   "checks": [
+    "Did you try both odd and even centres?",
+    "Does a tie return the first one?"
+   ]
+  }
+ },
+ {
+  "id": "edit-distance",
+  "title": "Edit Distance",
+  "difficulty": "Hard",
+  "topic": "Dynamic programming",
+  "type": "function",
+  "level": 5,
+  "description": "Return the smallest number of operations (insert a letter, delete a letter, replace a letter) needed to change string a into string b.",
+  "examples": [
+   {
+    "input": "a = \"horse\", b = \"ros\"",
+    "output": "3"
+   },
+   {
+    "input": "a = \"intention\", b = \"execution\"",
+    "output": "5"
+   }
+  ],
+  "python": {
+   "fn": "edit_distance",
+   "starter": "def edit_distance(a, b):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "editDistance",
+   "starter": "function editDistance(a, b) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "horse",
+     "ros"
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     "intention",
+     "execution"
+    ],
+    "expected": 5
+   },
+   {
+    "args": [
+     "",
+     "abc"
+    ],
+    "expected": 3
+   },
+   {
+    "args": [
+     "same",
+     "same"
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     "a",
+     "b"
+    ],
+    "expected": 1
+   }
+  ],
+  "hint": "dp[i][j] is the distance between the first i letters of a and the first j letters of b.",
+  "logic": {
+   "steps": [
+    "SET dp[i][0] TO i and dp[0][j] TO j",
+    "FOR each i from 1 to the length of a",
+    "  FOR each j from 1 to the length of b",
+    "    IF a[i - 1] equals b[j - 1]",
+    "      SET dp[i][j] TO dp[i - 1][j - 1]",
+    "    ELSE",
+    "      SET dp[i][j] TO 1 + the smallest of dp[i - 1][j - 1], dp[i - 1][j] and dp[i][j - 1]",
+    "RETURN dp[the length of a][the length of b]"
+   ],
+   "checks": [
+    "Is the base case (empty string) correct?",
+    "Do you take the smallest of replace, delete and insert?"
+   ]
+  }
+ },
+ {
+  "id": "min-window-substring",
+  "title": "Minimum Window Substring",
+  "difficulty": "Hard",
+  "topic": "Sliding window",
+  "type": "function",
+  "level": 5,
+  "description": "Return the shortest part of s that contains every character of t (with the same counts). Return an empty string if there is none. If several have the same length, return the first one.",
+  "examples": [
+   {
+    "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
+    "output": "\"BANC\""
+   },
+   {
+    "input": "s = \"a\", t = \"a\"",
+    "output": "\"a\""
+   }
+  ],
+  "python": {
+   "fn": "min_window_substring",
+   "starter": "def min_window_substring(s, t):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "minWindowSubstring",
+   "starter": "function minWindowSubstring(s, t) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     "ADOBECODEBANC",
+     "ABC"
+    ],
+    "expected": "BANC"
+   },
+   {
+    "args": [
+     "a",
+     "a"
+    ],
+    "expected": "a"
+   },
+   {
+    "args": [
+     "a",
+     "aa"
+    ],
+    "expected": ""
+   },
+   {
+    "args": [
+     "abc",
+     "b"
+    ],
+    "expected": "b"
+   },
+   {
+    "args": [
+     "ab",
+     "b"
+    ],
+    "expected": "b"
+   }
+  ],
+  "hint": "Expand the right end until the window is valid, then shrink the left end as far as possible.",
+  "logic": {
+   "steps": [
+    "SET need TO the count of every character in t",
+    "SET missing TO the length of t",
+    "SET left TO 0 and best TO an empty text",
+    "FOR each right index in s",
+    "  IF s[right] is needed",
+    "    UPDATE its count and SUBTRACT 1 from missing if it was still needed",
+    "  WHILE missing is 0",
+    "    SET best TO the window if it is shorter",
+    "    REMOVE s[left] from the window and ADD 1 to missing if it was needed",
+    "    ADD 1 to left",
+    "RETURN best"
+   ],
+   "checks": [
+    "Do repeated letters in t need repeated letters in s?",
+    "Do you shrink the window while it is still valid?"
+   ]
+  }
+ },
+ {
+  "id": "n-queens-count",
+  "title": "N-Queens",
+  "difficulty": "Hard",
+  "topic": "Backtracking",
+  "type": "function",
+  "level": 5,
+  "description": "Place n queens on an n by n chessboard so that no two queens attack each other (same row, column or diagonal). Return the number of different ways.",
+  "examples": [
+   {
+    "input": "n = 1",
+    "output": "1"
+   },
+   {
+    "input": "n = 2",
+    "output": "0"
+   }
+  ],
+  "python": {
+   "fn": "n_queens_count",
+   "starter": "def n_queens_count(n):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "nQueensCount",
+   "starter": "function nQueensCount(n) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     1
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     2
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     3
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     4
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     5
+    ],
+    "expected": 10
+   },
+   {
+    "args": [
+     6
+    ],
+    "expected": 4
+   }
+  ],
+  "hint": "Place one queen in every row. Skip columns and diagonals that are already used.",
+  "logic": {
+   "steps": [
+    "DEFINE place(row)",
+    "  IF row equals n",
+    "    RETURN 1",
+    "  SET ways TO 0",
+    "  FOR each column c from 0 to n - 1",
+    "    IF column c, diagonal row - c and diagonal row + c are free",
+    "      MARK them as used",
+    "      ADD place(row + 1) to ways",
+    "      MARK them as free again",
+    "  RETURN ways",
+    "RETURN place(0)"
+   ],
+   "checks": [
+    "Do you free the squares again after trying them?",
+    "Are both diagonals checked?"
+   ]
+  }
+ },
+ {
+  "id": "largest-rectangle",
+  "title": "Largest Rectangle in a Histogram",
+  "difficulty": "Hard",
+  "topic": "Stack",
+  "type": "function",
+  "level": 5,
+  "description": "heights[i] is the height of a bar of width 1. Return the area of the largest rectangle that fits inside the histogram.",
+  "examples": [
+   {
+    "input": "heights = [2, 1, 5, 6, 2, 3]",
+    "output": "10"
+   },
+   {
+    "input": "heights = [2, 4]",
+    "output": "4"
+   }
+  ],
+  "python": {
+   "fn": "largest_rectangle",
+   "starter": "def largest_rectangle(heights):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "largestRectangle",
+   "starter": "function largestRectangle(heights) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      2,
+      1,
+      5,
+      6,
+      2,
+      3
+     ]
+    ],
+    "expected": 10
+   },
+   {
+    "args": [
+     [
+      2,
+      4
+     ]
+    ],
+    "expected": 4
+   },
+   {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     []
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      6,
+      2,
+      5,
+      4,
+      5,
+      1,
+      6
+     ]
+    ],
+    "expected": 12
+   }
+  ],
+  "hint": "For a rectangle, the height is the lowest bar in the range. Try every range (or use a stack).",
+  "logic": {
+   "steps": [
+    "SET best TO 0",
+    "FOR each start index i",
+    "  SET lowest TO heights[i]",
+    "  FOR each end index j from i to the last index",
+    "    SET lowest TO the smaller of lowest and heights[j]",
+    "    SET best TO the larger of best and lowest * (j - i + 1)",
+    "RETURN best"
+   ],
+   "checks": [
+    "Is the height the lowest bar in the range?",
+    "Does an empty list give 0?"
+   ]
+  }
+ },
+ {
+  "id": "median-sorted-arrays",
+  "title": "Median of Two Sorted Lists",
+  "difficulty": "Hard",
+  "topic": "Searching",
+  "type": "function",
+  "level": 5,
+  "description": "Return the median of the numbers in two sorted lists combined. For an even number of items the median is the average of the two middle numbers.",
+  "examples": [
+   {
+    "input": "a = [1, 3], b = [2]",
+    "output": "2"
+   },
+   {
+    "input": "a = [1, 2], b = [3, 4]",
+    "output": "2.5"
+   }
+  ],
+  "python": {
+   "fn": "median_sorted_arrays",
+   "starter": "def median_sorted_arrays(a, b):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "medianSortedArrays",
+   "starter": "function medianSortedArrays(a, b) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      3
+     ],
+     [
+      2
+     ]
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     [
+      1,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "expected": 2.5
+   },
+   {
+    "args": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "expected": 0.0
+   },
+   {
+    "args": [
+     [],
+     [
+      1
+     ]
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     [
+      2
+     ],
+     []
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     [
+      1,
+      3,
+      5
+     ],
+     [
+      2,
+      4,
+      6,
+      8
+     ]
+    ],
+    "expected": 4
+   }
+  ],
+  "hint": "Merge the two lists in order, then read the middle.",
+  "logic": {
+   "steps": [
+    "SET merged TO a and b joined and sorted",
+    "SET n TO the length of merged",
+    "IF n is odd",
+    "  RETURN merged[n divided by 2, rounded down]",
+    "RETURN the average of merged[n / 2 - 1] and merged[n / 2]"
+   ],
+   "checks": [
+    "Is the average used for an even count?",
+    "Does an empty list on one side work?"
+   ]
+  }
+ },
+ {
+  "id": "partition-equal-subset",
+  "title": "Equal Sum Partition",
+  "difficulty": "Hard",
+  "topic": "Dynamic programming",
+  "type": "function",
+  "level": 5,
+  "description": "Return true if the list can be split into two groups that have the same sum.",
+  "examples": [
+   {
+    "input": "nums = [1, 5, 11, 5]",
+    "output": "true"
+   },
+   {
+    "input": "nums = [1, 2, 3, 5]",
+    "output": "false"
+   }
+  ],
+  "python": {
+   "fn": "partition_equal_subset",
+   "starter": "def partition_equal_subset(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "partitionEqualSubset",
+   "starter": "function partitionEqualSubset(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      1,
+      5,
+      11,
+      5
+     ]
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     [
+      1,
+      2,
+      3,
+      5
+     ]
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     [
+      2,
+      2
+     ]
+    ],
+    "expected": true
+   },
+   {
+    "args": [
+     [
+      1
+     ]
+    ],
+    "expected": false
+   },
+   {
+    "args": [
+     [
+      3,
+      3,
+      3,
+      4,
+      5
+     ]
+    ],
+    "expected": true
+   }
+  ],
+  "hint": "If the total is odd it is impossible. Otherwise check if some group adds up to half of the total.",
+  "logic": {
+   "steps": [
+    "SET total TO the sum of nums",
+    "IF total is odd",
+    "  RETURN false",
+    "SET reachable TO a set containing 0",
+    "FOR each number x in nums",
+    "  ADD (every value in reachable plus x) to reachable",
+    "RETURN whether total divided by 2 is in reachable"
+   ],
+   "checks": [
+    "Did you return false for an odd total?",
+    "Is each number used at most once?"
+   ]
+  }
+ },
+ {
+  "id": "unique-paths-obstacles",
+  "title": "Paths With Obstacles",
+  "difficulty": "Hard",
+  "topic": "Dynamic programming",
+  "type": "function",
+  "level": 5,
+  "description": "A robot moves from the top-left to the bottom-right of a grid, only right or down. Cells with 1 are obstacles. Return the number of different paths.",
+  "examples": [
+   {
+    "input": "grid = [[0, 0, 0], [0, 1, 0], [0, 0, 0]]",
+    "output": "2"
+   },
+   {
+    "input": "grid = [[0, 1], [0, 0]]",
+    "output": "1"
+   }
+  ],
+  "python": {
+   "fn": "unique_paths_obstacles",
+   "starter": "def unique_paths_obstacles(grid):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "uniquePathsObstacles",
+   "starter": "function uniquePathsObstacles(grid) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       0
+      ]
+     ]
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     [
+      [
+       1,
+       0
+      ]
+     ]
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      [
+       0
+      ]
+     ]
+    ],
+    "expected": 1
+   },
+   {
+    "args": [
+     [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    ],
+    "expected": 0
+   }
+  ],
+  "hint": "The paths to a cell are the paths to the cell above plus the paths to the cell on the left. An obstacle has 0 paths.",
+  "logic": {
+   "steps": [
+    "IF the start cell is an obstacle",
+    "  RETURN 0",
+    "SET paths[0][0] TO 1",
+    "FOR each cell (i, j) in the grid",
+    "  IF the cell is an obstacle",
+    "    SET paths[i][j] TO 0",
+    "  ELSE",
+    "    SET paths[i][j] TO paths from above plus paths from the left",
+    "RETURN paths of the last cell"
+   ],
+   "checks": [
+    "Is a blocked start handled?",
+    "Do obstacles reset the count to 0?"
+   ]
+  }
+ },
+ {
+  "id": "max-product-subarray",
+  "title": "Maximum Product Subarray",
+  "difficulty": "Hard",
+  "topic": "Dynamic programming",
+  "type": "function",
+  "level": 5,
+  "description": "Return the largest product of any continuous part (subarray) of a non-empty list of numbers.",
+  "examples": [
+   {
+    "input": "nums = [2, 3, -2, 4]",
+    "output": "6"
+   },
+   {
+    "input": "nums = [-2, 0, -1]",
+    "output": "0"
+   }
+  ],
+  "python": {
+   "fn": "max_product_subarray",
+   "starter": "def max_product_subarray(nums):\n    # write your code here\n    pass\n"
+  },
+  "javascript": {
+   "fn": "maxProductSubarray",
+   "starter": "function maxProductSubarray(nums) {\n  // write your code here\n}\n"
+  },
+  "tests": [
+   {
+    "args": [
+     [
+      2,
+      3,
+      -2,
+      4
+     ]
+    ],
+    "expected": 6
+   },
+   {
+    "args": [
+     [
+      -2,
+      0,
+      -1
+     ]
+    ],
+    "expected": 0
+   },
+   {
+    "args": [
+     [
+      -2,
+      3,
+      -4
+     ]
+    ],
+    "expected": 24
+   },
+   {
+    "args": [
+     [
+      0,
+      2
+     ]
+    ],
+    "expected": 2
+   },
+   {
+    "args": [
+     [
+      -1
+     ]
+    ],
+    "expected": -1
+   }
+  ],
+  "hint": "A negative number can turn the smallest product into the largest, so track both.",
+  "logic": {
+   "steps": [
+    "SET currentMax, currentMin and best TO nums[0]",
+    "FOR each number x after the first",
+    "  SET newMax TO the largest of x, currentMax * x and currentMin * x",
+    "  SET newMin TO the smallest of x, currentMax * x and currentMin * x",
+    "  SET currentMax TO newMax and currentMin TO newMin",
+    "  SET best TO the larger of best and currentMax",
+    "RETURN best"
+   ],
+   "checks": [
+    "Did you track the minimum as well?",
+    "Is a zero handled (it resets the run)?"
+   ]
+  }
+ },
+ {
+  "id": "sql-it-employees",
+  "title": "IT Team",
+  "difficulty": "Easy",
+  "topic": "SQL: filtering",
+  "type": "sql",
+  "level": 1,
+  "description": "List the names of all employees who work in the IT department.",
+  "tables": [
+   "employees(id, name, department, salary, manager_id)"
+  ],
+  "schema": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1,'Asha','IT',60000,3),(2,'Ravi','HR',45000,5),(3,'Meera','IT',80000,NULL),(4,'Karan','Sales',50000,7),(5,'Divya','HR',52000,NULL),(6,'Imran','IT',70000,3),(7,'Sneha','Sales',48000,NULL),(8,'Tara','IT',60000,3);",
+  "solution": "SELECT name FROM employees WHERE department = 'IT';",
+  "ordered": false,
+  "starter": "SELECT \n",
+  "hint": "Use WHERE department = 'IT' (text goes in single quotes).",
+  "logic": {
+   "steps": [
+    "CHOOSE the column name",
+    "FROM the employees table",
+    "KEEP only rows where department is IT"
+   ],
+   "checks": [
+    "Did you put IT in quotes?",
+    "Did you select only the name column?"
+   ]
+  }
+ },
+ {
+  "id": "sql-count-employees",
+  "title": "How Many Employees",
+  "difficulty": "Easy",
+  "topic": "SQL: aggregates",
+  "type": "sql",
+  "level": 1,
+  "description": "Return the total number of employees in the company.",
+  "tables": [
+   "employees(id, name, department, salary, manager_id)"
+  ],
+  "schema": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1,'Asha','IT',60000,3),(2,'Ravi','HR',45000,5),(3,'Meera','IT',80000,NULL),(4,'Karan','Sales',50000,7),(5,'Divya','HR',52000,NULL),(6,'Imran','IT',70000,3),(7,'Sneha','Sales',48000,NULL),(8,'Tara','IT',60000,3);",
+  "solution": "SELECT COUNT(*) FROM employees;",
+  "ordered": false,
+  "starter": "SELECT \n",
+  "hint": "COUNT(*) counts rows.",
+  "logic": {
+   "steps": [
+    "CHOOSE the number of rows",
+    "FROM the employees table"
+   ],
+   "checks": [
+    "Did you use COUNT?",
+    "Does your query return one row?"
+   ]
+  }
+ },
+ {
+  "id": "sql-order-by-name",
+  "title": "Alphabetical List",
+  "difficulty": "Easy",
+  "topic": "SQL: sorting",
+  "type": "sql",
+  "level": 2,
+  "description": "List all employee names in alphabetical order (A to Z).",
+  "tables": [
+   "employees(id, name, department, salary, manager_id)"
+  ],
+  "schema": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1,'Asha','IT',60000,3),(2,'Ravi','HR',45000,5),(3,'Meera','IT',80000,NULL),(4,'Karan','Sales',50000,7),(5,'Divya','HR',52000,NULL),(6,'Imran','IT',70000,3),(7,'Sneha','Sales',48000,NULL),(8,'Tara','IT',60000,3);",
+  "solution": "SELECT name FROM employees ORDER BY name;",
+  "ordered": true,
+  "starter": "SELECT \n",
+  "hint": "ORDER BY sorts ascending by default.",
+  "logic": {
+   "steps": [
+    "CHOOSE the column name",
+    "FROM the employees table",
+    "SORT by name from A to Z"
+   ],
+   "checks": [
+    "Did you use ORDER BY?",
+    "Is the order A to Z?"
+   ]
+  }
+ },
+ {
+  "id": "sql-min-max-salary",
+  "title": "Salary Range",
+  "difficulty": "Easy",
+  "topic": "SQL: aggregates",
+  "type": "sql",
+  "level": 2,
+  "description": "Show the lowest salary and the highest salary in one row (two columns: lowest first, then highest).",
+  "tables": [
+   "employees(id, name, department, salary, manager_id)"
+  ],
+  "schema": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1,'Asha','IT',60000,3),(2,'Ravi','HR',45000,5),(3,'Meera','IT',80000,NULL),(4,'Karan','Sales',50000,7),(5,'Divya','HR',52000,NULL),(6,'Imran','IT',70000,3),(7,'Sneha','Sales',48000,NULL),(8,'Tara','IT',60000,3);",
+  "solution": "SELECT MIN(salary), MAX(salary) FROM employees;",
+  "ordered": false,
+  "starter": "SELECT \n",
+  "hint": "MIN() and MAX() are aggregate functions.",
+  "logic": {
+   "steps": [
+    "CHOOSE the smallest salary and the largest salary",
+    "FROM the employees table"
+   ],
+   "checks": [
+    "Is the lowest salary the first column?",
+    "Did you use MIN and MAX?"
+   ]
+  }
+ },
+ {
+  "id": "sql-distinct-departments",
+  "title": "Departments",
+  "difficulty": "Easy",
+  "topic": "SQL: DISTINCT",
+  "type": "sql",
+  "level": 2,
+  "description": "List each department name once (no duplicates).",
+  "tables": [
+   "employees(id, name, department, salary, manager_id)"
+  ],
+  "schema": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1,'Asha','IT',60000,3),(2,'Ravi','HR',45000,5),(3,'Meera','IT',80000,NULL),(4,'Karan','Sales',50000,7),(5,'Divya','HR',52000,NULL),(6,'Imran','IT',70000,3),(7,'Sneha','Sales',48000,NULL),(8,'Tara','IT',60000,3);",
+  "solution": "SELECT DISTINCT department FROM employees;",
+  "ordered": false,
+  "starter": "SELECT \n",
+  "hint": "DISTINCT removes duplicate rows from the result.",
+  "logic": {
+   "steps": [
+    "CHOOSE the column department, without repeats",
+    "FROM the employees table"
+   ],
+   "checks": [
+    "Did you use DISTINCT?",
+    "Does each department appear once?"
+   ]
+  }
+ },
+ {
+  "id": "sql-above-average",
+  "title": "Above Average Pay",
+  "difficulty": "Medium",
+  "topic": "SQL: subquery",
+  "type": "sql",
+  "level": 3,
+  "description": "Show the name and salary of every employee who earns more than the average salary of all employees.",
+  "tables": [
+   "employees(id, name, department, salary, manager_id)"
+  ],
+  "schema": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1,'Asha','IT',60000,3),(2,'Ravi','HR',45000,5),(3,'Meera','IT',80000,NULL),(4,'Karan','Sales',50000,7),(5,'Divya','HR',52000,NULL),(6,'Imran','IT',70000,3),(7,'Sneha','Sales',48000,NULL),(8,'Tara','IT',60000,3);",
+  "solution": "SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);",
+  "ordered": false,
+  "starter": "SELECT \n",
+  "hint": "Put a SELECT AVG(salary) subquery inside the WHERE condition.",
+  "logic": {
+   "steps": [
+    "FIND the average salary of all employees (a subquery)",
+    "CHOOSE name and salary",
+    "FROM the employees table",
+    "KEEP rows where salary is greater than that average"
+   ],
+   "checks": [
+    "Did you put the average in a subquery?",
+    "Did you compare with > (not >=)?"
+   ]
+  }
+ },
+ {
+  "id": "sql-no-orders",
+  "title": "Customers Without Orders",
+  "difficulty": "Medium",
+  "topic": "SQL: LEFT JOIN",
+  "type": "sql",
+  "level": 3,
+  "description": "List the names of customers who have not placed any order.",
+  "tables": [
+   "customers(id, name, city)",
+   "orders(id, customer_id, amount)"
+  ],
+  "schema": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, amount INTEGER);\nINSERT INTO customers VALUES (1,'Asha','Pune'),(2,'Ravi','Delhi'),(3,'Meera','Pune'),(4,'Karan','Mumbai');\nINSERT INTO orders VALUES (1,1,500),(2,1,300),(3,2,700),(4,3,200),(5,1,100);",
+  "solution": "SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;",
+  "ordered": false,
+  "starter": "SELECT \n",
+  "hint": "LEFT JOIN keeps all customers. Customers without orders have NULL on the order side.",
+  "logic": {
+   "steps": [
+    "CHOOSE the customer name",
+    "FROM customers LEFT JOIN orders on customer id",
+    "KEEP rows where the order id is NULL"
+   ],
+   "checks": [
+    "Did you use LEFT JOIN (not INNER)?",
+    "Did you test IS NULL?"
+   ]
+  }
+ },
+ {
+  "id": "sql-orders-per-city",
+  "title": "Sales by City",
+  "difficulty": "Medium",
+  "topic": "SQL: JOIN and GROUP BY",
+  "type": "sql",
+  "level": 3,
+  "description": "For each city, show the city and the total amount of orders placed by customers from that city. Only cities with orders appear.",
+  "tables": [
+   "customers(id, name, city)",
+   "orders(id, customer_id, amount)"
+  ],
+  "schema": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, amount INTEGER);\nINSERT INTO customers VALUES (1,'Asha','Pune'),(2,'Ravi','Delhi'),(3,'Meera','Pune'),(4,'Karan','Mumbai');\nINSERT INTO orders VALUES (1,1,500),(2,1,300),(3,2,700),(4,3,200),(5,1,100);",
+  "solution": "SELECT c.city, SUM(o.amount) FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city;",
+  "ordered": false,
+  "starter": "SELECT \n",
+  "hint": "JOIN the tables, then GROUP BY city and SUM the amounts.",
+  "logic": {
+   "steps": [
+    "CHOOSE the city and the total of order amounts",
+    "FROM customers JOIN orders on customer id",
+    "GROUP the rows by city"
+   ],
+   "checks": [
+    "Did you join the two tables?",
+    "Did you group by city?"
+   ]
+  }
+ },
+ {
+  "id": "sql-second-highest",
+  "title": "Second Highest Salary",
+  "difficulty": "Medium",
+  "topic": "SQL: subquery",
+  "type": "sql",
+  "level": 4,
+  "description": "Return the second highest distinct salary (one value).",
+  "tables": [
+   "employees(id, name, department, salary, manager_id)"
+  ],
+  "schema": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1,'Asha','IT',60000,3),(2,'Ravi','HR',45000,5),(3,'Meera','IT',80000,NULL),(4,'Karan','Sales',50000,7),(5,'Divya','HR',52000,NULL),(6,'Imran','IT',70000,3),(7,'Sneha','Sales',48000,NULL),(8,'Tara','IT',60000,3);",
+  "solution": "SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees);",
+  "ordered": false,
+  "starter": "SELECT \n",
+  "hint": "The second highest is the maximum among salaries smaller than the maximum.",
+  "logic": {
+   "steps": [
+    "FIND the highest salary (a subquery)",
+    "CHOOSE the largest salary",
+    "FROM the employees table",
+    "KEEP rows with salary smaller than the highest salary"
+   ],
+   "checks": [
+    "Did you use a subquery for the highest salary?",
+    "Is it the distinct second highest?"
+   ]
+  }
+ },
+ {
+  "id": "sql-rank-in-dept",
+  "title": "Rank Inside Department",
+  "difficulty": "Medium",
+  "topic": "SQL: window function",
+  "type": "sql",
+  "level": 4,
+  "description": "Show the name, department and salary rank of every employee inside their own department (rank 1 is the highest salary). Employees with the same salary get the same rank. Columns: name, department, rank.",
+  "tables": [
+   "employees(id, name, department, salary, manager_id)"
+  ],
+  "schema": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1,'Asha','IT',60000,3),(2,'Ravi','HR',45000,5),(3,'Meera','IT',80000,NULL),(4,'Karan','Sales',50000,7),(5,'Divya','HR',52000,NULL),(6,'Imran','IT',70000,3),(7,'Sneha','Sales',48000,NULL),(8,'Tara','IT',60000,3);",
+  "solution": "SELECT name, department, RANK() OVER (PARTITION BY department ORDER BY salary DESC) FROM employees;",
+  "ordered": false,
+  "starter": "SELECT \n",
+  "hint": "RANK() OVER (PARTITION BY ... ORDER BY ...) numbers rows inside each group.",
+  "logic": {
+   "steps": [
+    "CHOOSE name and department",
+    "ADD a rank calculated separately for each department",
+    "ORDER that rank by salary from highest to lowest",
+    "FROM the employees table"
+   ],
+   "checks": [
+    "Did you use PARTITION BY department?",
+    "Do equal salaries share a rank?"
+   ]
+  }
+ },
+ {
+  "id": "sql-employee-manager",
+  "title": "Employees and Managers",
+  "difficulty": "Medium",
+  "topic": "SQL: self join",
+  "type": "sql",
+  "level": 4,
+  "description": "Show each employee's name and their manager's name. Only employees who have a manager are shown. Columns: employee name, manager name.",
+  "tables": [
+   "employees(id, name, department, salary, manager_id)"
+  ],
+  "schema": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1,'Asha','IT',60000,3),(2,'Ravi','HR',45000,5),(3,'Meera','IT',80000,NULL),(4,'Karan','Sales',50000,7),(5,'Divya','HR',52000,NULL),(6,'Imran','IT',70000,3),(7,'Sneha','Sales',48000,NULL),(8,'Tara','IT',60000,3);",
+  "solution": "SELECT e.name, m.name FROM employees e JOIN employees m ON e.manager_id = m.id;",
+  "ordered": false,
+  "starter": "SELECT \n",
+  "hint": "Join the employees table with itself using two different aliases.",
+  "logic": {
+   "steps": [
+    "CHOOSE the employee name and the manager name",
+    "FROM employees (as e) JOIN employees (as m)",
+    "MATCH e.manager_id with m.id"
+   ],
+   "checks": [
+    "Did you use two aliases for the same table?",
+    "Did you join on manager_id = id?"
+   ]
+  }
+ },
+ {
+  "id": "sql-top2-per-dept",
+  "title": "Top Two in Every Department",
+  "difficulty": "Hard",
+  "topic": "SQL: window function",
+  "type": "sql",
+  "level": 5,
+  "description": "Show the name, department and salary of the employees who have one of the two highest distinct salaries in their department. Columns: name, department, salary.",
+  "tables": [
+   "employees(id, name, department, salary, manager_id)"
+  ],
+  "schema": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER, manager_id INTEGER);\nINSERT INTO employees VALUES (1,'Asha','IT',60000,3),(2,'Ravi','HR',45000,5),(3,'Meera','IT',80000,NULL),(4,'Karan','Sales',50000,7),(5,'Divya','HR',52000,NULL),(6,'Imran','IT',70000,3),(7,'Sneha','Sales',48000,NULL),(8,'Tara','IT',60000,3);",
+  "solution": "SELECT name, department, salary FROM (SELECT name, department, salary, DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS r FROM employees) WHERE r <= 2;",
+  "ordered": false,
+  "starter": "SELECT \n",
+  "hint": "Rank salaries inside each department with DENSE_RANK, then keep ranks 1 and 2.",
+  "logic": {
+   "steps": [
+    "RANK the distinct salaries inside every department, highest first (a subquery)",
+    "CHOOSE name, department and salary",
+    "FROM that ranked result",
+    "KEEP only rows with rank 1 or 2"
+   ],
+   "checks": [
+    "Did you rank inside each department?",
+    "Is DENSE_RANK used so equal salaries share a rank?"
+   ]
+  }
+ }
+]

@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/dracula.css">
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/javascript/javascript.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/sql/sql.js"></script>
+<style>
+  .CodeMirror { border-radius: 12px; font-size: 14px; line-height: 1.5; }
+  .ptab { padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; background: rgba(255,255,255,.06); color: #cbd5e1; border: 1px solid rgba(255,255,255,.1); }
+  .ptab-on { background: linear-gradient(90deg,#ec4899,#6366f1); color: #fff; border-color: transparent; }
+  .ptab:disabled { opacity: .45; cursor: not-allowed; }
+  .pbtn { padding: 8px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); cursor: pointer; }
+  .pbtn:hover { background: rgba(255,255,255,.2); } .pbtn:disabled { opacity: .5; cursor: not-allowed; }
+  .pbtn-primary { background: linear-gradient(90deg,#ec4899,#6366f1); border-color: transparent; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, 'Courier New', monospace; font-size: 13px; }
+  .rtable { border-collapse: collapse; font-size: 13px; width: 100%; } .rtable th, .rtable td { border: 1px solid rgba(255,255,255,.12); padding: 4px 8px; text-align: left; }
+  .rtable th { background: rgba(255,255,255,.08); color: #e2e8f0; }
+</style>
+
+<div class="max-w-5xl mx-auto px-4 md:px-8 py-8">
+  <h1 class="text-3xl font-bold text-white">Code Playground</h1>
+  <p class="mt-2 text-slate-400">Write any code and run it in your browser. Python, JavaScript and SQL work here. Nothing is installed or sent to a server.</p>
+
+  <div class="mt-5 flex flex-wrap items-center gap-2">
+    <button type="button" class="ptab" data-lang="python">Python</button>
+    <button type="button" class="ptab" data-lang="javascript">JavaScript</button>
+    <button type="button" class="ptab" data-lang="sql">SQL</button>
+    <button type="button" class="ptab" disabled title="Java needs a Java runtime, which cannot run in the browser yet. Use the Logic tab on coding problems to plan Java solutions.">Java (soon)</button>
+    <span id="runtime" class="ml-auto text-xs text-slate-400"></span>
+  </div>
+
+  <div class="mt-3 flex flex-wrap items-center gap-3">
+    <label class="text-sm text-slate-400">Examples:</label>
+    <select id="samples" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-white/10 text-sm"></select>
+  </div>
+
+  <div class="mt-3"><textarea id="code"></textarea></div>
+
+  <div id="stdinBox" class="mt-3">
+    <label class="block text-xs text-slate-400 mb-1">Input for input() (one line per call, optional)</label>
+    <textarea id="stdin" rows="2" class="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/10 mono" placeholder="Type the values your program asks for, one per line"></textarea>
+  </div>
+
+  <div class="mt-3 flex flex-wrap gap-2">
+    <button id="runBtn" type="button" class="pbtn pbtn-primary">▶ Run</button>
+    <button id="clearBtn" type="button" class="pbtn">Clear output</button>
+  </div>
+
+  <div class="mt-4 p-4 rounded-2xl bg-black/30 border border-white/10 min-h-[120px]">
+    <p class="text-xs text-slate-500 mb-2">Output</p>
+    <div id="out" class="mono text-slate-200 whitespace-pre-wrap"></div>
+  </div>
+
+  <p class="mt-4 text-xs text-slate-500">SQL examples use sample tables: employees(id, name, department, salary, manager_id), customers(id, name, city) and orders(id, customer_id, amount). The database resets on every run.</p>
+</div>
+
+<script>
+  const PYODIDE_BASE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+  const SQLJS_BASE = "https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/";
+  const $ = id => document.getElementById(id);
+  const MODE = { python: "python", javascript: "javascript", sql: "text/x-sql" };
+  const SAMPLES = {
+    python: [
+      ["Hello world", 'print("Hello, JobReady!")'],
+      ["Loops", 'for i in range(1, 6):\n    print("Square of", i, "is", i * i)'],
+      ["Functions", 'def greet(name):\n    return "Hello, " + name + "!"\n\nprint(greet("Lakshya"))\nprint(greet("World"))'],
+      ["Lists", 'nums = [5, 3, 8, 1, 9]\nnums.sort()\nprint("Sorted:", nums)\nprint("Largest:", max(nums))\nprint("Sum:", sum(nums))'],
+      ["Dictionary", 'marks = {"Maths": 80, "Physics": 72, "Chemistry": 91}\nfor subject, score in marks.items():\n    print(subject, "->", score)\nprint("Average:", sum(marks.values()) / len(marks))'],
+      ["Classes (OOP)", 'class Student:\n    def __init__(self, name):\n        self.name = name\n        self.marks = []\n\n    def add(self, m):\n        self.marks.append(m)\n\n    def average(self):\n        return sum(self.marks) / len(self.marks)\n\ns = Student("Asha")\ns.add(80)\ns.add(90)\nprint(s.name, s.average())'],
+      ["Reading input", 'name = input("Your name? ")\nage = int(input("Your age? "))\nprint("Hi", name, "- next year you will be", age + 1)']
+    ],
+    javascript: [
+      ["Hello world", 'console.log("Hello, JobReady!");'],
+      ["Loops", 'for (let i = 1; i <= 5; i++) {\n  console.log("Square of " + i + " is " + i * i);\n}'],
+      ["Arrays", 'const nums = [5, 3, 8, 1, 9];\nconsole.log("Sorted:", [...nums].sort((a, b) => a - b));\nconsole.log("Doubled:", nums.map(n => n * 2));\nconsole.log("Even numbers:", nums.filter(n => n % 2 === 0));'],
+      ["Functions", 'function factorial(n) {\n  return n <= 1 ? 1 : n * factorial(n - 1);\n}\nconsole.log(factorial(5));'],
+      ["Objects", 'const student = { name: "Asha", marks: [80, 90, 70] };\nconst avg = student.marks.reduce((a, b) => a + b, 0) / student.marks.length;\nconsole.log(student.name, avg);']
+    ],
+    sql: [
+      ["All employees", "SELECT * FROM employees;"],
+      ["Filter and sort", "SELECT name, salary FROM employees WHERE salary > 50000 ORDER BY salary DESC;"],
+      ["Group by", "SELECT department, COUNT(*) AS people, AVG(salary) AS average_salary\nFROM employees\nGROUP BY department;"],
+      ["Join", "SELECT c.name, SUM(o.amount) AS total\nFROM customers c JOIN orders o ON o.customer_id = c.id\nGROUP BY c.name\nORDER BY total DESC;"],
+      ["Subquery", "SELECT name, salary FROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);"],
+      ["Window function", "SELECT name, department, salary,\n       RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS rank_in_department\nFROM employees;"]
+    ]
+  };
+  const PG_SCHEMA = "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, department TEXT, salary INTEGER, manager_id INTEGER);" +
+    "INSERT INTO employees VALUES (1,'Asha','IT',60000,3),(2,'Ravi','HR',45000,5),(3,'Meera','IT',80000,NULL),(4,'Karan','Sales',50000,7),(5,'Divya','HR',52000,NULL),(6,'Imran','IT',70000,3),(7,'Sneha','Sales',48000,NULL),(8,'Tara','IT',60000,3);" +
+    "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT); CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, amount INTEGER);" +
+    "INSERT INTO customers VALUES (1,'Asha','Pune'),(2,'Ravi','Delhi'),(3,'Meera','Pune'),(4,'Karan','Mumbai');" +
+    "INSERT INTO orders VALUES (1,1,500),(2,1,300),(3,2,700),(4,3,200),(5,1,100);";
+
+  // ---------- editor ----------
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  let lang = store.get("pg_lang"); if (!SAMPLES[lang]) lang = "python";
+  let cm = null;
+  if (window.CodeMirror) {
+    cm = CodeMirror.fromTextArea($("code"), { lineNumbers: true, theme: "dracula", indentUnit: 4, tabSize: 4, indentWithTabs: false, mode: MODE[lang],
+      extraKeys: { Tab: c => (c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection("    ", "end")), "Ctrl-Enter": () => run() } });
+    cm.setSize("100%", 300);
+  } else { $("code").style.cssText = "width:100%;height:300px;font-family:monospace;background:#1e1e2e;color:#e2e8f0;padding:10px;border-radius:12px"; }
+  const getCode = () => (cm ? cm.getValue() : $("code").value);
+  const setCode = v => { if (cm) cm.setValue(v); else $("code").value = v; };
+
+  function setLang(l) {
+    if (l !== lang) store.set("pg_code_" + lang, getCode());
+    lang = l; store.set("pg_lang", l);
+    if (cm) cm.setOption("mode", MODE[l]);
+    setCode(store.get("pg_code_" + l) || SAMPLES[l][0][1]);
+    document.querySelectorAll(".ptab[data-lang]").forEach(t => t.classList.toggle("ptab-on", t.dataset.lang === l));
+    $("samples").innerHTML = SAMPLES[l].map((s, i) => '<option value="' + i + '">' + s[0] + "</option>").join("");
+    $("stdinBox").classList.toggle("hidden", l !== "python");
+    $("runtime").textContent = "";
+    if (l === "python") startPython();
+  }
+  document.querySelectorAll(".ptab[data-lang]").forEach(t => t.addEventListener("click", () => setLang(t.dataset.lang)));
+  $("samples").onchange = () => setCode(SAMPLES[lang][Number($("samples").value)][1]);
+  if (cm) cm.on("change", () => store.set("pg_code_" + lang, getCode())); else $("code").addEventListener("input", () => store.set("pg_code_" + lang, getCode()));
+
+  // ---------- workers ----------
+  function makeWorker(fn, prefix) { return new Worker(URL.createObjectURL(new Blob([(prefix || "") + "(" + fn.toString() + ")();"], { type: "text/javascript" }))); }
+  const PY_RUN = `
+import io, json, traceback
+from contextlib import redirect_stdout
+buf = io.StringIO()
+err = None
+try:
+    with redirect_stdout(buf):
+        exec(compile(USER_CODE, "<your code>", "exec"), {"__name__": "__main__"})
+except SystemExit:
+    pass
+except BaseException as e:
+    err = "".join(traceback.format_exception_only(type(e), e)).strip()
+    lines = [f.lineno for f in traceback.extract_tb(e.__traceback__) if f.filename == "<your code>"]
+    if lines:
+        err = err + "  (line " + str(lines[-1]) + ")"
+json.dumps({"stdout": buf.getvalue()[:20000], "error": err})
+`;
+  function pyWorkerMain() {
+    let pyodide = null;
+    const init = (async () => {
+      try { importScripts(self.PYODIDE_BASE + "pyodide.js"); pyodide = await loadPyodide({ indexURL: self.PYODIDE_BASE }); postMessage({ type: "ready" }); }
+      catch (err) { postMessage({ type: "initerror", error: String((err && err.message) || err) }); }
+    })();
+    self.onmessage = async (e) => {
+      const m = e.data; await init; if (!pyodide) return;
+      const lines = (m.stdin || "").split("\n"); if (lines.length && lines[lines.length - 1] === "") lines.pop();
+      let li = 0; pyodide.setStdin({ stdin: () => (li < lines.length ? lines[li++] : null) });
+      try { pyodide.globals.set("USER_CODE", m.code); postMessage({ type: "result", result: JSON.parse(await pyodide.runPythonAsync(m.harness)) }); }
+      catch (err) { postMessage({ type: "result", result: { stdout: "", error: String((err && err.message) || err) } }); }
+    };
+  }
+  function jsWorkerMain() {
+    self.onmessage = (e) => {
+      const logs = [], fmt = a => ((typeof a === "object" && a !== null) ? JSON.stringify(a) : String(a));
+      const fake = { log: (...a) => logs.push(a.map(fmt).join(" ")), error: (...a) => logs.push(a.map(fmt).join(" ")), warn: (...a) => logs.push(a.map(fmt).join(" ")) };
+      let error = null;
+      try { new Function("console", e.data.code)(fake); } catch (err) { error = String(err); }
+      postMessage({ stdout: logs.join("\n").slice(0, 20000), error });
+    };
+  }
+  function sqlWorkerMain() {
+    let SQL = null;
+    self.onmessage = async (e) => {
+      try {
+        if (!SQL) { importScripts(self.SQLJS_BASE + "sql-wasm.js"); SQL = await initSqlJs({ locateFile: f => self.SQLJS_BASE + f }); }
+        const db = new SQL.Database(); db.run(e.data.schema);
+        postMessage({ results: db.exec(e.data.query) });
+      } catch (err) { postMessage({ error: String((err && err.message) || err) }); }
+    };
+  }
+
+  let pyWorker = null, pyReady = null, pyPending = null;
+  function startPython() {
+    if (pyReady) return pyReady;
+    if (lang === "python") $("runtime").textContent = "Python runtime: loading (first time only, about 10 MB)…";
+    const w = makeWorker(pyWorkerMain, "self.PYODIDE_BASE = " + JSON.stringify(PYODIDE_BASE) + ";"); pyWorker = w;
+    pyReady = new Promise((resolve, reject) => {
+      w.onmessage = e => { const m = e.data;
+        if (m.type === "ready") { if (lang === "python") $("runtime").textContent = "Python runtime: ready ✓"; resolve(); }
+        else if (m.type === "initerror") reject(new Error("Could not load the Python runtime. Check your internet connection."));
+        else if (m.type === "result" && pyPending) { const f = pyPending; pyPending = null; f(m.result); } };
+      w.onerror = () => reject(new Error("Could not load the Python runtime. Check your internet connection."));
+    });
+    pyReady.catch(() => { if (pyWorker === w) { pyWorker = null; pyReady = null; $("runtime").textContent = "Python runtime: failed to load"; } });
+    return pyReady;
+  }
+  const withTimeout = (ms, w, resolve, msg) => setTimeout(() => { w.terminate(); resolve({ stdout: "", error: msg }); }, ms);
+
+  async function runPython(code) {
+    try { await startPython(); } catch (e) { return { stdout: "", error: e.message }; }
+    return new Promise(resolve => {
+      const w = pyWorker;
+      const t = setTimeout(() => { w.terminate(); pyWorker = null; pyReady = null; pyPending = null; resolve({ stdout: "", error: "Time limit exceeded (10 seconds). Check for an infinite loop." }); startPython(); }, 10000);
+      pyPending = r => { clearTimeout(t); resolve(r); };
+      w.postMessage({ code, harness: PY_RUN, stdin: $("stdin").value });
+    });
+  }
+  function runJs(code) {
+    return new Promise(resolve => {
+      const w = makeWorker(jsWorkerMain);
+      const t = withTimeout(5000, w, resolve, "Time limit exceeded (5 seconds). Check for an infinite loop.");
+      w.onmessage = e => { clearTimeout(t); w.terminate(); resolve(e.data); };
+      w.onerror = ev => { clearTimeout(t); w.terminate(); resolve({ stdout: "", error: ev.message || "Could not run your code." }); };
+      w.postMessage({ code });
+    });
+  }
+  function runSql(query) {
+    return new Promise(resolve => {
+      const w = makeWorker(sqlWorkerMain, "self.SQLJS_BASE = " + JSON.stringify(SQLJS_BASE) + ";");
+      const t = setTimeout(() => { w.terminate(); resolve({ error: "The query ran too long." }); }, 20000);
+      w.onmessage = e => { clearTimeout(t); w.terminate(); resolve(e.data); };
+      w.onerror = () => { clearTimeout(t); w.terminate(); resolve({ error: "Could not load the SQL engine. Check your internet connection." }); };
+      w.postMessage({ schema: PG_SCHEMA, query });
+    });
+  }
+
+  // ---------- output ----------
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function showText(res) {
+    const out = $("out"); out.innerHTML = "";
+    if (res.stdout) out.appendChild(el("div", "", res.stdout));
+    if (res.error) out.appendChild(el("div", "text-red-300 mt-2", res.error));
+    if (!res.stdout && !res.error) out.appendChild(el("div", "text-slate-500", "(no output)"));
+  }
+  function showSql(res) {
+    const out = $("out"); out.innerHTML = "";
+    if (res.error) { out.appendChild(el("div", "text-red-300", res.error)); return; }
+    if (!res.results.length) { out.appendChild(el("div", "text-slate-500", "Statement ran successfully. It returned no rows.")); return; }
+    res.results.forEach((r, n) => {
+      out.appendChild(el("p", "text-xs text-slate-500 mt-2", "Result " + (n + 1) + " (" + r.values.length + " rows)"));
+      const t = el("table", "rtable mono"), head = el("tr"); r.columns.forEach(c => head.appendChild(el("th", "", c))); t.appendChild(head);
+      r.values.slice(0, 100).forEach(row => { const tr = el("tr"); row.forEach(v => tr.appendChild(el("td", "", v === null ? "NULL" : String(v)))); t.appendChild(tr); });
+      const wrap = el("div", "overflow-x-auto"); wrap.appendChild(t); out.appendChild(wrap);
+    });
+  }
+
+  let running = false;
+  async function run() {
+    if (running) return; running = true; $("runBtn").disabled = true; $("runBtn").textContent = "Running…";
+    store.set("pg_code_" + lang, getCode());
+    if (lang === "python") showText(await runPython(getCode()));
+    else if (lang === "javascript") showText(await runJs(getCode()));
+    else showSql(await runSql(getCode()));
+    $("runBtn").disabled = false; $("runBtn").textContent = "▶ Run"; running = false;
+  }
+  $("runBtn").onclick = run; $("clearBtn").onclick = () => { $("out").innerHTML = ""; };
+  setLang(lang);
+</script>
+{% endblock %}

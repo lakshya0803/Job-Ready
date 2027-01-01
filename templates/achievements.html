@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 md:px-8 py-10">
+  <h1 class="text-3xl font-bold text-white">🏆 Achievements</h1>
+  <div class="mt-6 grid sm:grid-cols-3 gap-4">
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><p class="text-xs text-slate-400">Experience</p><p class="text-3xl font-extrabold text-white">{{ stats.xp }} <span class="text-base text-slate-500">XP</span></p>
+      <p class="text-sm text-pink-300">{{ stats.title }}</p></div>
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><p class="text-xs text-slate-400">Study streak</p><p class="text-3xl font-extrabold text-white">🔥 {{ stats.streak }} <span class="text-base text-slate-500">days</span></p></div>
+    <div class="p-5 rounded-2xl bg-white/5 border border-white/10"><p class="text-xs text-slate-400">Badges</p><p class="text-3xl font-extrabold text-white">{{ badges | selectattr('earned') | list | length }} <span class="text-base text-slate-500">/ {{ badges|length }}</span></p></div>
+  </div>
+  {% if stats.next_title %}
+  <div class="mt-4 h-2 rounded bg-white/10"><div class="h-2 rounded bg-gradient-to-r from-pink-500 to-indigo-500" style="width: {{ [100, (stats.xp * 100 / stats.next_title[0]) | round | int] | min }}%"></div></div>
+  <p class="mt-1 text-xs text-slate-500">{{ stats.next_title[0] - stats.xp }} XP to reach {{ stats.next_title[1] }}</p>
+  {% endif %}
+
+  <div class="mt-4 p-4 rounded-2xl bg-white/5 border border-white/10 text-sm text-slate-400">
+    How to earn XP: coding problems (10 × level), Logic tab (5), practice answers (1 each), assessment (20), mock interview (15), daily challenge (20), habits (2 each) and every 30 minutes studied (1).
+  </div>
+
+  <div class="mt-6 grid sm:grid-cols-2 gap-3">
+    {% for b in badges %}
+    <div class="flex items-center gap-4 p-4 rounded-2xl border {{ 'bg-gradient-to-r from-pink-500/10 to-indigo-500/10 border-pink-400/30' if b.earned else 'bg-white/5 border-white/10 opacity-60' }}">
+      <span class="text-3xl {{ '' if b.earned else 'grayscale' }}">{{ b.emoji }}</span>
+      <div><p class="font-semibold text-white">{{ b.title }} {% if b.earned %}<span class="text-xs text-green-300">earned</span>{% endif %}</p><p class="text-xs text-slate-400">{{ b.desc }}</p></div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
